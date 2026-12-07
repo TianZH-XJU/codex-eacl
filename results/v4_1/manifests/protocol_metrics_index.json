@@ -476,9 +476,25 @@
       "has_git_sha": true,
       "git_sha": "b2ef0e42b9c4d74fc1460ad5a6fd245398c130f1",
       "rerun_utc": "2026-12-07T23:18:08.209927+00:00"
+    },
+    "signed_utility": {
+      "file": "results/v4_1/final/signed_utility.json",
+      "experiment_id": "E2-signed",
+      "protocol_version": "v4.1-revision-v2",
+      "status": "passed",
+      "cells": [
+        "code_laya",
+        "code_vela",
+        "findver_laya",
+        "findver_vela"
+      ],
+      "pools": "train OOF -> dev threshold -> confirm frozen",
+      "model_calls": 0,
+      "has_run_manifest": false,
+      "has_git_sha": true
     }
   },
   "revision_index_added_utc": "2026-12-07T22:52:01.424162+00:00",
-  "revision_git_sha": "b2ef0e42b9c4d74fc1460ad5a6fd245398c130f1",
+  "revision_git_sha": "6479d7f20c6899b0c3c1575d6cce6ab5ac0807b4",
   "last_revision_rerun_utc": "2026-12-07T23:18:08.209927+00:00"
 }

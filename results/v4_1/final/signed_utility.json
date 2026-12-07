@@ -1,7 +1,7 @@
 {
   "experiment_id": "EXP-02B",
-  "created_utc": "2026-11-02T22:24:02.369648+00:00",
-  "repo_commit": "b9559323ef654a30d32286ef8b4a60bd3c913079",
+  "created_utc": "2026-12-07T23:43:30.684956+00:00",
+  "repo_commit": "6479d7f20c6899b0c3c1575d6cce6ab5ac0807b4",
   "protocol_version": "v4.1",
   "analysis_script": "analyze_signed_utility.py",
   "analysis_type": "exploratory",
@@ -266,6 +266,7 @@
       "candidates": {
         "logreg3": {
           "dev_t": -0.0347,
+          "dev_t_is_never_switch": false,
           "dev_net": {
             "raw": 0.2,
             "raw_pp": 20.0,
@@ -295,6 +296,7 @@
         },
         "tree3": {
           "dev_t": -0.0909,
+          "dev_t_is_never_switch": false,
           "dev_net": {
             "raw": 0.2167,
             "raw_pp": 21.67,
@@ -324,6 +326,7 @@
         },
         "ridge": {
           "dev_t": -0.0462,
+          "dev_t_is_never_switch": false,
           "dev_net": {
             "raw": 0.2,
             "raw_pp": 20.0,
@@ -625,7 +628,8 @@
       },
       "candidates": {
         "logreg3": {
-          "dev_t": Infinity,
+          "dev_t": null,
+          "dev_t_is_never_switch": true,
           "dev_net": {
             "raw": 0.0,
             "raw_pp": 0.0,
@@ -654,7 +658,8 @@
           }
         },
         "tree3": {
-          "dev_t": Infinity,
+          "dev_t": null,
+          "dev_t_is_never_switch": true,
           "dev_net": {
             "raw": 0.0,
             "raw_pp": 0.0,
@@ -683,7 +688,8 @@
           }
         },
         "ridge": {
-          "dev_t": Infinity,
+          "dev_t": null,
+          "dev_t_is_never_switch": true,
           "dev_net": {
             "raw": 0.0,
             "raw_pp": 0.0,
@@ -986,6 +992,7 @@
       "candidates": {
         "logreg3": {
           "dev_t": 0.0872,
+          "dev_t_is_never_switch": false,
           "dev_net": {
             "raw": 0.0169,
             "raw_pp": 1.69,
@@ -1015,6 +1022,7 @@
         },
         "tree3": {
           "dev_t": 0.75,
+          "dev_t_is_never_switch": false,
           "dev_net": {
             "raw": 0.0169,
             "raw_pp": 1.69,
@@ -1043,7 +1051,8 @@
           }
         },
         "ridge": {
-          "dev_t": Infinity,
+          "dev_t": null,
+          "dev_t_is_never_switch": true,
           "dev_net": {
             "raw": 0.0,
             "raw_pp": 0.0,
@@ -1346,6 +1355,7 @@
       "candidates": {
         "logreg3": {
           "dev_t": 0.0684,
+          "dev_t_is_never_switch": false,
           "dev_net": {
             "raw": 0.0169,
             "raw_pp": 1.69,
@@ -1374,7 +1384,8 @@
           }
         },
         "tree3": {
-          "dev_t": Infinity,
+          "dev_t": null,
+          "dev_t_is_never_switch": true,
           "dev_net": {
             "raw": 0.0,
             "raw_pp": 0.0,
@@ -1404,6 +1415,7 @@
         },
         "ridge": {
           "dev_t": 0.0563,
+          "dev_t_is_never_switch": false,
           "dev_net": {
             "raw": 0.0339,
             "raw_pp": 3.39,
