@@ -1,10 +1,11 @@
 {
-  "created_utc": "2026-12-07T23:17:18.690977+00:00",
-  "repo_commit": "b2ef0e42b9c4d74fc1460ad5a6fd245398c130f1",
+  "created_utc": "2026-12-07T23:24:55.468067+00:00",
+  "repo_commit": "dd161a9268eb551010abf83ced20de425127ce7b",
   "protocol": "v4.1-revision-v2",
   "experiment": "A5 lightweight text features for signed utility",
   "analysis_script": "scripts/analyze_utility_text_features.py",
-  "analysis_type": "exploratory",
+  "analysis_type": "pre-specified_secondary",
+  "inferential_scope": "secondary; A6 applies Holm to the 12 within-model comparisons",
   "confirm_inspected": true,
   "model_calls": 0,
   "smoke": false,
@@ -130,6 +131,7 @@
                 -0.6239,
                 -0.089
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.3525,
               "regression_auroc": 0.237,
               "dev_t": -0.034662,
@@ -229,6 +231,7 @@
                 -0.3416,
                 0.2928
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.3602,
               "regression_auroc": 0.6074,
               "dev_t": -0.090909,
@@ -328,6 +331,7 @@
                 -0.5391,
                 0.0005
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.4239,
               "regression_auroc": 0.2726,
               "dev_t": -0.046247,
@@ -423,12 +427,15 @@
             }
           },
           "champion": "tree3",
+          "descriptive_dev_champion": "tree3",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": -0.0227,
             "oof_spearman_ci95": [
               -0.3416,
               0.2928
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.3602,
             "regression_auroc": 0.6074,
             "dev_t": -0.090909,
@@ -531,6 +538,7 @@
                 -0.3772,
                 0.1419
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.2966,
               "regression_auroc": 0.563,
               "dev_t": -0.413281,
@@ -630,6 +638,7 @@
                 -0.5012,
                 0.0885
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.3416,
               "regression_auroc": 0.4252,
               "dev_t": -1.0,
@@ -729,6 +738,7 @@
                 -0.2895,
                 0.2556
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.2966,
               "regression_auroc": 0.6785,
               "dev_t": -0.217682,
@@ -824,12 +834,15 @@
             }
           },
           "champion": "ridge",
+          "descriptive_dev_champion": "ridge",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": -0.0107,
             "oof_spearman_ci95": [
               -0.2895,
               0.2556
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.2966,
             "regression_auroc": 0.6785,
             "dev_t": -0.217682,
@@ -932,6 +945,7 @@
                 -0.411,
                 0.1693
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.4705,
               "regression_auroc": 0.3911,
               "dev_t": -0.335085,
@@ -1031,6 +1045,7 @@
                 -0.2744,
                 0.4024
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.5171,
               "regression_auroc": 0.56,
               "dev_t": -0.12,
@@ -1130,6 +1145,7 @@
                 -0.3059,
                 0.2212
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.5016,
               "regression_auroc": 0.4593,
               "dev_t": -0.342891,
@@ -1225,12 +1241,15 @@
             }
           },
           "champion": "ridge",
+          "descriptive_dev_champion": "ridge",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": -0.0371,
             "oof_spearman_ci95": [
               -0.3059,
               0.2212
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.5016,
             "regression_auroc": 0.4593,
             "dev_t": -0.342891,
@@ -1325,6 +1344,12 @@
             ]
           }
         }
+      },
+      "baselines_confirm": {
+        "n": 60,
+        "never_switch_cost_pp": 0.0,
+        "always_switch_cost_pp": -3.33,
+        "sum_delta": 1
       },
       "incremental_signal": {
         "comparison": "both_minus_prob",
@@ -1456,6 +1481,7 @@
                 -0.1165,
                 0.4626
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.744,
               "regression_auroc": 0.3348,
               "dev_t": null,
@@ -1555,6 +1581,7 @@
                 -0.1887,
                 0.4897
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.68,
               "regression_auroc": 0.3996,
               "dev_t": null,
@@ -1654,6 +1681,7 @@
                 -0.2139,
                 0.4503
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.688,
               "regression_auroc": 0.3348,
               "dev_t": null,
@@ -1749,12 +1777,15 @@
             }
           },
           "champion": "logreg3",
+          "descriptive_dev_champion": "logreg3",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": 0.1876,
             "oof_spearman_ci95": [
               -0.1165,
               0.4626
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.744,
             "regression_auroc": 0.3348,
             "dev_t": null,
@@ -1857,6 +1888,7 @@
                 -0.335,
                 0.1306
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.418,
               "regression_auroc": 0.433,
               "dev_t": 0.101027,
@@ -1956,6 +1988,7 @@
                 -0.1467,
                 0.2234
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.536,
               "regression_auroc": 0.4777,
               "dev_t": null,
@@ -2055,6 +2088,7 @@
                 -0.3708,
                 0.0861
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.388,
               "regression_auroc": 0.442,
               "dev_t": 0.097791,
@@ -2150,12 +2184,15 @@
             }
           },
           "champion": "ridge",
+          "descriptive_dev_champion": "ridge",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": -0.1425,
             "oof_spearman_ci95": [
               -0.3708,
               0.0861
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.388,
             "regression_auroc": 0.442,
             "dev_t": 0.097791,
@@ -2258,6 +2295,7 @@
                 -0.0976,
                 0.4707
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.738,
               "regression_auroc": 0.3884,
               "dev_t": null,
@@ -2357,6 +2395,7 @@
                 -0.37,
                 0.2773
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.515,
               "regression_auroc": 0.3304,
               "dev_t": 0.0,
@@ -2456,6 +2495,7 @@
                 -0.1806,
                 0.4356
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.688,
               "regression_auroc": 0.3527,
               "dev_t": null,
@@ -2551,12 +2591,15 @@
             }
           },
           "champion": "tree3",
+          "descriptive_dev_champion": "tree3",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": -0.0569,
             "oof_spearman_ci95": [
               -0.37,
               0.2773
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.515,
             "regression_auroc": 0.3304,
             "dev_t": 0.0,
@@ -2651,6 +2694,12 @@
             ]
           }
         }
+      },
+      "baselines_confirm": {
+        "n": 60,
+        "never_switch_cost_pp": 0.0,
+        "always_switch_cost_pp": -5.0,
+        "sum_delta": 0
       },
       "incremental_signal": {
         "comparison": "both_minus_prob",
@@ -2782,6 +2831,7 @@
                 -0.1578,
                 0.3985
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.4582,
               "regression_auroc": 0.7068,
               "dev_t": 0.087208,
@@ -2865,6 +2915,7 @@
                 -0.2256,
                 0.3632
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.3509,
               "regression_auroc": 0.7176,
               "dev_t": 0.75,
@@ -2948,6 +2999,7 @@
                 -0.1733,
                 0.3713
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.3782,
               "regression_auroc": 0.7346,
               "dev_t": null,
@@ -3027,12 +3079,15 @@
             }
           },
           "champion": "logreg3",
+          "descriptive_dev_champion": "logreg3",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": 0.1264,
             "oof_spearman_ci95": [
               -0.1578,
               0.3985
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.4582,
             "regression_auroc": 0.7068,
             "dev_t": 0.087208,
@@ -3119,6 +3174,7 @@
                 -0.3904,
                 -0.01
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.3564,
               "regression_auroc": 0.3117,
               "dev_t": null,
@@ -3202,6 +3258,7 @@
                 -0.2735,
                 0.2354
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.5709,
               "regression_auroc": 0.409,
               "dev_t": 0.115385,
@@ -3285,6 +3342,7 @@
                 -0.2626,
                 0.1458
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.48,
               "regression_auroc": 0.4352,
               "dev_t": null,
@@ -3364,12 +3422,15 @@
             }
           },
           "champion": "tree3",
+          "descriptive_dev_champion": "tree3",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": -0.0245,
             "oof_spearman_ci95": [
               -0.2735,
               0.2354
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.5709,
             "regression_auroc": 0.409,
             "dev_t": 0.115385,
@@ -3456,6 +3517,7 @@
                 -0.3358,
                 0.1446
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.2691,
               "regression_auroc": 0.5185,
               "dev_t": null,
@@ -3539,6 +3601,7 @@
                 -0.066,
                 0.4048
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.5545,
               "regression_auroc": 0.6775,
               "dev_t": 1.0,
@@ -3622,6 +3685,7 @@
                 -0.1557,
                 0.3373
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.4473,
               "regression_auroc": 0.6759,
               "dev_t": null,
@@ -3701,12 +3765,15 @@
             }
           },
           "champion": "tree3",
+          "descriptive_dev_champion": "tree3",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": 0.1854,
             "oof_spearman_ci95": [
               -0.066,
               0.4048
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.5545,
             "regression_auroc": 0.6775,
             "dev_t": 1.0,
@@ -3785,6 +3852,12 @@
             ]
           }
         }
+      },
+      "baselines_confirm": {
+        "n": 44,
+        "never_switch_cost_pp": 0.0,
+        "always_switch_cost_pp": 8.64,
+        "sum_delta": 6
       },
       "incremental_signal": {
         "comparison": "both_minus_prob",
@@ -3916,6 +3989,7 @@
                 -0.4911,
                 0.2121
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.4232,
               "regression_auroc": 0.3519,
               "dev_t": 0.06845,
@@ -3999,6 +4073,7 @@
                 -0.6251,
                 -0.2419
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.4205,
               "regression_auroc": 0.409,
               "dev_t": null,
@@ -4082,6 +4157,7 @@
                 -0.4502,
                 0.1642
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.3962,
               "regression_auroc": 0.3611,
               "dev_t": 0.056288,
@@ -4161,12 +4237,15 @@
             }
           },
           "champion": "ridge",
+          "descriptive_dev_champion": "ridge",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": -0.1725,
             "oof_spearman_ci95": [
               -0.4502,
               0.1642
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.3962,
             "regression_auroc": 0.3611,
             "dev_t": 0.056288,
@@ -4253,6 +4332,7 @@
                 -0.2991,
                 0.2498
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.5633,
               "regression_auroc": 0.3704,
               "dev_t": null,
@@ -4336,6 +4416,7 @@
                 -0.2121,
                 0.251
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.4892,
               "regression_auroc": 0.537,
               "dev_t": null,
@@ -4419,6 +4500,7 @@
                 -0.176,
                 0.3682
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.6469,
               "regression_auroc": 0.463,
               "dev_t": null,
@@ -4498,12 +4580,15 @@
             }
           },
           "champion": "logreg3",
+          "descriptive_dev_champion": "logreg3",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": -0.037,
             "oof_spearman_ci95": [
               -0.2991,
               0.2498
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.5633,
             "regression_auroc": 0.3704,
             "dev_t": null,
@@ -4590,6 +4675,7 @@
                 -0.3091,
                 0.4105
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.5553,
               "regression_auroc": 0.5,
               "dev_t": 0.900169,
@@ -4673,6 +4759,7 @@
                 -0.1991,
                 0.8303
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.7803,
               "regression_auroc": 0.5941,
               "dev_t": null,
@@ -4756,6 +4843,7 @@
                 -0.265,
                 0.2941
               ],
+              "oof_spearman_n_boot": 2000,
               "repair_auroc": 0.5175,
               "regression_auroc": 0.4969,
               "dev_t": -0.048973,
@@ -4835,12 +4923,15 @@
             }
           },
           "champion": "logreg3",
+          "descriptive_dev_champion": "logreg3",
+          "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
           "champion_report": {
             "oof_spearman": 0.0428,
             "oof_spearman_ci95": [
               -0.3091,
               0.4105
             ],
+            "oof_spearman_n_boot": 2000,
             "repair_auroc": 0.5553,
             "regression_auroc": 0.5,
             "dev_t": 0.900169,
@@ -4919,6 +5010,12 @@
             ]
           }
         }
+      },
+      "baselines_confirm": {
+        "n": 44,
+        "never_switch_cost_pp": 0.0,
+        "always_switch_cost_pp": -7.27,
+        "sum_delta": -1
       },
       "incremental_signal": {
         "comparison": "both_minus_prob",
