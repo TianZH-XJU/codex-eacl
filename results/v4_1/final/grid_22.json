@@ -1,0 +1,2718 @@
+{
+  "created_utc": "2026-12-07T22:34:03.732672+00:00",
+  "repo_commit": "9c010898c2537bc3429fe2185b614095b2042a1f",
+  "protocol": "v4.1-revision-v2",
+  "metric": "macro_f1",
+  "lam": 0.05,
+  "seeds": [
+    17,
+    23,
+    41,
+    59,
+    73
+  ],
+  "model_calls": 0,
+  "smoke": false,
+  "cells": [
+    "code_laya",
+    "code_vela",
+    "findver_laya",
+    "findver_vela"
+  ],
+  "inputs": {
+    "code_laya": {
+      "train": "results\\v4\\evolution\\cache_train_code_laya.json",
+      "dev": "results\\v4\\evolution\\cache_code_laya.json",
+      "confirm": "results\\v4\\evolution\\cache_confirm_code_laya.json"
+    },
+    "code_vela": {
+      "train": "results\\v4\\evolution\\cache_train_code_vela.json",
+      "dev": "results\\v4\\evolution\\cache_code_vela.json",
+      "confirm": "results\\v4\\evolution\\cache_confirm_code_vela.json"
+    },
+    "findver_laya": {
+      "train": "results\\v4\\evolution\\cache_train_findver_laya.json",
+      "dev": "results\\v4\\evolution\\cache_findver_laya.json",
+      "confirm": "results\\v4\\evolution\\cache_confirm_findver_laya.json"
+    },
+    "findver_vela": {
+      "train": "results\\v4\\evolution\\cache_train_findver_vela.json",
+      "dev": "results\\v4\\evolution\\cache_findver_vela.json",
+      "confirm": "results\\v4\\evolution\\cache_confirm_findver_vela.json"
+    }
+  },
+  "status": "passed",
+  "experiment": "A2 22-point deterministic grid",
+  "data": {
+    "code_laya": {
+      "task": "code",
+      "grid_values": [
+        0.0,
+        0.2,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "n_candidates": 22,
+      "budget_matched": true,
+      "selected_on": "search_train",
+      "splits": {
+        "train": "search_train",
+        "dev": "search_dev",
+        "confirm": "confirm"
+      },
+      "label_checks": {
+        "train": {
+          "n": 60,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        },
+        "dev": {
+          "n": 60,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        },
+        "confirm": {
+          "n": 60,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        }
+      },
+      "selected_train": {
+        "accuracy": 0.5833,
+        "calls_per_row": 1.0833,
+        "n": 60,
+        "n_missing": 0,
+        "macro_f1": 0.5823,
+        "balanced_accuracy": 0.5833,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.5781,
+        "genome": {
+          "lo": 0.8,
+          "hi": 1.0,
+          "use_second": 1
+        },
+        "never_switch": false,
+        "width": 0.2,
+        "switches": 5,
+        "switches_per_row": 0.0833
+      },
+      "n_tied": 1,
+      "tied_genomes_sample": [
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "use_second": 1
+        }
+      ],
+      "tied_sample_truncated": false,
+      "eval_dev": {
+        "accuracy": 0.45,
+        "calls_per_row": 1.2,
+        "n": 60,
+        "n_missing": 0,
+        "macro_f1": 0.4424,
+        "balanced_accuracy": 0.4444,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.4324,
+        "genome": {
+          "lo": 0.8,
+          "hi": 1.0,
+          "use_second": 1
+        },
+        "never_switch": false,
+        "width": 0.2,
+        "switches": 12,
+        "switches_per_row": 0.2
+      },
+      "eval_confirm": {
+        "accuracy": 0.6,
+        "calls_per_row": 1.1833,
+        "n": 60,
+        "n_missing": 0,
+        "macro_f1": 0.596,
+        "balanced_accuracy": 0.596,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.5868,
+        "genome": {
+          "lo": 0.8,
+          "hi": 1.0,
+          "use_second": 1
+        },
+        "never_switch": false,
+        "width": 0.2,
+        "switches": 11,
+        "switches_per_row": 0.1833
+      },
+      "train_selected_best_fixed_action": "noul",
+      "train_selected_best_fixed_metrics": {
+        "action": "noul",
+        "dev": {
+          "n": 60,
+          "n_positive": 24,
+          "accuracy": 0.45,
+          "macro_f1": 0.4486,
+          "balanced_accuracy": 0.4792,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.4486
+        },
+        "confirm": {
+          "n": 60,
+          "n_positive": 27,
+          "accuracy": 0.55,
+          "macro_f1": 0.5489,
+          "balanced_accuracy": 0.5606,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.5489
+        }
+      },
+      "fixed_baselines": {
+        "dev": {
+          "noul_only": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.45,
+            "macro_f1": 0.4486,
+            "balanced_accuracy": 0.4792,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4486
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.65,
+            "macro_f1": 0.5225,
+            "balanced_accuracy": 0.5694,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5225
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.65,
+            "macro_f1": 0.5225,
+            "balanced_accuracy": 0.5694,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5225
+          }
+        },
+        "confirm": {
+          "noul_only": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.55,
+            "macro_f1": 0.5489,
+            "balanced_accuracy": 0.5606,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5489
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.5667,
+            "macro_f1": 0.4222,
+            "balanced_accuracy": 0.5219,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4222
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.55,
+            "macro_f1": 0.5489,
+            "balanced_accuracy": 0.5606,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5489
+          }
+        }
+      },
+      "all_train": [
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.0667,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5499,
+          "balanced_accuracy": 0.55,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5466,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.2,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 4,
+          "switches_per_row": 0.0667
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.25,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5155,
+          "balanced_accuracy": 0.5167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.503,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.4,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 15,
+          "switches_per_row": 0.25
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.4833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5155,
+          "balanced_accuracy": 0.5167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4913,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.5,
+          "switches": 29,
+          "switches_per_row": 0.4833
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.6667,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.491,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4577,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 40,
+          "switches_per_row": 0.6667
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.9167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4375,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3917,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.8,
+          "switches": 55,
+          "switches_per_row": 0.9167
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 2.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4444,
+          "balanced_accuracy": 0.5333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3944,
+          "genome": {
+            "lo": 0.0,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 1.0,
+          "switches": 60,
+          "switches_per_row": 1.0
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.1833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5155,
+          "balanced_accuracy": 0.5167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5063,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.4,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 11,
+          "switches_per_row": 0.1833
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.4167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5155,
+          "balanced_accuracy": 0.5167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4947,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.3,
+          "switches": 25,
+          "switches_per_row": 0.4167
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.6,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.491,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.461,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 36,
+          "switches_per_row": 0.6
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.85,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4375,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.395,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 51,
+          "switches_per_row": 0.85
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.9333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4444,
+          "balanced_accuracy": 0.5333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3977,
+          "genome": {
+            "lo": 0.2,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.8,
+          "switches": 56,
+          "switches_per_row": 0.9333
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.2333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5499,
+          "balanced_accuracy": 0.55,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5382,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.1,
+          "switches": 14,
+          "switches_per_row": 0.2333
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.4167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.52,
+          "balanced_accuracy": 0.5333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4992,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 25,
+          "switches_per_row": 0.4167
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.6667,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4608,
+          "balanced_accuracy": 0.5333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4275,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 40,
+          "switches_per_row": 0.6667
+        },
+        {
+          "accuracy": 0.5667,
+          "calls_per_row": 1.75,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4665,
+          "balanced_accuracy": 0.5667,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.429,
+          "genome": {
+            "lo": 0.4,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 45,
+          "switches_per_row": 0.75
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.1833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.52,
+          "balanced_accuracy": 0.5333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5108,
+          "genome": {
+            "lo": 0.5,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.1,
+          "switches": 11,
+          "switches_per_row": 0.1833
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.4333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4608,
+          "balanced_accuracy": 0.5333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4391,
+          "genome": {
+            "lo": 0.5,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.3,
+          "switches": 26,
+          "switches_per_row": 0.4333
+        },
+        {
+          "accuracy": 0.5667,
+          "calls_per_row": 1.5167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4665,
+          "balanced_accuracy": 0.5667,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4407,
+          "genome": {
+            "lo": 0.5,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.5,
+          "switches": 31,
+          "switches_per_row": 0.5167
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.25,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5343,
+          "balanced_accuracy": 0.55,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5218,
+          "genome": {
+            "lo": 0.6,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 15,
+          "switches_per_row": 0.25
+        },
+        {
+          "accuracy": 0.5833,
+          "calls_per_row": 1.3333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5556,
+          "balanced_accuracy": 0.5833,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5389,
+          "genome": {
+            "lo": 0.6,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 20,
+          "switches_per_row": 0.3333
+        },
+        {
+          "accuracy": 0.5833,
+          "calls_per_row": 1.0833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5823,
+          "balanced_accuracy": 0.5833,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5781,
+          "genome": {
+            "lo": 0.8,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 5,
+          "switches_per_row": 0.0833
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5499,
+          "balanced_accuracy": 0.55,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5499,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "use_second": 0
+          },
+          "never_switch": true,
+          "width": 0.0,
+          "switches": 0,
+          "switches_per_row": 0.0
+        }
+      ]
+    },
+    "code_vela": {
+      "task": "code",
+      "grid_values": [
+        0.0,
+        0.2,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "n_candidates": 22,
+      "budget_matched": true,
+      "selected_on": "search_train",
+      "splits": {
+        "train": "search_train",
+        "dev": "search_dev",
+        "confirm": "confirm"
+      },
+      "label_checks": {
+        "train": {
+          "n": 60,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        },
+        "dev": {
+          "n": 60,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        },
+        "confirm": {
+          "n": 60,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        }
+      },
+      "selected_train": {
+        "accuracy": 0.5167,
+        "calls_per_row": 2.0,
+        "n": 60,
+        "n_missing": 0,
+        "macro_f1": 0.4334,
+        "balanced_accuracy": 0.5167,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.3834,
+        "genome": {
+          "lo": 0.0,
+          "hi": 0.8,
+          "use_second": 1
+        },
+        "never_switch": false,
+        "width": 0.8,
+        "switches": 60,
+        "switches_per_row": 1.0
+      },
+      "n_tied": 2,
+      "tied_genomes_sample": [
+        {
+          "lo": 0.0,
+          "hi": 0.8,
+          "use_second": 1
+        },
+        {
+          "lo": 0.0,
+          "hi": 1.0,
+          "use_second": 1
+        }
+      ],
+      "tied_sample_truncated": false,
+      "eval_dev": {
+        "accuracy": 0.6667,
+        "calls_per_row": 2.0,
+        "n": 60,
+        "n_missing": 0,
+        "macro_f1": 0.5342,
+        "balanced_accuracy": 0.5833,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.4842,
+        "genome": {
+          "lo": 0.0,
+          "hi": 0.8,
+          "use_second": 1
+        },
+        "never_switch": false,
+        "width": 0.8,
+        "switches": 60,
+        "switches_per_row": 1.0
+      },
+      "eval_confirm": {
+        "accuracy": 0.5667,
+        "calls_per_row": 2.0,
+        "n": 60,
+        "n_missing": 0,
+        "macro_f1": 0.5238,
+        "balanced_accuracy": 0.5421,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.4738,
+        "genome": {
+          "lo": 0.0,
+          "hi": 0.8,
+          "use_second": 1
+        },
+        "never_switch": false,
+        "width": 0.8,
+        "switches": 60,
+        "switches_per_row": 1.0
+      },
+      "train_selected_best_fixed_action": "choice",
+      "train_selected_best_fixed_metrics": {
+        "action": "choice",
+        "dev": {
+          "n": 60,
+          "n_positive": 24,
+          "accuracy": 0.6667,
+          "macro_f1": 0.5342,
+          "balanced_accuracy": 0.5833,
+          "action": "choice",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.5342
+        },
+        "confirm": {
+          "n": 60,
+          "n_positive": 27,
+          "accuracy": 0.5667,
+          "macro_f1": 0.5238,
+          "balanced_accuracy": 0.5421,
+          "action": "choice",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.5238
+        }
+      },
+      "fixed_baselines": {
+        "dev": {
+          "noul_only": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.6333,
+            "macro_f1": 0.5312,
+            "balanced_accuracy": 0.5625,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5312
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.6667,
+            "macro_f1": 0.5342,
+            "balanced_accuracy": 0.5833,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5342
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.6667,
+            "macro_f1": 0.5342,
+            "balanced_accuracy": 0.5833,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5342
+          }
+        },
+        "confirm": {
+          "noul_only": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.5667,
+            "macro_f1": 0.446,
+            "balanced_accuracy": 0.5253,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.446
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.5667,
+            "macro_f1": 0.5238,
+            "balanced_accuracy": 0.5421,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5238
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.5667,
+            "macro_f1": 0.5238,
+            "balanced_accuracy": 0.5421,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5238
+          }
+        }
+      },
+      "all_train": [
+        {
+          "accuracy": 0.4333,
+          "calls_per_row": 1.05,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3453,
+          "balanced_accuracy": 0.4333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3428,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.2,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 3,
+          "switches_per_row": 0.05
+        },
+        {
+          "accuracy": 0.4333,
+          "calls_per_row": 1.5667,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3773,
+          "balanced_accuracy": 0.4333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.349,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.4,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 34,
+          "switches_per_row": 0.5667
+        },
+        {
+          "accuracy": 0.4333,
+          "calls_per_row": 1.8833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.39,
+          "balanced_accuracy": 0.4333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3458,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.5,
+          "switches": 53,
+          "switches_per_row": 0.8833
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.9833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4223,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3731,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 59,
+          "switches_per_row": 0.9833
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 2.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4334,
+          "balanced_accuracy": 0.5167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3834,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.8,
+          "switches": 60,
+          "switches_per_row": 1.0
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 2.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4334,
+          "balanced_accuracy": 0.5167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3834,
+          "genome": {
+            "lo": 0.0,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 1.0,
+          "switches": 60,
+          "switches_per_row": 1.0
+        },
+        {
+          "accuracy": 0.4167,
+          "calls_per_row": 1.5167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3517,
+          "balanced_accuracy": 0.4167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3259,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.4,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 31,
+          "switches_per_row": 0.5167
+        },
+        {
+          "accuracy": 0.4167,
+          "calls_per_row": 1.8333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3658,
+          "balanced_accuracy": 0.4167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3241,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.3,
+          "switches": 50,
+          "switches_per_row": 0.8333
+        },
+        {
+          "accuracy": 0.4833,
+          "calls_per_row": 1.9333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3943,
+          "balanced_accuracy": 0.4833,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3476,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 56,
+          "switches_per_row": 0.9333
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.95,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4048,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3573,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 57,
+          "switches_per_row": 0.95
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.95,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4048,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3573,
+          "genome": {
+            "lo": 0.2,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.8,
+          "switches": 57,
+          "switches_per_row": 0.95
+        },
+        {
+          "accuracy": 0.4167,
+          "calls_per_row": 1.3167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3352,
+          "balanced_accuracy": 0.4167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3194,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.1,
+          "switches": 19,
+          "switches_per_row": 0.3167
+        },
+        {
+          "accuracy": 0.4833,
+          "calls_per_row": 1.4167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3521,
+          "balanced_accuracy": 0.4833,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3313,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 25,
+          "switches_per_row": 0.4167
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.4333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3608,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3391,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 26,
+          "switches_per_row": 0.4333
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.4333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3608,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3391,
+          "genome": {
+            "lo": 0.4,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 26,
+          "switches_per_row": 0.4333
+        },
+        {
+          "accuracy": 0.4833,
+          "calls_per_row": 1.1,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3258,
+          "balanced_accuracy": 0.4833,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3208,
+          "genome": {
+            "lo": 0.5,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.1,
+          "switches": 6,
+          "switches_per_row": 0.1
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.1167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3333,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3275,
+          "genome": {
+            "lo": 0.5,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.3,
+          "switches": 7,
+          "switches_per_row": 0.1167
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.1167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3333,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3275,
+          "genome": {
+            "lo": 0.5,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.5,
+          "switches": 7,
+          "switches_per_row": 0.1167
+        },
+        {
+          "accuracy": 0.4333,
+          "calls_per_row": 1.0167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3254,
+          "balanced_accuracy": 0.4333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3246,
+          "genome": {
+            "lo": 0.6,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 1,
+          "switches_per_row": 0.0167
+        },
+        {
+          "accuracy": 0.4333,
+          "calls_per_row": 1.0167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3254,
+          "balanced_accuracy": 0.4333,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3246,
+          "genome": {
+            "lo": 0.6,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 1,
+          "switches_per_row": 0.0167
+        },
+        {
+          "accuracy": 0.4167,
+          "calls_per_row": 1.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3162,
+          "balanced_accuracy": 0.4167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3162,
+          "genome": {
+            "lo": 0.8,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 0,
+          "switches_per_row": 0.0
+        },
+        {
+          "accuracy": 0.4167,
+          "calls_per_row": 1.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3162,
+          "balanced_accuracy": 0.4167,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3162,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "use_second": 0
+          },
+          "never_switch": true,
+          "width": 0.0,
+          "switches": 0,
+          "switches_per_row": 0.0
+        }
+      ]
+    },
+    "findver_laya": {
+      "task": "findver",
+      "grid_values": [
+        0.0,
+        0.2,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "n_candidates": 22,
+      "budget_matched": true,
+      "selected_on": "search_train",
+      "splits": {
+        "train": "search_train",
+        "dev": "search_dev",
+        "confirm": "confirm"
+      },
+      "label_checks": {
+        "train": {
+          "n": 60,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        },
+        "dev": {
+          "n": 59,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        },
+        "confirm": {
+          "n": 44,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        }
+      },
+      "selected_train": {
+        "accuracy": 0.5667,
+        "calls_per_row": 1.25,
+        "n": 60,
+        "n_missing": 0,
+        "macro_f1": 0.5662,
+        "balanced_accuracy": 0.5758,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.5537,
+        "genome": {
+          "lo": 0.2,
+          "hi": 0.4,
+          "use_second": 1
+        },
+        "never_switch": false,
+        "width": 0.2,
+        "switches": 15,
+        "switches_per_row": 0.25
+      },
+      "n_tied": 1,
+      "tied_genomes_sample": [
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "use_second": 1
+        }
+      ],
+      "tied_sample_truncated": false,
+      "eval_dev": {
+        "accuracy": 0.661,
+        "calls_per_row": 1.2542,
+        "n": 59,
+        "n_missing": 0,
+        "macro_f1": 0.6609,
+        "balanced_accuracy": 0.6636,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.6482,
+        "genome": {
+          "lo": 0.2,
+          "hi": 0.4,
+          "use_second": 1
+        },
+        "never_switch": false,
+        "width": 0.2,
+        "switches": 15,
+        "switches_per_row": 0.2542
+      },
+      "eval_confirm": {
+        "accuracy": 0.6136,
+        "calls_per_row": 1.3182,
+        "n": 44,
+        "n_missing": 0,
+        "macro_f1": 0.5879,
+        "balanced_accuracy": 0.5893,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.572,
+        "genome": {
+          "lo": 0.2,
+          "hi": 0.4,
+          "use_second": 1
+        },
+        "never_switch": false,
+        "width": 0.2,
+        "switches": 14,
+        "switches_per_row": 0.3182
+      },
+      "train_selected_best_fixed_action": "noul",
+      "train_selected_best_fixed_metrics": {
+        "action": "noul",
+        "dev": {
+          "n": 59,
+          "n_positive": 28,
+          "accuracy": 0.7119,
+          "macro_f1": 0.7089,
+          "balanced_accuracy": 0.7085,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.7089
+        },
+        "confirm": {
+          "n": 44,
+          "n_positive": 28,
+          "accuracy": 0.5,
+          "macro_f1": 0.4958,
+          "balanced_accuracy": 0.5134,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.4958
+        }
+      },
+      "fixed_baselines": {
+        "dev": {
+          "noul_only": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.7119,
+            "macro_f1": 0.7089,
+            "balanced_accuracy": 0.7085,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.7089
+          },
+          "choice_only": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.6441,
+            "macro_f1": 0.6374,
+            "balanced_accuracy": 0.6526,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6374
+          },
+          "descriptive_best_fixed_single": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.7119,
+            "macro_f1": 0.7089,
+            "balanced_accuracy": 0.7085,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.7089
+          }
+        },
+        "confirm": {
+          "noul_only": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.5,
+            "macro_f1": 0.4958,
+            "balanced_accuracy": 0.5134,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4958
+          },
+          "choice_only": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.6364,
+            "macro_f1": 0.6071,
+            "balanced_accuracy": 0.6071,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6071
+          },
+          "descriptive_best_fixed_single": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.6364,
+            "macro_f1": 0.6071,
+            "balanced_accuracy": 0.6071,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6071
+          }
+        }
+      },
+      "all_train": [
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.2667,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5286,
+          "balanced_accuracy": 0.5488,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5153,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.2,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 16,
+          "switches_per_row": 0.2667
+        },
+        {
+          "accuracy": 0.5667,
+          "calls_per_row": 1.5167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5662,
+          "balanced_accuracy": 0.5758,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5404,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.4,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 31,
+          "switches_per_row": 0.5167
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.65,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5312,
+          "balanced_accuracy": 0.532,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4987,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.5,
+          "switches": 39,
+          "switches_per_row": 0.65
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.75,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5312,
+          "balanced_accuracy": 0.532,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4937,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 45,
+          "switches_per_row": 0.75
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.9,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5155,
+          "balanced_accuracy": 0.5168,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4705,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.8,
+          "switches": 54,
+          "switches_per_row": 0.9
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 2.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5155,
+          "balanced_accuracy": 0.5168,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4655,
+          "genome": {
+            "lo": 0.0,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 1.0,
+          "switches": 60,
+          "switches_per_row": 1.0
+        },
+        {
+          "accuracy": 0.5667,
+          "calls_per_row": 1.25,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5662,
+          "balanced_accuracy": 0.5758,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5537,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.4,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 15,
+          "switches_per_row": 0.25
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.3833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5312,
+          "balanced_accuracy": 0.532,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.512,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.3,
+          "switches": 23,
+          "switches_per_row": 0.3833
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.4833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5312,
+          "balanced_accuracy": 0.532,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.507,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 29,
+          "switches_per_row": 0.4833
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.6333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5155,
+          "balanced_accuracy": 0.5168,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4838,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 38,
+          "switches_per_row": 0.6333
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.7333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5155,
+          "balanced_accuracy": 0.5168,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4788,
+          "genome": {
+            "lo": 0.2,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.8,
+          "switches": 44,
+          "switches_per_row": 0.7333
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.1333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4933,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.1,
+          "switches": 8,
+          "switches_per_row": 0.1333
+        },
+        {
+          "accuracy": 0.5,
+          "calls_per_row": 1.2333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4883,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 14,
+          "switches_per_row": 0.2333
+        },
+        {
+          "accuracy": 0.4833,
+          "calls_per_row": 1.3833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4832,
+          "balanced_accuracy": 0.4899,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.464,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 23,
+          "switches_per_row": 0.3833
+        },
+        {
+          "accuracy": 0.4833,
+          "calls_per_row": 1.4833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4832,
+          "balanced_accuracy": 0.4899,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.459,
+          "genome": {
+            "lo": 0.4,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 29,
+          "switches_per_row": 0.4833
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.1,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5286,
+          "balanced_accuracy": 0.5488,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5236,
+          "genome": {
+            "lo": 0.5,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.1,
+          "switches": 6,
+          "switches_per_row": 0.1
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.25,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.51,
+          "balanced_accuracy": 0.5337,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4975,
+          "genome": {
+            "lo": 0.5,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.3,
+          "switches": 15,
+          "switches_per_row": 0.25
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.35,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.51,
+          "balanced_accuracy": 0.5337,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4925,
+          "genome": {
+            "lo": 0.5,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.5,
+          "switches": 21,
+          "switches_per_row": 0.35
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.15,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.51,
+          "balanced_accuracy": 0.5337,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5025,
+          "genome": {
+            "lo": 0.6,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 9,
+          "switches_per_row": 0.15
+        },
+        {
+          "accuracy": 0.5167,
+          "calls_per_row": 1.25,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.51,
+          "balanced_accuracy": 0.5337,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4975,
+          "genome": {
+            "lo": 0.6,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 15,
+          "switches_per_row": 0.25
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.1,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5286,
+          "balanced_accuracy": 0.5488,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5236,
+          "genome": {
+            "lo": 0.8,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 6,
+          "switches_per_row": 0.1
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.5286,
+          "balanced_accuracy": 0.5488,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.5286,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "use_second": 0
+          },
+          "never_switch": true,
+          "width": 0.0,
+          "switches": 0,
+          "switches_per_row": 0.0
+        }
+      ]
+    },
+    "findver_vela": {
+      "task": "findver",
+      "grid_values": [
+        0.0,
+        0.2,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "n_candidates": 22,
+      "budget_matched": true,
+      "selected_on": "search_train",
+      "splits": {
+        "train": "search_train",
+        "dev": "search_dev",
+        "confirm": "confirm"
+      },
+      "label_checks": {
+        "train": {
+          "n": 60,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        },
+        "dev": {
+          "n": 59,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        },
+        "confirm": {
+          "n": 44,
+          "unknown": 0,
+          "mismatch": 0,
+          "missing_switch_correct": 0
+        }
+      },
+      "selected_train": {
+        "accuracy": 0.5333,
+        "calls_per_row": 1.0,
+        "n": 60,
+        "n_missing": 0,
+        "macro_f1": 0.475,
+        "balanced_accuracy": 0.5051,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.475,
+        "genome": {
+          "lo": 0.0,
+          "hi": 0.0,
+          "use_second": 0
+        },
+        "never_switch": true,
+        "width": 0.0,
+        "switches": 0,
+        "switches_per_row": 0.0
+      },
+      "n_tied": 2,
+      "tied_genomes_sample": [
+        {
+          "lo": 0.0,
+          "hi": 0.2,
+          "use_second": 1
+        },
+        {
+          "lo": 0.0,
+          "hi": 0.0,
+          "use_second": 0
+        }
+      ],
+      "tied_sample_truncated": false,
+      "eval_dev": {
+        "accuracy": 0.4576,
+        "calls_per_row": 1.0,
+        "n": 59,
+        "n_missing": 0,
+        "macro_f1": 0.4201,
+        "balanced_accuracy": 0.4718,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.4201,
+        "genome": {
+          "lo": 0.0,
+          "hi": 0.0,
+          "use_second": 0
+        },
+        "never_switch": true,
+        "width": 0.0,
+        "switches": 0,
+        "switches_per_row": 0.0
+      },
+      "eval_confirm": {
+        "accuracy": 0.7045,
+        "calls_per_row": 1.0,
+        "n": 44,
+        "n_missing": 0,
+        "macro_f1": 0.6174,
+        "balanced_accuracy": 0.6205,
+        "lam": 0.05,
+        "primary": "macro_f1",
+        "scalar": 0.6174,
+        "genome": {
+          "lo": 0.0,
+          "hi": 0.0,
+          "use_second": 0
+        },
+        "never_switch": true,
+        "width": 0.0,
+        "switches": 0,
+        "switches_per_row": 0.0
+      },
+      "train_selected_best_fixed_action": "noul",
+      "train_selected_best_fixed_metrics": {
+        "action": "noul",
+        "dev": {
+          "n": 59,
+          "n_positive": 28,
+          "accuracy": 0.4576,
+          "macro_f1": 0.4201,
+          "balanced_accuracy": 0.4718,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.4201
+        },
+        "confirm": {
+          "n": 44,
+          "n_positive": 28,
+          "accuracy": 0.7045,
+          "macro_f1": 0.6174,
+          "balanced_accuracy": 0.6205,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.6174
+        }
+      },
+      "fixed_baselines": {
+        "dev": {
+          "noul_only": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.4576,
+            "macro_f1": 0.4201,
+            "balanced_accuracy": 0.4718,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4201
+          },
+          "choice_only": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.4576,
+            "macro_f1": 0.314,
+            "balanced_accuracy": 0.4821,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.314
+          },
+          "descriptive_best_fixed_single": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.4576,
+            "macro_f1": 0.4201,
+            "balanced_accuracy": 0.4718,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4201
+          }
+        },
+        "confirm": {
+          "noul_only": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.7045,
+            "macro_f1": 0.6174,
+            "balanced_accuracy": 0.6205,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6174
+          },
+          "choice_only": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.6818,
+            "macro_f1": 0.5111,
+            "balanced_accuracy": 0.5625,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5111
+          },
+          "descriptive_best_fixed_single": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.7045,
+            "macro_f1": 0.6174,
+            "balanced_accuracy": 0.6205,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6174
+          }
+        }
+      },
+      "all_train": [
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.475,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.475,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.2,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 0,
+          "switches_per_row": 0.0
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.1333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4034,
+          "balanced_accuracy": 0.4916,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3967,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.4,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 8,
+          "switches_per_row": 0.1333
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.2167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3548,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.344,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.5,
+          "switches": 13,
+          "switches_per_row": 0.2167
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.3167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3548,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.339,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 19,
+          "switches_per_row": 0.3167
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.85,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3548,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3123,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.8,
+          "switches": 51,
+          "switches_per_row": 0.85
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 2.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3548,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3048,
+          "genome": {
+            "lo": 0.0,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 1.0,
+          "switches": 60,
+          "switches_per_row": 1.0
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.1333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4034,
+          "balanced_accuracy": 0.4916,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3967,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.4,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 8,
+          "switches_per_row": 0.1333
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.2167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3548,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.344,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.3,
+          "switches": 13,
+          "switches_per_row": 0.2167
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.3167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3548,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.339,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 19,
+          "switches_per_row": 0.3167
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.85,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3548,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3123,
+          "genome": {
+            "lo": 0.2,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 51,
+          "switches_per_row": 0.85
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 2.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.3548,
+          "balanced_accuracy": 0.5,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.3048,
+          "genome": {
+            "lo": 0.2,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.8,
+          "switches": 60,
+          "switches_per_row": 1.0
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.0833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4555,
+          "balanced_accuracy": 0.5135,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4513,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.5,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.1,
+          "switches": 5,
+          "switches_per_row": 0.0833
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.1833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4555,
+          "balanced_accuracy": 0.5135,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4463,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 11,
+          "switches_per_row": 0.1833
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.7167,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4555,
+          "balanced_accuracy": 0.5135,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4197,
+          "genome": {
+            "lo": 0.4,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 43,
+          "switches_per_row": 0.7167
+        },
+        {
+          "accuracy": 0.55,
+          "calls_per_row": 1.8667,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.4555,
+          "balanced_accuracy": 0.5135,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4122,
+          "genome": {
+            "lo": 0.4,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.6,
+          "switches": 52,
+          "switches_per_row": 0.8667
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.1,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.475,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.47,
+          "genome": {
+            "lo": 0.5,
+            "hi": 0.6,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.1,
+          "switches": 6,
+          "switches_per_row": 0.1
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.6333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.475,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4433,
+          "genome": {
+            "lo": 0.5,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.3,
+          "switches": 38,
+          "switches_per_row": 0.6333
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.7833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.475,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4358,
+          "genome": {
+            "lo": 0.5,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.5,
+          "switches": 47,
+          "switches_per_row": 0.7833
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.5333,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.475,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4483,
+          "genome": {
+            "lo": 0.6,
+            "hi": 0.8,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 32,
+          "switches_per_row": 0.5333
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.6833,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.475,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4408,
+          "genome": {
+            "lo": 0.6,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.4,
+          "switches": 41,
+          "switches_per_row": 0.6833
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.15,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.475,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.4675,
+          "genome": {
+            "lo": 0.8,
+            "hi": 1.0,
+            "use_second": 1
+          },
+          "never_switch": false,
+          "width": 0.2,
+          "switches": 9,
+          "switches_per_row": 0.15
+        },
+        {
+          "accuracy": 0.5333,
+          "calls_per_row": 1.0,
+          "n": 60,
+          "n_missing": 0,
+          "macro_f1": 0.475,
+          "balanced_accuracy": 0.5051,
+          "lam": 0.05,
+          "primary": "macro_f1",
+          "scalar": 0.475,
+          "genome": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "use_second": 0
+          },
+          "never_switch": true,
+          "width": 0.0,
+          "switches": 0,
+          "switches_per_row": 0.0
+        }
+      ]
+    }
+  }
+}

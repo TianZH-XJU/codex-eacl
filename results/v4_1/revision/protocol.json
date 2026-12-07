@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-12-07T22:13:20.536747+00:00",
+  "repo_commit": "9c010898c2537bc3429fe2185b614095b2042a1f",
+  "protocol": "v4.1-revision-v2",
+  "scope": [
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+  ],
+  "cells": [
+    "code_laya",
+    "code_vela",
+    "findver_laya",
+    "findver_vela"
+  ],
+  "splits": {
+    "search_train": "results/v4/evolution/cache_train_<cell>.json",
+    "selection_dev": "results/v4/evolution/cache_<cell>.json",
+    "confirm": "results/v4/evolution/cache_confirm_<cell>.json"
+  },
+  "confirm_status": "held-out report pool; inspected during earlier analysis; not a fresh blind test",
+  "locked_test": "consumed; not used",
+  "primary_metric": "macro_f1",
+  "secondary_metrics": [
+    "accuracy",
+    "balanced_accuracy"
+  ],
+  "fitness": "macro_f1 - 0.05*(calls_per_row-1)",
+  "grid_values": [
+    0.0,
+    0.2,
+    0.4,
+    0.5,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "grid_candidates": 22,
+  "exhaustive_candidates_max": 1831,
+  "seeds": [
+    17,
+    23,
+    41
+  ],
+  "model_calls": 0,
+  "outputs": {
+    "A1": "results/v4_1/final/choice_only_baseline.json",
+    "A2": "results/v4_1/final/grid_22.json",
+    "A3": "results/v4_1/final/exhaustive_band.json",
+    "A5": "results/v4_1/final/utility_text_features.json",
+    "A6": "results/v4_1/final/revision_stats.json"
+  },
+  "status": "A0_complete_experiments_not_started",
+  "notes": [
+    "No test labels used.",
+    "A3 is exact band enumeration, not budget-matched.",
+    "A5 text features use input text only; no Choice output or gold."
+  ]
+}

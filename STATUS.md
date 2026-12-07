@@ -13,6 +13,20 @@ Plan v2 changes: A0 first, B7 last; A5 narrowed to lightweight text features; A2
 
 Official EACL 2027 SRW dates verified: mentor feedback 2026-12-05 (passed); direct submission 2026-12-15 (AoE); long paper 8 pages content + unlimited references. No experiments or paper edits were run in this planning step.
 
+## 2026-12-07 revision experiments A0–A5 (cache-only, no model calls)
+
+**A0 frozen.** `REVISION_PROTOCOL.md` + `results/v4_1/revision/protocol.json`. Four cells; confirm is a previously inspected frozen report pool; locked_test not used; 0 model calls.
+
+**A1 CHOICE-only.** `results/v4_1/final/choice_only_baseline.json`. Four cells × train/dev/confirm; label checks 0 unknown/0 mismatch. Train-selected best fixed single action: code_laya NOUL, code_vela CHOICE, findver_laya NOUL, findver_vela NOUL. Against this frozen comparator, GA beats it on confirm in code_laya seed 73 (+0.0065 J) and findver_laya seeds 17/23/73 (+0.0694/+0.0251/+0.0274 J); code_vela and findver_vela show no positive seed. This invalidates the blanket “no GA genome beats the better fixed action” wording; the paper must distinguish train-selected from heldout-descriptive fixed actions. Many GA seeds are degenerate: 10/20 confirm seed×cell genomes never switch, and 3/20 switch all rows (code_vela), so the old null is partly “the genome is the fixed action”.
+
+**A2 22-point grid.** `results/v4_1/final/grid_22.json`; exactly 22 candidates (21 `l<h` + never), selected on search_train, budget-matched. Train J beats the frozen fixed action in 3/4 cells. Heldout: only code_laya confirm (+0.0379 J vs frozen) and findver_laya confirm (+0.0762) exceed the frozen action; code_vela is switch-all and −0.05 J; findver_vela selects never-switch (0.0 J). The code_vela band is unidentifiable because the max Noul probability is below the upper endpoint.
+
+**A3 exhaustive band.** `results/v4_1/final/exhaustive_band.json`; 1,831 candidates (1,830 intervals + never), selected on search_train, not budget-matched. It reaches better train J than GA in 3/4 cells but does not transfer: code_laya confirm switches 0 rows (J = NOUL), findver_laya dev is +0.0138 J vs frozen, and findver_vela confirm is +0.0179 vs the descriptive heldout action with `n_tied=2` disjoint narrow bands. Across A2/A3, only 3/16 heldout evaluations exceed the best 1-call fixed action; the largest is +0.0379 J and two are one-row effects. The defensible claim is “the band class fits in-sample but does not transfer”, not “no routing signal exists”.
+
+**A5 lightweight text features.** `results/v4_1/final/utility_text_features.json`; four cells; arms `prob` (control), `text` (length-only), `both` (prob+text); 5,000 paired group-bootstrap reps; status passed. No `both_minus_prob` interval is positive: findver_vela ridge is −2.27 pp [−3.19,−1.25] (uncorrected negative), all other model/cell intervals include zero. Text features do not rescue signed-utility prediction; A6 Holm is still pending.
+
+**A6.** `scripts/analyze_revision_stats.py` + `tests/test_revision_stats.py` written; code review pending; no A6 full run yet. `pytest tests/ -q`: **230 passed**.
+
 ## v4.1 paper wrap-up (2026-11-02)
 
 **Deliverables built.** English ACL review paper at `paper/acl/main.pdf` (10 pages total; main content pages 1-8, references p.9-10; no appendix after references), with six top-level sections and no subsection headings. Chinese review version at `paper/acl_zh/main.pdf` (14 pages, xelatex + ctex, same six sections, translated tables and captions; references p.10-14 and last). Both PDFs compile without undefined references, overfull hboxes or LaTeX errors. The body now carries Figure 1 (pipeline), Figure 2 (headroom) and Tables 1-3 (complementarity, signed utility, ProcessBench selective prediction); the remaining diagnostic figures/tables stay in the repository as supplementary source but are not printed after the references.

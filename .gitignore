@@ -61,3 +61,6 @@ paper/**/errors-*.png
 results/v4_1/locked_test/manifest_*.json
 results/v4_1/locked_test/*_run.log
 texput.log
+
+# Revision smoke outputs (reproducible; final artifacts stay in results/v4_1/final/)
+results/v4_1/revision/smoke/

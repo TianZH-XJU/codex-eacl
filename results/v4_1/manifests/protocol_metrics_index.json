@@ -356,6 +356,98 @@
       ],
       "has_run_manifest": true,
       "has_git_sha": true
+    },
+    "revision_protocol": {
+      "file": "results/v4_1/revision/protocol.json",
+      "experiment_id": "A0",
+      "protocol_version": "v4.1-revision-v2",
+      "status": "frozen",
+      "cells": [
+        "code_laya",
+        "code_vela",
+        "findver_laya",
+        "findver_vela"
+      ],
+      "pools": "search_train -> selection_dev(search_dev) -> confirm; locked_test not used",
+      "has_run_manifest": false,
+      "has_git_sha": true
+    },
+    "choice_only_baseline": {
+      "file": "results/v4_1/final/choice_only_baseline.json",
+      "experiment_id": "A1",
+      "protocol_version": "v4.1-revision-v2",
+      "status": "passed",
+      "cells": [
+        "code_laya",
+        "code_vela",
+        "findver_laya",
+        "findver_vela"
+      ],
+      "pools": "train/dev/confirm; 1-call CHOICE-only vs NOUL-only; GA vs train-selected fixed",
+      "model_calls": 0,
+      "has_run_manifest": false,
+      "has_git_sha": true
+    },
+    "grid_22": {
+      "file": "results/v4_1/final/grid_22.json",
+      "experiment_id": "A2",
+      "protocol_version": "v4.1-revision-v2",
+      "status": "passed",
+      "cells": [
+        "code_laya",
+        "code_vela",
+        "findver_laya",
+        "findver_vela"
+      ],
+      "n_candidates": 22,
+      "budget_matched": true,
+      "selected_on": "search_train",
+      "model_calls": 0,
+      "has_run_manifest": false,
+      "has_git_sha": true
+    },
+    "exhaustive_band": {
+      "file": "results/v4_1/final/exhaustive_band.json",
+      "experiment_id": "A3",
+      "protocol_version": "v4.1-revision-v2",
+      "status": "passed",
+      "cells": [
+        "code_laya",
+        "code_vela",
+        "findver_laya",
+        "findver_vela"
+      ],
+      "n_candidates": 1831,
+      "n_intervals": 1830,
+      "budget_matched": false,
+      "selected_on": "search_train",
+      "model_calls": 0,
+      "has_run_manifest": false,
+      "has_git_sha": true
+    },
+    "utility_text_features": {
+      "file": "results/v4_1/final/utility_text_features.json",
+      "experiment_id": "A5",
+      "protocol_version": "v4.1-revision-v2",
+      "status": "passed",
+      "cells": [
+        "code_laya",
+        "code_vela",
+        "findver_laya",
+        "findver_vela"
+      ],
+      "pools": "train OOF -> dev threshold -> confirm frozen",
+      "arms": [
+        "prob",
+        "text",
+        "both"
+      ],
+      "comparison": "both_minus_prob paired group bootstrap",
+      "model_calls": 0,
+      "has_run_manifest": false,
+      "has_git_sha": true
     }
-  }
+  },
+  "revision_index_added_utc": "2026-12-07T22:52:01.424162+00:00",
+  "revision_git_sha": "9c010898c2537bc3429fe2185b614095b2042a1f"
 }

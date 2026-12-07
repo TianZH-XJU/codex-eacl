@@ -1,7 +1,7 @@
 {
   "created_utc": "2026-11-01T13:54:45.392048+00:00",
   "git_sha": "37b6523c0829610c339816d5e2164b869cac681f",
-  "scope": "all derived (model-call-free) files under results/v4_1/evolution/",
+  "scope": "all derived (model-call-free) files under results/v4_1/evolution/ plus revision artifacts under results/v4_1/final/ and results/v4_1/revision/",
   "notes": [
     "Search files (evo_train_*, es_train_*, nsga2_train_*) carry their own run_manifest + project_git_sha; this log covers derived files only.",
     "Committed v4 caches (results/v4/evolution/cache_*.json) predate the current builder's provenance fields (no weights-SHA / prompt_version); they are frozen v4 history and are not overwritten. All v4.1 claims that depend on cache identity cite split + n + pool.",
@@ -172,6 +172,75 @@
         "train/dev/confirm caches for code+findver x laya/vela"
       ],
       "verified": "macro_f1 matches fitness.evaluate to 1e-4; join guards raise; 3 SIG cells all findver_vela train vs-switch (+0.1202); GA-vs-random all ns; dev/confirm all ns"
+    },
+    "results/v4_1/revision/protocol.json": {
+      "producer": "manual protocol freeze (A0)",
+      "reproduce": "see REVISION_PROTOCOL.md; protocol JSON records frozen settings",
+      "inputs": [
+        "REVISION_PROTOCOL.md",
+        "results/v4/evolution/cache_*.json"
+      ],
+      "verified": "protocol frozen 2026-12-07 before A1-A5 full runs; confirm inspected; locked_test not used",
+      "added_utc": "2026-12-07T22:51:51.964540+00:00",
+      "git_sha": "9c010898c2537bc3429fe2185b614095b2042a1f",
+      "model_calls": 0
+    },
+    "results/v4_1/final/choice_only_baseline.json": {
+      "producer": "scripts/build_revision_baselines.py --only a1",
+      "reproduce": "python scripts/build_revision_baselines.py --only a1 --out-dir results/v4_1/final",
+      "inputs": [
+        "results/v4/evolution/cache_train_<cell>.json",
+        "results/v4/evolution/cache_<cell>.json",
+        "results/v4/evolution/cache_confirm_<cell>.json",
+        "results/v4_1/final/ga5_<cell>.json"
+      ],
+      "verified": "4 cells; label_check unknown/mismatch=0; A1 compare uses train-selected best fixed action; status passed",
+      "added_utc": "2026-12-07T22:51:51.964540+00:00",
+      "git_sha": "9c010898c2537bc3429fe2185b614095b2042a1f",
+      "model_calls": 0
+    },
+    "results/v4_1/final/grid_22.json": {
+      "producer": "scripts/build_revision_baselines.py --only a2",
+      "reproduce": "python scripts/build_revision_baselines.py --only a2 --out-dir results/v4_1/final",
+      "inputs": [
+        "results/v4/evolution/cache_train_<cell>.json",
+        "results/v4/evolution/cache_<cell>.json",
+        "results/v4/evolution/cache_confirm_<cell>.json"
+      ],
+      "verified": "22 candidates (21 l<h + never); selected on search_train only; budget_matched=true; status passed",
+      "added_utc": "2026-12-07T22:51:51.964540+00:00",
+      "git_sha": "9c010898c2537bc3429fe2185b614095b2042a1f",
+      "model_calls": 0
+    },
+    "results/v4_1/final/exhaustive_band.json": {
+      "producer": "scripts/build_revision_baselines.py --only a3",
+      "reproduce": "python scripts/build_revision_baselines.py --only a3 --out-dir results/v4_1/final",
+      "inputs": [
+        "results/v4/evolution/cache_train_<cell>.json",
+        "results/v4/evolution/cache_<cell>.json",
+        "results/v4/evolution/cache_confirm_<cell>.json"
+      ],
+      "verified": "1,831 candidates (1,830 intervals + never); selected on search_train only; budget_matched=false; status passed",
+      "added_utc": "2026-12-07T22:51:51.964540+00:00",
+      "git_sha": "9c010898c2537bc3429fe2185b614095b2042a1f",
+      "model_calls": 0
+    },
+    "results/v4_1/final/utility_text_features.json": {
+      "producer": "scripts/analyze_utility_text_features.py",
+      "reproduce": "python scripts/analyze_utility_text_features.py --boots 5000",
+      "inputs": [
+        "results/v4/evolution/cache_train_<cell>.json",
+        "results/v4/evolution/cache_<cell>.json",
+        "results/v4/evolution/cache_confirm_<cell>.json",
+        "src/tasks/code.py loader",
+        "src/tasks/findver.py loader"
+      ],
+      "verified": "4 cells; prob/text/both arms; paired both_minus_prob; status passed; no NaN/Infinity; no Choice/gold features",
+      "added_utc": "2026-12-07T22:51:51.964540+00:00",
+      "git_sha": "9c010898c2537bc3429fe2185b614095b2042a1f",
+      "model_calls": 0
     }
-  }
+  },
+  "revision_entries_added_utc": "2026-12-07T22:51:51.964540+00:00",
+  "revision_git_sha": "9c010898c2537bc3429fe2185b614095b2042a1f"
 }

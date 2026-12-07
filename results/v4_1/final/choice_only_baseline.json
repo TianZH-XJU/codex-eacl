@@ -1,0 +1,3796 @@
+{
+  "created_utc": "2026-12-07T22:34:03.732672+00:00",
+  "repo_commit": "9c010898c2537bc3429fe2185b614095b2042a1f",
+  "protocol": "v4.1-revision-v2",
+  "metric": "macro_f1",
+  "lam": 0.05,
+  "seeds": [
+    17,
+    23,
+    41,
+    59,
+    73
+  ],
+  "model_calls": 0,
+  "smoke": false,
+  "cells": [
+    "code_laya",
+    "code_vela",
+    "findver_laya",
+    "findver_vela"
+  ],
+  "inputs": {
+    "code_laya": {
+      "train": "results\\v4\\evolution\\cache_train_code_laya.json",
+      "dev": "results\\v4\\evolution\\cache_code_laya.json",
+      "confirm": "results\\v4\\evolution\\cache_confirm_code_laya.json"
+    },
+    "code_vela": {
+      "train": "results\\v4\\evolution\\cache_train_code_vela.json",
+      "dev": "results\\v4\\evolution\\cache_code_vela.json",
+      "confirm": "results\\v4\\evolution\\cache_confirm_code_vela.json"
+    },
+    "findver_laya": {
+      "train": "results\\v4\\evolution\\cache_train_findver_laya.json",
+      "dev": "results\\v4\\evolution\\cache_findver_laya.json",
+      "confirm": "results\\v4\\evolution\\cache_confirm_findver_laya.json"
+    },
+    "findver_vela": {
+      "train": "results\\v4\\evolution\\cache_train_findver_vela.json",
+      "dev": "results\\v4\\evolution\\cache_findver_vela.json",
+      "confirm": "results\\v4\\evolution\\cache_confirm_findver_vela.json"
+    }
+  },
+  "status": "passed",
+  "experiment": "A1 choice-only baseline",
+  "data": {
+    "code_laya": {
+      "task": "code",
+      "splits": {
+        "train": {
+          "label_check": {
+            "n": 60,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 60,
+            "n_positive": 30,
+            "accuracy": 0.55,
+            "macro_f1": 0.5499,
+            "balanced_accuracy": 0.55,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5499
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 30,
+            "accuracy": 0.5333,
+            "macro_f1": 0.4444,
+            "balanced_accuracy": 0.5333,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4444
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.5333,
+            "calls_per_row": 2.0,
+            "n": 60,
+            "n_missing": 0,
+            "macro_f1": 0.4444,
+            "balanced_accuracy": 0.5333,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.3944,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 60,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 30,
+            "accuracy": 0.55,
+            "macro_f1": 0.5499,
+            "balanced_accuracy": 0.55,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5499
+          },
+          "descriptive_best_fixed_action": "noul",
+          "choice_minus_noul": {
+            "accuracy": -0.0167,
+            "macro_f1": -0.1055
+          }
+        },
+        "dev": {
+          "label_check": {
+            "n": 60,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.45,
+            "macro_f1": 0.4486,
+            "balanced_accuracy": 0.4792,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4486
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.65,
+            "macro_f1": 0.5225,
+            "balanced_accuracy": 0.5694,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5225
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.65,
+            "calls_per_row": 2.0,
+            "n": 60,
+            "n_missing": 0,
+            "macro_f1": 0.5225,
+            "balanced_accuracy": 0.5694,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.4725,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 60,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.65,
+            "macro_f1": 0.5225,
+            "balanced_accuracy": 0.5694,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5225
+          },
+          "descriptive_best_fixed_action": "choice",
+          "choice_minus_noul": {
+            "accuracy": 0.2,
+            "macro_f1": 0.0739
+          }
+        },
+        "confirm": {
+          "label_check": {
+            "n": 60,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.55,
+            "macro_f1": 0.5489,
+            "balanced_accuracy": 0.5606,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5489
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.5667,
+            "macro_f1": 0.4222,
+            "balanced_accuracy": 0.5219,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4222
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.5667,
+            "calls_per_row": 2.0,
+            "n": 60,
+            "n_missing": 0,
+            "macro_f1": 0.4222,
+            "balanced_accuracy": 0.5219,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.3722,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 60,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.55,
+            "macro_f1": 0.5489,
+            "balanced_accuracy": 0.5606,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5489
+          },
+          "descriptive_best_fixed_action": "noul",
+          "choice_minus_noul": {
+            "accuracy": 0.0167,
+            "macro_f1": -0.1267
+          }
+        }
+      },
+      "train_selected_best_fixed_action": "noul",
+      "train_selected_best_fixed_metrics": {
+        "action": "noul",
+        "dev": {
+          "n": 60,
+          "n_positive": 24,
+          "accuracy": 0.45,
+          "macro_f1": 0.4486,
+          "balanced_accuracy": 0.4792,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.4486
+        },
+        "confirm": {
+          "n": 60,
+          "n_positive": 27,
+          "accuracy": 0.55,
+          "macro_f1": 0.5489,
+          "balanced_accuracy": 0.5606,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.5489
+        }
+      },
+      "ga_vs_best_fixed": {
+        "available": true,
+        "path": "C:\\Users\\32085\\Desktop\\codex-eacl-main\\codex-eacl-main\\results\\v4_1\\final\\ga5_code_laya.json",
+        "train_selected_action": "noul",
+        "per_seed": {
+          "17": {
+            "genome": {
+              "lo": 0.026936778790526805,
+              "hi": 0.11016204891721182,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.55,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5499,
+                  "balanced_accuracy": 0.55,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5499,
+                  "genome": {
+                    "lo": 0.026936778790526805,
+                    "hi": 0.11016204891721182,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.083225,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5499,
+                  "balanced_accuracy": 0.55,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5499
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.45,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4486,
+                  "balanced_accuracy": 0.4792,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4486,
+                  "genome": {
+                    "lo": 0.026936778790526805,
+                    "hi": 0.11016204891721182,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.083225,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.45,
+                  "macro_f1": 0.4486,
+                  "balanced_accuracy": 0.4792,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4486
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.55,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5489,
+                  "balanced_accuracy": 0.5606,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5489,
+                  "genome": {
+                    "lo": 0.026936778790526805,
+                    "hi": 0.11016204891721182,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.083225,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5489,
+                  "balanced_accuracy": 0.5606,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5489
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          },
+          "23": {
+            "genome": {
+              "lo": 0.9248652516259452,
+              "hi": 0.9486057779931771,
+              "use_second": 0
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.55,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5499,
+                  "balanced_accuracy": 0.55,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5499,
+                  "genome": {
+                    "lo": 0.9248652516259452,
+                    "hi": 0.9486057779931771,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.023741,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5499,
+                  "balanced_accuracy": 0.55,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5499
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.45,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4486,
+                  "balanced_accuracy": 0.4792,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4486,
+                  "genome": {
+                    "lo": 0.9248652516259452,
+                    "hi": 0.9486057779931771,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.023741,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.45,
+                  "macro_f1": 0.4486,
+                  "balanced_accuracy": 0.4792,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4486
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.55,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5489,
+                  "balanced_accuracy": 0.5606,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5489,
+                  "genome": {
+                    "lo": 0.9248652516259452,
+                    "hi": 0.9486057779931771,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.023741,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5489,
+                  "balanced_accuracy": 0.5606,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5489
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          },
+          "41": {
+            "genome": {
+              "lo": 0.23071918631047517,
+              "hi": 0.38102068999577143,
+              "use_second": 0
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.55,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5499,
+                  "balanced_accuracy": 0.55,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5499,
+                  "genome": {
+                    "lo": 0.23071918631047517,
+                    "hi": 0.38102068999577143,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.150302,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5499,
+                  "balanced_accuracy": 0.55,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5499
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.45,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4486,
+                  "balanced_accuracy": 0.4792,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4486,
+                  "genome": {
+                    "lo": 0.23071918631047517,
+                    "hi": 0.38102068999577143,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.150302,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.45,
+                  "macro_f1": 0.4486,
+                  "balanced_accuracy": 0.4792,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4486
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.55,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5489,
+                  "balanced_accuracy": 0.5606,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5489,
+                  "genome": {
+                    "lo": 0.23071918631047517,
+                    "hi": 0.38102068999577143,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.150302,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5489,
+                  "balanced_accuracy": 0.5606,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5489
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          },
+          "59": {
+            "genome": {
+              "lo": 0.7286232753289116,
+              "hi": 0.7612906482611979,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5667,
+                  "calls_per_row": 1.0167,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5667,
+                  "balanced_accuracy": 0.5667,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5659,
+                  "genome": {
+                    "lo": 0.7286232753289116,
+                    "hi": 0.7612906482611979,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.032667,
+                  "switches": 1,
+                  "switches_per_row": 0.0167
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5499,
+                  "balanced_accuracy": 0.55,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5499
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0167,
+                  "macro_f1": 0.0168,
+                  "scalar": 0.016
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.4333,
+                  "calls_per_row": 1.0333,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4327,
+                  "balanced_accuracy": 0.4583,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.431,
+                  "genome": {
+                    "lo": 0.7286232753289116,
+                    "hi": 0.7612906482611979,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.032667,
+                  "switches": 2,
+                  "switches_per_row": 0.0333
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.45,
+                  "macro_f1": 0.4486,
+                  "balanced_accuracy": 0.4792,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4486
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": -0.0167,
+                  "macro_f1": -0.0159,
+                  "scalar": -0.0176
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.55,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5489,
+                  "balanced_accuracy": 0.5606,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5489,
+                  "genome": {
+                    "lo": 0.7286232753289116,
+                    "hi": 0.7612906482611979,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.032667,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5489,
+                  "balanced_accuracy": 0.5606,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5489
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          },
+          "73": {
+            "genome": {
+              "lo": 0.41560977214714157,
+              "hi": 0.5576792688843508,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5833,
+                  "calls_per_row": 1.3167,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5804,
+                  "balanced_accuracy": 0.5833,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5646,
+                  "genome": {
+                    "lo": 0.41560977214714157,
+                    "hi": 0.5576792688843508,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.142069,
+                  "switches": 19,
+                  "switches_per_row": 0.3167
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5499,
+                  "balanced_accuracy": 0.55,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5499
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0333,
+                  "macro_f1": 0.0305,
+                  "scalar": 0.0147
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.5,
+                  "calls_per_row": 1.2167,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4994,
+                  "balanced_accuracy": 0.5139,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4886,
+                  "genome": {
+                    "lo": 0.41560977214714157,
+                    "hi": 0.5576792688843508,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.142069,
+                  "switches": 13,
+                  "switches_per_row": 0.2167
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.45,
+                  "macro_f1": 0.4486,
+                  "balanced_accuracy": 0.4792,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4486
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.05,
+                  "macro_f1": 0.0508,
+                  "scalar": 0.04
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5667,
+                  "calls_per_row": 1.2167,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5662,
+                  "balanced_accuracy": 0.569,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5554,
+                  "genome": {
+                    "lo": 0.41560977214714157,
+                    "hi": 0.5576792688843508,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.142069,
+                  "switches": 13,
+                  "switches_per_row": 0.2167
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.55,
+                  "macro_f1": 0.5489,
+                  "balanced_accuracy": 0.5606,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5489
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0167,
+                  "macro_f1": 0.0173,
+                  "scalar": 0.0065
+                }
+              }
+            }
+          }
+        },
+        "summary_dev": {
+          "n_seeds": 5,
+          "headline_metric": "scalar",
+          "n_positive_macro_f1": 1,
+          "n_negative_macro_f1": 1,
+          "n_zero_macro_f1": 3,
+          "n_positive_scalar": 1,
+          "n_negative_scalar": 1,
+          "n_zero_scalar": 3,
+          "any_ga_beats_best_fixed_macro_f1": true,
+          "any_ga_beats_best_fixed_scalar": true,
+          "any_ga_beats_best_fixed": true,
+          "max_delta_macro_f1": 0.0508,
+          "min_delta_macro_f1": -0.0159,
+          "max_delta_scalar": 0.04,
+          "min_delta_scalar": -0.0176
+        },
+        "summary_confirm": {
+          "n_seeds": 5,
+          "headline_metric": "scalar",
+          "n_positive_macro_f1": 1,
+          "n_negative_macro_f1": 0,
+          "n_zero_macro_f1": 4,
+          "n_positive_scalar": 1,
+          "n_negative_scalar": 0,
+          "n_zero_scalar": 4,
+          "any_ga_beats_best_fixed_macro_f1": true,
+          "any_ga_beats_best_fixed_scalar": true,
+          "any_ga_beats_best_fixed": true,
+          "max_delta_macro_f1": 0.0173,
+          "min_delta_macro_f1": 0.0,
+          "max_delta_scalar": 0.0065,
+          "min_delta_scalar": 0.0
+        }
+      }
+    },
+    "code_vela": {
+      "task": "code",
+      "splits": {
+        "train": {
+          "label_check": {
+            "n": 60,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 60,
+            "n_positive": 30,
+            "accuracy": 0.4167,
+            "macro_f1": 0.3162,
+            "balanced_accuracy": 0.4167,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.3162
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 30,
+            "accuracy": 0.5167,
+            "macro_f1": 0.4334,
+            "balanced_accuracy": 0.5167,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4334
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.5167,
+            "calls_per_row": 2.0,
+            "n": 60,
+            "n_missing": 0,
+            "macro_f1": 0.4334,
+            "balanced_accuracy": 0.5167,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.3834,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 60,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 30,
+            "accuracy": 0.5167,
+            "macro_f1": 0.4334,
+            "balanced_accuracy": 0.5167,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4334
+          },
+          "descriptive_best_fixed_action": "choice",
+          "choice_minus_noul": {
+            "accuracy": 0.1,
+            "macro_f1": 0.1172
+          }
+        },
+        "dev": {
+          "label_check": {
+            "n": 60,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.6333,
+            "macro_f1": 0.5312,
+            "balanced_accuracy": 0.5625,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5312
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.6667,
+            "macro_f1": 0.5342,
+            "balanced_accuracy": 0.5833,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5342
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.6667,
+            "calls_per_row": 2.0,
+            "n": 60,
+            "n_missing": 0,
+            "macro_f1": 0.5342,
+            "balanced_accuracy": 0.5833,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.4842,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 60,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 24,
+            "accuracy": 0.6667,
+            "macro_f1": 0.5342,
+            "balanced_accuracy": 0.5833,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5342
+          },
+          "descriptive_best_fixed_action": "choice",
+          "choice_minus_noul": {
+            "accuracy": 0.0334,
+            "macro_f1": 0.003
+          }
+        },
+        "confirm": {
+          "label_check": {
+            "n": 60,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.5667,
+            "macro_f1": 0.446,
+            "balanced_accuracy": 0.5253,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.446
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.5667,
+            "macro_f1": 0.5238,
+            "balanced_accuracy": 0.5421,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5238
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.5667,
+            "calls_per_row": 2.0,
+            "n": 60,
+            "n_missing": 0,
+            "macro_f1": 0.5238,
+            "balanced_accuracy": 0.5421,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.4738,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 60,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 27,
+            "accuracy": 0.5667,
+            "macro_f1": 0.5238,
+            "balanced_accuracy": 0.5421,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5238
+          },
+          "descriptive_best_fixed_action": "choice",
+          "choice_minus_noul": {
+            "accuracy": 0.0,
+            "macro_f1": 0.0778
+          }
+        }
+      },
+      "train_selected_best_fixed_action": "choice",
+      "train_selected_best_fixed_metrics": {
+        "action": "choice",
+        "dev": {
+          "n": 60,
+          "n_positive": 24,
+          "accuracy": 0.6667,
+          "macro_f1": 0.5342,
+          "balanced_accuracy": 0.5833,
+          "action": "choice",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.5342
+        },
+        "confirm": {
+          "n": 60,
+          "n_positive": 27,
+          "accuracy": 0.5667,
+          "macro_f1": 0.5238,
+          "balanced_accuracy": 0.5421,
+          "action": "choice",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.5238
+        }
+      },
+      "ga_vs_best_fixed": {
+        "available": true,
+        "path": "C:\\Users\\32085\\Desktop\\codex-eacl-main\\codex-eacl-main\\results\\v4_1\\final\\ga5_code_vela.json",
+        "train_selected_action": "choice",
+        "per_seed": {
+          "17": {
+            "genome": {
+              "lo": 0.12021246594783677,
+              "hi": 0.7661074377979527,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5167,
+                  "calls_per_row": 2.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4334,
+                  "balanced_accuracy": 0.5167,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.3834,
+                  "genome": {
+                    "lo": 0.12021246594783677,
+                    "hi": 0.7661074377979527,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.645895,
+                  "switches": 60,
+                  "switches_per_row": 1.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.5167,
+                  "macro_f1": 0.4334,
+                  "balanced_accuracy": 0.5167,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4334
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.05
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.6667,
+                  "calls_per_row": 2.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5342,
+                  "balanced_accuracy": 0.5833,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4842,
+                  "genome": {
+                    "lo": 0.12021246594783677,
+                    "hi": 0.7661074377979527,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.645895,
+                  "switches": 60,
+                  "switches_per_row": 1.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.6667,
+                  "macro_f1": 0.5342,
+                  "balanced_accuracy": 0.5833,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5342
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.05
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5667,
+                  "calls_per_row": 2.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5238,
+                  "balanced_accuracy": 0.5421,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4738,
+                  "genome": {
+                    "lo": 0.12021246594783677,
+                    "hi": 0.7661074377979527,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.645895,
+                  "switches": 60,
+                  "switches_per_row": 1.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.5667,
+                  "macro_f1": 0.5238,
+                  "balanced_accuracy": 0.5421,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5238
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.05
+                }
+              }
+            }
+          },
+          "23": {
+            "genome": {
+              "lo": 0.18252732249437265,
+              "hi": 0.9016579987463874,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5167,
+                  "calls_per_row": 1.9667,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4334,
+                  "balanced_accuracy": 0.5167,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.3851,
+                  "genome": {
+                    "lo": 0.18252732249437265,
+                    "hi": 0.9016579987463874,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.719131,
+                  "switches": 58,
+                  "switches_per_row": 0.9667
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.5167,
+                  "macro_f1": 0.4334,
+                  "balanced_accuracy": 0.5167,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4334
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.0483
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.6667,
+                  "calls_per_row": 2.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5342,
+                  "balanced_accuracy": 0.5833,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4842,
+                  "genome": {
+                    "lo": 0.18252732249437265,
+                    "hi": 0.9016579987463874,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.719131,
+                  "switches": 60,
+                  "switches_per_row": 1.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.6667,
+                  "macro_f1": 0.5342,
+                  "balanced_accuracy": 0.5833,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5342
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.05
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5667,
+                  "calls_per_row": 2.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5238,
+                  "balanced_accuracy": 0.5421,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4738,
+                  "genome": {
+                    "lo": 0.18252732249437265,
+                    "hi": 0.9016579987463874,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.719131,
+                  "switches": 60,
+                  "switches_per_row": 1.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.5667,
+                  "macro_f1": 0.5238,
+                  "balanced_accuracy": 0.5421,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5238
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.05
+                }
+              }
+            }
+          },
+          "41": {
+            "genome": {
+              "lo": 0.3188841727935581,
+              "hi": 0.9799709448454504,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5167,
+                  "calls_per_row": 1.75,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4151,
+                  "balanced_accuracy": 0.5167,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.3776,
+                  "genome": {
+                    "lo": 0.3188841727935581,
+                    "hi": 0.9799709448454504,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.661087,
+                  "switches": 45,
+                  "switches_per_row": 0.75
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.5167,
+                  "macro_f1": 0.4334,
+                  "balanced_accuracy": 0.5167,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4334
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": -0.0183,
+                  "scalar": -0.0558
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.65,
+                  "calls_per_row": 1.7833,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4982,
+                  "balanced_accuracy": 0.5625,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.459,
+                  "genome": {
+                    "lo": 0.3188841727935581,
+                    "hi": 0.9799709448454504,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.661087,
+                  "switches": 47,
+                  "switches_per_row": 0.7833
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.6667,
+                  "macro_f1": 0.5342,
+                  "balanced_accuracy": 0.5833,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5342
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": -0.0167,
+                  "macro_f1": -0.036,
+                  "scalar": -0.0752
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5333,
+                  "calls_per_row": 1.75,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4444,
+                  "balanced_accuracy": 0.4983,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4069,
+                  "genome": {
+                    "lo": 0.3188841727935581,
+                    "hi": 0.9799709448454504,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.661087,
+                  "switches": 45,
+                  "switches_per_row": 0.75
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.5667,
+                  "macro_f1": 0.5238,
+                  "balanced_accuracy": 0.5421,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5238
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": -0.0334,
+                  "macro_f1": -0.0794,
+                  "scalar": -0.1169
+                }
+              }
+            }
+          },
+          "59": {
+            "genome": {
+              "lo": 0.17840230282448571,
+              "hi": 0.6406534540710711,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5167,
+                  "calls_per_row": 1.9667,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4334,
+                  "balanced_accuracy": 0.5167,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.3851,
+                  "genome": {
+                    "lo": 0.17840230282448571,
+                    "hi": 0.6406534540710711,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.462251,
+                  "switches": 58,
+                  "switches_per_row": 0.9667
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.5167,
+                  "macro_f1": 0.4334,
+                  "balanced_accuracy": 0.5167,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4334
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.0483
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.6667,
+                  "calls_per_row": 2.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5342,
+                  "balanced_accuracy": 0.5833,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4842,
+                  "genome": {
+                    "lo": 0.17840230282448571,
+                    "hi": 0.6406534540710711,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.462251,
+                  "switches": 60,
+                  "switches_per_row": 1.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.6667,
+                  "macro_f1": 0.5342,
+                  "balanced_accuracy": 0.5833,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5342
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.05
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5667,
+                  "calls_per_row": 2.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5238,
+                  "balanced_accuracy": 0.5421,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4738,
+                  "genome": {
+                    "lo": 0.17840230282448571,
+                    "hi": 0.6406534540710711,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.462251,
+                  "switches": 60,
+                  "switches_per_row": 1.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.5667,
+                  "macro_f1": 0.5238,
+                  "balanced_accuracy": 0.5421,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5238
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.05
+                }
+              }
+            }
+          },
+          "73": {
+            "genome": {
+              "lo": 0.11039453016296663,
+              "hi": 0.3340435605016591,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.4333,
+                  "calls_per_row": 1.3333,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.3625,
+                  "balanced_accuracy": 0.4333,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.3458,
+                  "genome": {
+                    "lo": 0.11039453016296663,
+                    "hi": 0.3340435605016591,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.223649,
+                  "switches": 20,
+                  "switches_per_row": 0.3333
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 30,
+                  "accuracy": 0.5167,
+                  "macro_f1": 0.4334,
+                  "balanced_accuracy": 0.5167,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4334
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": -0.0834,
+                  "macro_f1": -0.0709,
+                  "scalar": -0.0876
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.65,
+                  "calls_per_row": 1.2833,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5611,
+                  "balanced_accuracy": 0.5833,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5469,
+                  "genome": {
+                    "lo": 0.11039453016296663,
+                    "hi": 0.3340435605016591,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.223649,
+                  "switches": 17,
+                  "switches_per_row": 0.2833
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 24,
+                  "accuracy": 0.6667,
+                  "macro_f1": 0.5342,
+                  "balanced_accuracy": 0.5833,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5342
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": -0.0167,
+                  "macro_f1": 0.0269,
+                  "scalar": 0.0127
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5667,
+                  "calls_per_row": 1.35,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5125,
+                  "balanced_accuracy": 0.5387,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.495,
+                  "genome": {
+                    "lo": 0.11039453016296663,
+                    "hi": 0.3340435605016591,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.223649,
+                  "switches": 21,
+                  "switches_per_row": 0.35
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 27,
+                  "accuracy": 0.5667,
+                  "macro_f1": 0.5238,
+                  "balanced_accuracy": 0.5421,
+                  "action": "choice",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5238
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": -0.0113,
+                  "scalar": -0.0288
+                }
+              }
+            }
+          }
+        },
+        "summary_dev": {
+          "n_seeds": 5,
+          "headline_metric": "scalar",
+          "n_positive_macro_f1": 1,
+          "n_negative_macro_f1": 1,
+          "n_zero_macro_f1": 3,
+          "n_positive_scalar": 1,
+          "n_negative_scalar": 4,
+          "n_zero_scalar": 0,
+          "any_ga_beats_best_fixed_macro_f1": true,
+          "any_ga_beats_best_fixed_scalar": true,
+          "any_ga_beats_best_fixed": true,
+          "max_delta_macro_f1": 0.0269,
+          "min_delta_macro_f1": -0.036,
+          "max_delta_scalar": 0.0127,
+          "min_delta_scalar": -0.0752
+        },
+        "summary_confirm": {
+          "n_seeds": 5,
+          "headline_metric": "scalar",
+          "n_positive_macro_f1": 0,
+          "n_negative_macro_f1": 2,
+          "n_zero_macro_f1": 3,
+          "n_positive_scalar": 0,
+          "n_negative_scalar": 5,
+          "n_zero_scalar": 0,
+          "any_ga_beats_best_fixed_macro_f1": false,
+          "any_ga_beats_best_fixed_scalar": false,
+          "any_ga_beats_best_fixed": false,
+          "max_delta_macro_f1": 0.0,
+          "min_delta_macro_f1": -0.0794,
+          "max_delta_scalar": -0.0288,
+          "min_delta_scalar": -0.1169
+        }
+      }
+    },
+    "findver_laya": {
+      "task": "findver",
+      "splits": {
+        "train": {
+          "label_check": {
+            "n": 60,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 60,
+            "n_positive": 33,
+            "accuracy": 0.5333,
+            "macro_f1": 0.5286,
+            "balanced_accuracy": 0.5488,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5286
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 33,
+            "accuracy": 0.5167,
+            "macro_f1": 0.5155,
+            "balanced_accuracy": 0.5168,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5155
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.5167,
+            "calls_per_row": 2.0,
+            "n": 60,
+            "n_missing": 0,
+            "macro_f1": 0.5155,
+            "balanced_accuracy": 0.5168,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.4655,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 60,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 33,
+            "accuracy": 0.5333,
+            "macro_f1": 0.5286,
+            "balanced_accuracy": 0.5488,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5286
+          },
+          "descriptive_best_fixed_action": "noul",
+          "choice_minus_noul": {
+            "accuracy": -0.0166,
+            "macro_f1": -0.0131
+          }
+        },
+        "dev": {
+          "label_check": {
+            "n": 59,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.7119,
+            "macro_f1": 0.7089,
+            "balanced_accuracy": 0.7085,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.7089
+          },
+          "choice_only": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.6441,
+            "macro_f1": 0.6374,
+            "balanced_accuracy": 0.6526,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6374
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.6441,
+            "calls_per_row": 2.0,
+            "n": 59,
+            "n_missing": 0,
+            "macro_f1": 0.6374,
+            "balanced_accuracy": 0.6526,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.5874,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 59,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.7119,
+            "macro_f1": 0.7089,
+            "balanced_accuracy": 0.7085,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.7089
+          },
+          "descriptive_best_fixed_action": "noul",
+          "choice_minus_noul": {
+            "accuracy": -0.0678,
+            "macro_f1": -0.0715
+          }
+        },
+        "confirm": {
+          "label_check": {
+            "n": 44,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.5,
+            "macro_f1": 0.4958,
+            "balanced_accuracy": 0.5134,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4958
+          },
+          "choice_only": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.6364,
+            "macro_f1": 0.6071,
+            "balanced_accuracy": 0.6071,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6071
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.6364,
+            "calls_per_row": 2.0,
+            "n": 44,
+            "n_missing": 0,
+            "macro_f1": 0.6071,
+            "balanced_accuracy": 0.6071,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.5571,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 44,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.6364,
+            "macro_f1": 0.6071,
+            "balanced_accuracy": 0.6071,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6071
+          },
+          "descriptive_best_fixed_action": "choice",
+          "choice_minus_noul": {
+            "accuracy": 0.1364,
+            "macro_f1": 0.1113
+          }
+        }
+      },
+      "train_selected_best_fixed_action": "noul",
+      "train_selected_best_fixed_metrics": {
+        "action": "noul",
+        "dev": {
+          "n": 59,
+          "n_positive": 28,
+          "accuracy": 0.7119,
+          "macro_f1": 0.7089,
+          "balanced_accuracy": 0.7085,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.7089
+        },
+        "confirm": {
+          "n": 44,
+          "n_positive": 28,
+          "accuracy": 0.5,
+          "macro_f1": 0.4958,
+          "balanced_accuracy": 0.5134,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.4958
+        }
+      },
+      "ga_vs_best_fixed": {
+        "available": true,
+        "path": "C:\\Users\\32085\\Desktop\\codex-eacl-main\\codex-eacl-main\\results\\v4_1\\final\\ga5_findver_laya.json",
+        "train_selected_action": "noul",
+        "per_seed": {
+          "17": {
+            "genome": {
+              "lo": 0.1375414132956192,
+              "hi": 0.4379264024151493,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5667,
+                  "calls_per_row": 1.4,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5667,
+                  "balanced_accuracy": 0.5724,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5467,
+                  "genome": {
+                    "lo": 0.1375414132956192,
+                    "hi": 0.4379264024151493,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.300385,
+                  "switches": 24,
+                  "switches_per_row": 0.4
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.5286,
+                  "balanced_accuracy": 0.5488,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5286
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0334,
+                  "macro_f1": 0.0381,
+                  "scalar": 0.0181
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.6271,
+                  "calls_per_row": 1.3898,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.6244,
+                  "balanced_accuracy": 0.6331,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.6049,
+                  "genome": {
+                    "lo": 0.1375414132956192,
+                    "hi": 0.4379264024151493,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.300385,
+                  "switches": 23,
+                  "switches_per_row": 0.3898
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.7119,
+                  "macro_f1": 0.7089,
+                  "balanced_accuracy": 0.7085,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.7089
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": -0.0848,
+                  "macro_f1": -0.0845,
+                  "scalar": -0.104
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.6136,
+                  "calls_per_row": 1.4545,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.5879,
+                  "balanced_accuracy": 0.5893,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5652,
+                  "genome": {
+                    "lo": 0.1375414132956192,
+                    "hi": 0.4379264024151493,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.300385,
+                  "switches": 20,
+                  "switches_per_row": 0.4545
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.5,
+                  "macro_f1": 0.4958,
+                  "balanced_accuracy": 0.5134,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4958
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.1136,
+                  "macro_f1": 0.0921,
+                  "scalar": 0.0694
+                }
+              }
+            }
+          },
+          "23": {
+            "genome": {
+              "lo": 0.017076601028645166,
+              "hi": 0.30674391555597935,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5833,
+                  "calls_per_row": 1.4,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5823,
+                  "balanced_accuracy": 0.5943,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5623,
+                  "genome": {
+                    "lo": 0.017076601028645166,
+                    "hi": 0.30674391555597935,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.289667,
+                  "switches": 24,
+                  "switches_per_row": 0.4
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.5286,
+                  "balanced_accuracy": 0.5488,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5286
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.05,
+                  "macro_f1": 0.0537,
+                  "scalar": 0.0337
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.6949,
+                  "calls_per_row": 1.322,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.6941,
+                  "balanced_accuracy": 0.6941,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.678,
+                  "genome": {
+                    "lo": 0.017076601028645166,
+                    "hi": 0.30674391555597935,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.289667,
+                  "switches": 19,
+                  "switches_per_row": 0.322
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.7119,
+                  "macro_f1": 0.7089,
+                  "balanced_accuracy": 0.7085,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.7089
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": -0.017,
+                  "macro_f1": -0.0148,
+                  "scalar": -0.0309
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5455,
+                  "calls_per_row": 1.3182,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.5368,
+                  "balanced_accuracy": 0.5491,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5209,
+                  "genome": {
+                    "lo": 0.017076601028645166,
+                    "hi": 0.30674391555597935,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.289667,
+                  "switches": 14,
+                  "switches_per_row": 0.3182
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.5,
+                  "macro_f1": 0.4958,
+                  "balanced_accuracy": 0.5134,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4958
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0455,
+                  "macro_f1": 0.041,
+                  "scalar": 0.0251
+                }
+              }
+            }
+          },
+          "41": {
+            "genome": {
+              "lo": 0.23071918631047517,
+              "hi": 0.38102068999577143,
+              "use_second": 0
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5333,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5286,
+                  "balanced_accuracy": 0.5488,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5286,
+                  "genome": {
+                    "lo": 0.23071918631047517,
+                    "hi": 0.38102068999577143,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.150302,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.5286,
+                  "balanced_accuracy": 0.5488,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5286
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.7119,
+                  "calls_per_row": 1.0,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.7089,
+                  "balanced_accuracy": 0.7085,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.7089,
+                  "genome": {
+                    "lo": 0.23071918631047517,
+                    "hi": 0.38102068999577143,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.150302,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.7119,
+                  "macro_f1": 0.7089,
+                  "balanced_accuracy": 0.7085,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.7089
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5,
+                  "calls_per_row": 1.0,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.4958,
+                  "balanced_accuracy": 0.5134,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4958,
+                  "genome": {
+                    "lo": 0.23071918631047517,
+                    "hi": 0.38102068999577143,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.150302,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.5,
+                  "macro_f1": 0.4958,
+                  "balanced_accuracy": 0.5134,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4958
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          },
+          "59": {
+            "genome": {
+              "lo": 0.022758574308230806,
+              "hi": 0.8469169460230942,
+              "use_second": 0
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5333,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5286,
+                  "balanced_accuracy": 0.5488,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5286,
+                  "genome": {
+                    "lo": 0.022758574308230806,
+                    "hi": 0.8469169460230942,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.824158,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.5286,
+                  "balanced_accuracy": 0.5488,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5286
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.7119,
+                  "calls_per_row": 1.0,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.7089,
+                  "balanced_accuracy": 0.7085,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.7089,
+                  "genome": {
+                    "lo": 0.022758574308230806,
+                    "hi": 0.8469169460230942,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.824158,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.7119,
+                  "macro_f1": 0.7089,
+                  "balanced_accuracy": 0.7085,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.7089
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5,
+                  "calls_per_row": 1.0,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.4958,
+                  "balanced_accuracy": 0.5134,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4958,
+                  "genome": {
+                    "lo": 0.022758574308230806,
+                    "hi": 0.8469169460230942,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.824158,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.5,
+                  "macro_f1": 0.4958,
+                  "balanced_accuracy": 0.5134,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4958
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          },
+          "73": {
+            "genome": {
+              "lo": 0.11039453016296663,
+              "hi": 0.27373024093970005,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5833,
+                  "calls_per_row": 1.2833,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.5823,
+                  "balanced_accuracy": 0.5943,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5681,
+                  "genome": {
+                    "lo": 0.11039453016296663,
+                    "hi": 0.27373024093970005,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.163336,
+                  "switches": 17,
+                  "switches_per_row": 0.2833
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.5286,
+                  "balanced_accuracy": 0.5488,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.5286
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.05,
+                  "macro_f1": 0.0537,
+                  "scalar": 0.0395
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.7119,
+                  "calls_per_row": 1.2373,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.7105,
+                  "balanced_accuracy": 0.7103,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.6986,
+                  "genome": {
+                    "lo": 0.11039453016296663,
+                    "hi": 0.27373024093970005,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.163336,
+                  "switches": 14,
+                  "switches_per_row": 0.2373
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.7119,
+                  "macro_f1": 0.7089,
+                  "balanced_accuracy": 0.7085,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.7089
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0016,
+                  "scalar": -0.0103
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.5455,
+                  "calls_per_row": 1.2727,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.5368,
+                  "balanced_accuracy": 0.5491,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.5232,
+                  "genome": {
+                    "lo": 0.11039453016296663,
+                    "hi": 0.27373024093970005,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.163336,
+                  "switches": 12,
+                  "switches_per_row": 0.2727
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.5,
+                  "macro_f1": 0.4958,
+                  "balanced_accuracy": 0.5134,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4958
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0455,
+                  "macro_f1": 0.041,
+                  "scalar": 0.0274
+                }
+              }
+            }
+          }
+        },
+        "summary_dev": {
+          "n_seeds": 5,
+          "headline_metric": "scalar",
+          "n_positive_macro_f1": 1,
+          "n_negative_macro_f1": 2,
+          "n_zero_macro_f1": 2,
+          "n_positive_scalar": 0,
+          "n_negative_scalar": 3,
+          "n_zero_scalar": 2,
+          "any_ga_beats_best_fixed_macro_f1": true,
+          "any_ga_beats_best_fixed_scalar": false,
+          "any_ga_beats_best_fixed": false,
+          "max_delta_macro_f1": 0.0016,
+          "min_delta_macro_f1": -0.0845,
+          "max_delta_scalar": 0.0,
+          "min_delta_scalar": -0.104
+        },
+        "summary_confirm": {
+          "n_seeds": 5,
+          "headline_metric": "scalar",
+          "n_positive_macro_f1": 3,
+          "n_negative_macro_f1": 0,
+          "n_zero_macro_f1": 2,
+          "n_positive_scalar": 3,
+          "n_negative_scalar": 0,
+          "n_zero_scalar": 2,
+          "any_ga_beats_best_fixed_macro_f1": true,
+          "any_ga_beats_best_fixed_scalar": true,
+          "any_ga_beats_best_fixed": true,
+          "max_delta_macro_f1": 0.0921,
+          "min_delta_macro_f1": 0.0,
+          "max_delta_scalar": 0.0694,
+          "min_delta_scalar": 0.0
+        }
+      }
+    },
+    "findver_vela": {
+      "task": "findver",
+      "splits": {
+        "train": {
+          "label_check": {
+            "n": 60,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 60,
+            "n_positive": 33,
+            "accuracy": 0.5333,
+            "macro_f1": 0.475,
+            "balanced_accuracy": 0.5051,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.475
+          },
+          "choice_only": {
+            "n": 60,
+            "n_positive": 33,
+            "accuracy": 0.55,
+            "macro_f1": 0.3548,
+            "balanced_accuracy": 0.5,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.3548
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.55,
+            "calls_per_row": 2.0,
+            "n": 60,
+            "n_missing": 0,
+            "macro_f1": 0.3548,
+            "balanced_accuracy": 0.5,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.3048,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 60,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 60,
+            "n_positive": 33,
+            "accuracy": 0.5333,
+            "macro_f1": 0.475,
+            "balanced_accuracy": 0.5051,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.475
+          },
+          "descriptive_best_fixed_action": "noul",
+          "choice_minus_noul": {
+            "accuracy": 0.0167,
+            "macro_f1": -0.1202
+          }
+        },
+        "dev": {
+          "label_check": {
+            "n": 59,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.4576,
+            "macro_f1": 0.4201,
+            "balanced_accuracy": 0.4718,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4201
+          },
+          "choice_only": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.4576,
+            "macro_f1": 0.314,
+            "balanced_accuracy": 0.4821,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.314
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.4576,
+            "calls_per_row": 2.0,
+            "n": 59,
+            "n_missing": 0,
+            "macro_f1": 0.314,
+            "balanced_accuracy": 0.4821,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.264,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 59,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 59,
+            "n_positive": 28,
+            "accuracy": 0.4576,
+            "macro_f1": 0.4201,
+            "balanced_accuracy": 0.4718,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.4201
+          },
+          "descriptive_best_fixed_action": "noul",
+          "choice_minus_noul": {
+            "accuracy": 0.0,
+            "macro_f1": -0.1061
+          }
+        },
+        "confirm": {
+          "label_check": {
+            "n": 44,
+            "unknown": 0,
+            "mismatch": 0,
+            "missing_switch_correct": 0
+          },
+          "noul_only": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.7045,
+            "macro_f1": 0.6174,
+            "balanced_accuracy": 0.6205,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6174
+          },
+          "choice_only": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.6818,
+            "macro_f1": 0.5111,
+            "balanced_accuracy": 0.5625,
+            "action": "choice",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.5111
+          },
+          "fixed_switch_cascade": {
+            "accuracy": 0.6818,
+            "calls_per_row": 2.0,
+            "n": 44,
+            "n_missing": 0,
+            "macro_f1": 0.5111,
+            "balanced_accuracy": 0.5625,
+            "lam": 0.05,
+            "primary": "macro_f1",
+            "scalar": 0.4611,
+            "genome": {
+              "lo": 0.0,
+              "hi": 1.0,
+              "use_second": 1
+            },
+            "never_switch": false,
+            "width": 1.0,
+            "switches": 44,
+            "switches_per_row": 1.0
+          },
+          "descriptive_best_fixed_single": {
+            "n": 44,
+            "n_positive": 28,
+            "accuracy": 0.7045,
+            "macro_f1": 0.6174,
+            "balanced_accuracy": 0.6205,
+            "action": "noul",
+            "calls_per_row": 1.0,
+            "n_missing": 0,
+            "switches": 0,
+            "switches_per_row": 0.0,
+            "scalar": 0.6174
+          },
+          "descriptive_best_fixed_action": "noul",
+          "choice_minus_noul": {
+            "accuracy": -0.0227,
+            "macro_f1": -0.1063
+          }
+        }
+      },
+      "train_selected_best_fixed_action": "noul",
+      "train_selected_best_fixed_metrics": {
+        "action": "noul",
+        "dev": {
+          "n": 59,
+          "n_positive": 28,
+          "accuracy": 0.4576,
+          "macro_f1": 0.4201,
+          "balanced_accuracy": 0.4718,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.4201
+        },
+        "confirm": {
+          "n": 44,
+          "n_positive": 28,
+          "accuracy": 0.7045,
+          "macro_f1": 0.6174,
+          "balanced_accuracy": 0.6205,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.6174
+        }
+      },
+      "ga_vs_best_fixed": {
+        "available": true,
+        "path": "C:\\Users\\32085\\Desktop\\codex-eacl-main\\codex-eacl-main\\results\\v4_1\\final\\ga5_findver_vela.json",
+        "train_selected_action": "noul",
+        "per_seed": {
+          "17": {
+            "genome": {
+              "lo": 0.026936778790526805,
+              "hi": 0.11016204891721182,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5333,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.475,
+                  "balanced_accuracy": 0.5051,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.475,
+                  "genome": {
+                    "lo": 0.026936778790526805,
+                    "hi": 0.11016204891721182,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.083225,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.475,
+                  "balanced_accuracy": 0.5051,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.475
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.4576,
+                  "calls_per_row": 1.0,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.4201,
+                  "balanced_accuracy": 0.4718,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4201,
+                  "genome": {
+                    "lo": 0.026936778790526805,
+                    "hi": 0.11016204891721182,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.083225,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.4576,
+                  "macro_f1": 0.4201,
+                  "balanced_accuracy": 0.4718,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4201
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.7045,
+                  "calls_per_row": 1.0455,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.6151,
+                  "genome": {
+                    "lo": 0.026936778790526805,
+                    "hi": 0.11016204891721182,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.083225,
+                  "switches": 2,
+                  "switches_per_row": 0.0455
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.7045,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.6174
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": -0.0023
+                }
+              }
+            }
+          },
+          "23": {
+            "genome": {
+              "lo": 0.9248652516259452,
+              "hi": 0.9486057779931771,
+              "use_second": 0
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5333,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.475,
+                  "balanced_accuracy": 0.5051,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.475,
+                  "genome": {
+                    "lo": 0.9248652516259452,
+                    "hi": 0.9486057779931771,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.023741,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.475,
+                  "balanced_accuracy": 0.5051,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.475
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.4576,
+                  "calls_per_row": 1.0,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.4201,
+                  "balanced_accuracy": 0.4718,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4201,
+                  "genome": {
+                    "lo": 0.9248652516259452,
+                    "hi": 0.9486057779931771,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.023741,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.4576,
+                  "macro_f1": 0.4201,
+                  "balanced_accuracy": 0.4718,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4201
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.7045,
+                  "calls_per_row": 1.0,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.6174,
+                  "genome": {
+                    "lo": 0.9248652516259452,
+                    "hi": 0.9486057779931771,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.023741,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.7045,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.6174
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          },
+          "41": {
+            "genome": {
+              "lo": 0.23071918631047517,
+              "hi": 0.38102068999577143,
+              "use_second": 0
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5333,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.475,
+                  "balanced_accuracy": 0.5051,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.475,
+                  "genome": {
+                    "lo": 0.23071918631047517,
+                    "hi": 0.38102068999577143,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.150302,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.475,
+                  "balanced_accuracy": 0.5051,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.475
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.4576,
+                  "calls_per_row": 1.0,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.4201,
+                  "balanced_accuracy": 0.4718,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4201,
+                  "genome": {
+                    "lo": 0.23071918631047517,
+                    "hi": 0.38102068999577143,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.150302,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.4576,
+                  "macro_f1": 0.4201,
+                  "balanced_accuracy": 0.4718,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4201
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.7045,
+                  "calls_per_row": 1.0,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.6174,
+                  "genome": {
+                    "lo": 0.23071918631047517,
+                    "hi": 0.38102068999577143,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.150302,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.7045,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.6174
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          },
+          "59": {
+            "genome": {
+              "lo": 0.022758574308230806,
+              "hi": 0.8469169460230942,
+              "use_second": 0
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.5333,
+                  "calls_per_row": 1.0,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.475,
+                  "balanced_accuracy": 0.5051,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.475,
+                  "genome": {
+                    "lo": 0.022758574308230806,
+                    "hi": 0.8469169460230942,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.824158,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.475,
+                  "balanced_accuracy": 0.5051,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.475
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.4576,
+                  "calls_per_row": 1.0,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.4201,
+                  "balanced_accuracy": 0.4718,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4201,
+                  "genome": {
+                    "lo": 0.022758574308230806,
+                    "hi": 0.8469169460230942,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.824158,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.4576,
+                  "macro_f1": 0.4201,
+                  "balanced_accuracy": 0.4718,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4201
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.7045,
+                  "calls_per_row": 1.0,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.6174,
+                  "genome": {
+                    "lo": 0.022758574308230806,
+                    "hi": 0.8469169460230942,
+                    "use_second": 0
+                  },
+                  "never_switch": true,
+                  "width": 0.824158,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.7045,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.6174
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          },
+          "73": {
+            "genome": {
+              "lo": 0.2416138942623248,
+              "hi": 0.25510242142972195,
+              "use_second": 1
+            },
+            "splits": {
+              "train": {
+                "ga": {
+                  "accuracy": 0.55,
+                  "calls_per_row": 1.0167,
+                  "n": 60,
+                  "n_missing": 0,
+                  "macro_f1": 0.4872,
+                  "balanced_accuracy": 0.5202,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.4864,
+                  "genome": {
+                    "lo": 0.2416138942623248,
+                    "hi": 0.25510242142972195,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.013489,
+                  "switches": 1,
+                  "switches_per_row": 0.0167
+                },
+                "best_fixed_single": {
+                  "n": 60,
+                  "n_positive": 33,
+                  "accuracy": 0.5333,
+                  "macro_f1": 0.475,
+                  "balanced_accuracy": 0.5051,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.475
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0167,
+                  "macro_f1": 0.0122,
+                  "scalar": 0.0114
+                }
+              },
+              "dev": {
+                "ga": {
+                  "accuracy": 0.4407,
+                  "calls_per_row": 1.0169,
+                  "n": 59,
+                  "n_missing": 0,
+                  "macro_f1": 0.3963,
+                  "balanced_accuracy": 0.4556,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.3955,
+                  "genome": {
+                    "lo": 0.2416138942623248,
+                    "hi": 0.25510242142972195,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.013489,
+                  "switches": 1,
+                  "switches_per_row": 0.0169
+                },
+                "best_fixed_single": {
+                  "n": 59,
+                  "n_positive": 28,
+                  "accuracy": 0.4576,
+                  "macro_f1": 0.4201,
+                  "balanced_accuracy": 0.4718,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.4201
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": -0.0169,
+                  "macro_f1": -0.0238,
+                  "scalar": -0.0246
+                }
+              },
+              "confirm": {
+                "ga": {
+                  "accuracy": 0.7045,
+                  "calls_per_row": 1.0,
+                  "n": 44,
+                  "n_missing": 0,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "lam": 0.05,
+                  "primary": "macro_f1",
+                  "scalar": 0.6174,
+                  "genome": {
+                    "lo": 0.2416138942623248,
+                    "hi": 0.25510242142972195,
+                    "use_second": 1
+                  },
+                  "never_switch": false,
+                  "width": 0.013489,
+                  "switches": 0,
+                  "switches_per_row": 0.0
+                },
+                "best_fixed_single": {
+                  "n": 44,
+                  "n_positive": 28,
+                  "accuracy": 0.7045,
+                  "macro_f1": 0.6174,
+                  "balanced_accuracy": 0.6205,
+                  "action": "noul",
+                  "calls_per_row": 1.0,
+                  "n_missing": 0,
+                  "switches": 0,
+                  "switches_per_row": 0.0,
+                  "scalar": 0.6174
+                },
+                "ga_minus_best_fixed": {
+                  "accuracy": 0.0,
+                  "macro_f1": 0.0,
+                  "scalar": 0.0
+                }
+              }
+            }
+          }
+        },
+        "summary_dev": {
+          "n_seeds": 5,
+          "headline_metric": "scalar",
+          "n_positive_macro_f1": 0,
+          "n_negative_macro_f1": 1,
+          "n_zero_macro_f1": 4,
+          "n_positive_scalar": 0,
+          "n_negative_scalar": 1,
+          "n_zero_scalar": 4,
+          "any_ga_beats_best_fixed_macro_f1": false,
+          "any_ga_beats_best_fixed_scalar": false,
+          "any_ga_beats_best_fixed": false,
+          "max_delta_macro_f1": 0.0,
+          "min_delta_macro_f1": -0.0238,
+          "max_delta_scalar": 0.0,
+          "min_delta_scalar": -0.0246
+        },
+        "summary_confirm": {
+          "n_seeds": 5,
+          "headline_metric": "scalar",
+          "n_positive_macro_f1": 0,
+          "n_negative_macro_f1": 0,
+          "n_zero_macro_f1": 5,
+          "n_positive_scalar": 0,
+          "n_negative_scalar": 1,
+          "n_zero_scalar": 4,
+          "any_ga_beats_best_fixed_macro_f1": false,
+          "any_ga_beats_best_fixed_scalar": false,
+          "any_ga_beats_best_fixed": false,
+          "max_delta_macro_f1": 0.0,
+          "min_delta_macro_f1": 0.0,
+          "max_delta_scalar": 0.0,
+          "min_delta_scalar": -0.0023
+        }
+      }
+    }
+  }
+}
