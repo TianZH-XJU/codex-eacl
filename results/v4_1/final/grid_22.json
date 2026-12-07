@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-07T22:34:03.732672+00:00",
-  "repo_commit": "9c010898c2537bc3429fe2185b614095b2042a1f",
+  "created_utc": "2026-12-07T23:17:16.023642+00:00",
+  "repo_commit": "b2ef0e42b9c4d74fc1460ad5a6fd245398c130f1",
   "protocol": "v4.1-revision-v2",
   "metric": "macro_f1",
   "lam": 0.05,
@@ -56,6 +56,8 @@
         1.0
       ],
       "n_candidates": 22,
+      "n_unique_switch_sets": 22,
+      "claim_scope": "band genome family (use_second=1), threshold on noul_p only + never-switch",
       "budget_matched": true,
       "selected_on": "search_train",
       "splits": {
@@ -155,6 +157,19 @@
       "train_selected_best_fixed_action": "noul",
       "train_selected_best_fixed_metrics": {
         "action": "noul",
+        "train": {
+          "n": 60,
+          "n_positive": 30,
+          "accuracy": 0.55,
+          "macro_f1": 0.5499,
+          "balanced_accuracy": 0.55,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.5499
+        },
         "dev": {
           "n": 60,
           "n_positive": 24,
@@ -222,7 +237,9 @@
             "switches": 0,
             "switches_per_row": 0.0,
             "scalar": 0.5225
-          }
+          },
+          "descriptive_best_fixed_tie": false,
+          "tie_policy": "prefer NOUL on an exact macro-F1/accuracy tie"
         },
         "confirm": {
           "noul_only": {
@@ -263,7 +280,9 @@
             "switches": 0,
             "switches_per_row": 0.0,
             "scalar": 0.5489
-          }
+          },
+          "descriptive_best_fixed_tie": false,
+          "tie_policy": "prefer NOUL on an exact macro-F1/accuracy tie"
         }
       },
       "all_train": [
@@ -721,6 +740,8 @@
         1.0
       ],
       "n_candidates": 22,
+      "n_unique_switch_sets": 16,
+      "claim_scope": "band genome family (use_second=1), threshold on noul_p only + never-switch",
       "budget_matched": true,
       "selected_on": "search_train",
       "splits": {
@@ -825,6 +846,19 @@
       "train_selected_best_fixed_action": "choice",
       "train_selected_best_fixed_metrics": {
         "action": "choice",
+        "train": {
+          "n": 60,
+          "n_positive": 30,
+          "accuracy": 0.5167,
+          "macro_f1": 0.4334,
+          "balanced_accuracy": 0.5167,
+          "action": "choice",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.4334
+        },
         "dev": {
           "n": 60,
           "n_positive": 24,
@@ -892,7 +926,9 @@
             "switches": 0,
             "switches_per_row": 0.0,
             "scalar": 0.5342
-          }
+          },
+          "descriptive_best_fixed_tie": false,
+          "tie_policy": "prefer NOUL on an exact macro-F1/accuracy tie"
         },
         "confirm": {
           "noul_only": {
@@ -933,7 +969,9 @@
             "switches": 0,
             "switches_per_row": 0.0,
             "scalar": 0.5238
-          }
+          },
+          "descriptive_best_fixed_tie": false,
+          "tie_policy": "prefer NOUL on an exact macro-F1/accuracy tie"
         }
       },
       "all_train": [
@@ -1391,6 +1429,8 @@
         1.0
       ],
       "n_candidates": 22,
+      "n_unique_switch_sets": 22,
+      "claim_scope": "band genome family (use_second=1), threshold on noul_p only + never-switch",
       "budget_matched": true,
       "selected_on": "search_train",
       "splits": {
@@ -1490,6 +1530,19 @@
       "train_selected_best_fixed_action": "noul",
       "train_selected_best_fixed_metrics": {
         "action": "noul",
+        "train": {
+          "n": 60,
+          "n_positive": 33,
+          "accuracy": 0.5333,
+          "macro_f1": 0.5286,
+          "balanced_accuracy": 0.5488,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.5286
+        },
         "dev": {
           "n": 59,
           "n_positive": 28,
@@ -1557,7 +1610,9 @@
             "switches": 0,
             "switches_per_row": 0.0,
             "scalar": 0.7089
-          }
+          },
+          "descriptive_best_fixed_tie": false,
+          "tie_policy": "prefer NOUL on an exact macro-F1/accuracy tie"
         },
         "confirm": {
           "noul_only": {
@@ -1598,7 +1653,9 @@
             "switches": 0,
             "switches_per_row": 0.0,
             "scalar": 0.6071
-          }
+          },
+          "descriptive_best_fixed_tie": false,
+          "tie_policy": "prefer NOUL on an exact macro-F1/accuracy tie"
         }
       },
       "all_train": [
@@ -2056,6 +2113,8 @@
         1.0
       ],
       "n_candidates": 22,
+      "n_unique_switch_sets": 16,
+      "claim_scope": "band genome family (use_second=1), threshold on noul_p only + never-switch",
       "budget_matched": true,
       "selected_on": "search_train",
       "splits": {
@@ -2160,6 +2219,19 @@
       "train_selected_best_fixed_action": "noul",
       "train_selected_best_fixed_metrics": {
         "action": "noul",
+        "train": {
+          "n": 60,
+          "n_positive": 33,
+          "accuracy": 0.5333,
+          "macro_f1": 0.475,
+          "balanced_accuracy": 0.5051,
+          "action": "noul",
+          "calls_per_row": 1.0,
+          "n_missing": 0,
+          "switches": 0,
+          "switches_per_row": 0.0,
+          "scalar": 0.475
+        },
         "dev": {
           "n": 59,
           "n_positive": 28,
@@ -2227,7 +2299,9 @@
             "switches": 0,
             "switches_per_row": 0.0,
             "scalar": 0.4201
-          }
+          },
+          "descriptive_best_fixed_tie": false,
+          "tie_policy": "prefer NOUL on an exact macro-F1/accuracy tie"
         },
         "confirm": {
           "noul_only": {
@@ -2268,7 +2342,9 @@
             "switches": 0,
             "switches_per_row": 0.0,
             "scalar": 0.6174
-          }
+          },
+          "descriptive_best_fixed_tie": false,
+          "tie_policy": "prefer NOUL on an exact macro-F1/accuracy tie"
         }
       },
       "all_train": [

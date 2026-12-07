@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-07T22:48:59.512756+00:00",
-  "repo_commit": "9c010898c2537bc3429fe2185b614095b2042a1f",
+  "created_utc": "2026-12-07T23:17:18.690977+00:00",
+  "repo_commit": "b2ef0e42b9c4d74fc1460ad5a6fd245398c130f1",
   "protocol": "v4.1-revision-v2",
   "experiment": "A5 lightweight text features for signed utility",
   "analysis_script": "scripts/analyze_utility_text_features.py",
