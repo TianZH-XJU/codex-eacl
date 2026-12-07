@@ -120,6 +120,14 @@ def test_paired_utility_test_sign_and_degenerate():
     assert same["est_pp"] == 0.0
     assert same["degenerate"] is True
 
+    # Same net delta (+1), different switch counts -> pure cost difference.
+    one = [False, True, False, False]
+    two = [False, True, False, True]
+    cost = R.paired_utility_test(rows, one, two, "code", n_boot=50)
+    assert cost["same_net_delta"] is True
+    assert cost["cost_only"] is True
+    assert cost["inferential"] is False
+
 
 def test_policy_fixed_and_pair_rows():
     rows = [

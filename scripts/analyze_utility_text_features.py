@@ -142,6 +142,27 @@ def delta(rows: list, task: str) -> np.ndarray:
     )
 
 
+def assert_disjoint_groups(rows_by_split: dict) -> None:
+    sets = {split: {r["group_id"] for r in rows} for split, rows in rows_by_split.items()}
+    for a, b in (("train", "dev"), ("train", "confirm"), ("dev", "confirm")):
+        overlap = sets[a] & sets[b]
+        if overlap:
+            raise ValueError(f"{a}/{b} group overlap: {sorted(overlap)[:5]}")
+
+
+def confirm_baselines(rows: list, task: str) -> dict:
+    d = delta(rows, task)
+    n = len(d)
+    never = 0.0
+    always = float(d.mean()) - 0.05 if n else 0.0
+    return {
+        "n": n,
+        "never_switch_cost_pp": 0.0,
+        "always_switch_cost_pp": round(100.0 * always, 2),
+        "sum_delta": int(d.sum()),
+    }
+
+
 def expected_from_proba(model, X):
     proba = model.predict_proba(X)
     out = np.zeros(len(X), dtype=float)
@@ -208,6 +229,7 @@ def arm_report(rows_by_split, X_by_split, task: str, boots: int) -> dict:
         models[kind] = {
             "oof_spearman": oof_spearman,
             "oof_spearman_ci95": oof_ci,
+            "oof_spearman_n_boot": min(boots, 2000) if oof_spearman is not None else None,
             "repair_auroc": repair_auroc,
             "regression_auroc": regression_auroc,
             "dev_t": t_json,
@@ -217,7 +239,13 @@ def arm_report(rows_by_split, X_by_split, task: str, boots: int) -> dict:
             "confirm_mask": [bool(x) for x in mask.tolist()],
         }
     champion = max(models, key=lambda k: models[k]["dev_net"]["cost"])
-    return {"models": models, "champion": champion, "champion_report": models[champion]}
+    return {
+        "models": models,
+        "champion": champion,
+        "descriptive_dev_champion": champion,
+        "champion_note": "dev-cost argmax; cross-arm champion comparisons are invalid because champions/thresholds differ",
+        "champion_report": models[champion],
+    }
 
 
 def paired_net_bootstrap(rows, mask_a, mask_b, n_boot: int = 5000, seed: int = 17) -> dict:
@@ -281,7 +309,8 @@ def main() -> None:
         "protocol": "v4.1-revision-v2",
         "experiment": "A5 lightweight text features for signed utility",
         "analysis_script": "scripts/analyze_utility_text_features.py",
-        "analysis_type": "exploratory",
+        "analysis_type": "pre-specified_secondary",
+        "inferential_scope": "secondary; A6 applies Holm to the 12 within-model comparisons",
         "confirm_inspected": True,
         "model_calls": 0,
         "smoke": bool(args.smoke),
@@ -305,6 +334,7 @@ def main() -> None:
         spec = CELL_SPECS[cell]
         task = spec["task"]
         rows_by_split = {split: load_rows(cell, split) for split in ("train", "dev", "confirm")}
+        assert_disjoint_groups(rows_by_split)
         checks = {split: assert_labels(rows, task) for split, rows in rows_by_split.items()}
         for split, check in checks.items():
             if check["unknown"] or check["missing_switch_correct"]:
@@ -365,6 +395,7 @@ def main() -> None:
                 for split, rows in rows_by_split.items()
             },
             "arms": {"prob": prob, "text": text, "both": both},
+            "baselines_confirm": confirm_baselines(rows_by_split["confirm"], task),
             "incremental_signal": {
                 "comparison": "both_minus_prob",
                 "metric": "confirm cost-adjusted net utility, paired group bootstrap",

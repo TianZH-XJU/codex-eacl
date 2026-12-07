@@ -188,6 +188,8 @@ def paired_utility_test(rows: list, mask_a: list[bool], mask_b: list[bool],
     rng = np.random.RandomState(seed)
     est_a, sw_a, sum_a = _a5_net(rows, mask_a, task)
     est_b, sw_b, sum_b = _a5_net(rows, mask_b, task)
+    same_net_delta = sum_a == sum_b
+    cost_only = (mask_a == mask_b) or (same_net_delta and mask_a != mask_b)
     boots = []
     for _ in range(n_boot):
         sample = rng.choice(groups, size=len(groups), replace=True)
@@ -205,7 +207,9 @@ def paired_utility_test(rows: list, mask_a: list[bool], mask_b: list[bool],
         "excludes_zero": bool(lo > 0 or hi < 0),
         "p_value": round(_p_value(arr), 6),
         "degenerate": degenerate,
-        "inferential": not degenerate,
+        "inferential": not degenerate and not cost_only,
+        "same_net_delta": same_net_delta,
+        "cost_only": cost_only,
         "n_boot": n_boot,
         "seed": seed,
         "n_groups": len(groups),
@@ -213,7 +217,6 @@ def paired_utility_test(rows: list, mask_a: list[bool], mask_b: list[bool],
         "switches_b": sw_b,
         "sum_delta_a": sum_a,
         "sum_delta_b": sum_b,
-        "cost_only": bool(mask_a == mask_b),
     }
 
 
@@ -366,14 +369,17 @@ def main() -> None:
                         comparisons[i][which]["reject_holm"] = False
         if family == "a5_incremental":
             pvals = [
-                1.0 if comparisons[i]["degenerate"] else comparisons[i]["p_value"]
+                1.0 if (comparisons[i]["degenerate"] or comparisons[i].get("cost_only", False))
+                else comparisons[i]["p_value"]
                 for i in idx
             ]
             adj = holm(pvals) if pvals else []
             for i, p in zip(idx, adj):
                 comparisons[i]["p_holm"] = round(float(p), 6)
                 comparisons[i]["reject_holm"] = bool(
-                    p < 0.05 and not comparisons[i]["degenerate"]
+                    p < 0.05
+                    and not comparisons[i]["degenerate"]
+                    and not comparisons[i].get("cost_only", False)
                 )
             continue
         for which in ("macro_f1", "j"):
@@ -470,7 +476,7 @@ def main() -> None:
             "degenerate=true comparisons are kept descriptive and excluded from Holm rejection.",
             "a2/a3_descriptive families are heldout-oracle comparisons (fixed action chosen on the same heldout pool); they are not selection baselines.",
             "a1_ga comparisons use the train-selected fixed action, not a heldout-selected baseline.",
-            "A5 is a 12-comparison within-model family; Holm is applied and degenerate [0,0] masks are forced p=1 (not evidence).",
+            "A5 is a 12-comparison within-model family; Holm is applied. Degenerate [0,0] masks and same_net_delta/cost_only comparisons are forced p=1 (not sampling evidence).",
         ],
     }
     out.parent.mkdir(parents=True, exist_ok=True)
