@@ -1,9 +1,17 @@
 # Execution Status
 
-**Last updated:** 2026-11-02
-**Current phase:** v4 EvoTIDE track active; A0 audit PASS; A1 native baselines done (math/code/findver/intent, Laya+Vela paired); A2 schema ablation DONE; A3 OFAT FAILED; E2 menu headroom CONFIRMED (3/4 paired CIs) but E2 pilot shows landscape flat within cross-process noise on n=30 (norm no-op, cross-model corr 0.092, both models 0 within-process flips) so E2 GP search BLOCKED pending n≈500 budget (GP-scale Laya ~22.6 h prohibitive); surrogate fitness REJECTED (0.62/0.75/0.85/0.78 < 0.9); distinct-view batching diagnostic done; A4+ ES rerun DONE (6/6 ns); E5 faultmap DONE (15/13/10); conditional NEAT and locked test BLOCKED per gates.
+**Last updated:** 2026-12-07
+**Current phase:** EACL 2027 SRW revision planning v2 active (see 2026-12-07 section); last experimental track: v4 EvoTIDE; A0 audit PASS; A1 native baselines done (math/code/findver/intent, Laya+Vela paired); A2 schema ablation DONE; A3 OFAT FAILED; E2 menu headroom CONFIRMED (3/4 paired CIs) but E2 pilot shows landscape flat within cross-process noise on n=30 (norm no-op, cross-model corr 0.092, both models 0 within-process flips) so E2 GP search BLOCKED pending n≈500 budget (GP-scale Laya ~22.6 h prohibitive); surrogate fitness REJECTED (0.62/0.75/0.85/0.78 < 0.9); distinct-view batching diagnostic done; A4+ ES rerun DONE (6/6 ns); E5 faultmap DONE (15/13/10); conditional NEAT and locked test BLOCKED per gates.
 **Research result status:** no repeatable learned-controller or config gain anywhere yet. Intent A1: CLINC150 Laya 0.61 vs Vela 0.57 (diff -0.04 CI [-0.16,+0.08]); BANKING77 Laya 0.44 vs Vela 0.54 (diff +0.10 CI [-0.02,+0.21]); no significant gap, Vela 2.5-4x faster per call. Subset-candidate pilot had inflated Laya CLINC150 to 0.86 (fixed by full-set rerun). E2: TF-IDF menu recall@10 0.94-0.98; menu-restricted Choice beats full Choice (BANKING77 Laya +0.333 [0.2,0.4667]; CLINC150 Laya +0.25 [0.1333,0.3667], Vela +0.217 [0.1,0.3333]); fixed-retrieval effect only, no evolutionary gain claimed.
-**Active plan:** docs/BLSC_RESEARCH_PLAN_20261027.md
+**Active plan:** `REVISION_TASKS.md` (v2) + `AGENTS.md`; last experimental plan: `docs/BLSC_RESEARCH_PLAN_20261027.md`
+
+## 2026-12-07 revision plan v2 (no experiments run)
+
+Reviewed `REVISION_TASKS.md` against the code and the official EACL 2027 SRW call. Confirmed: confirm was inspected during analysis (`sec_design.tex`); protocol `selection_dev` vs cache/API `search_dev`; `signed_utility.json` contains `Infinity`; B48 probe is code/vela only, 3 seeds, train only, mutation 0.1, dev/confirm null; NSGA-II binary objective is accuracy + negative cost, not macro-F1 + cost.
+
+Plan v2 changes: A0 first, B7 last; A5 narrowed to lightweight text features; A2 22-point grid and A3 1,831-candidate exact band enumeration must share `J = macro-F1 - 0.05(calls/row - 1)`; A1 must recompute the best fixed single action and GA comparisons; A4 conditional after A3; A7/A8 not this round; C13 renamed `MENTOR_FEEDBACK_RESPONSE.md`.
+
+Official EACL 2027 SRW dates verified: mentor feedback 2026-12-05 (passed); direct submission 2026-12-15 (AoE); long paper 8 pages content + unlimited references. No experiments or paper edits were run in this planning step.
 
 ## v4.1 paper wrap-up (2026-11-02)
 
