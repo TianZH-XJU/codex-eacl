@@ -264,7 +264,8 @@ def main() -> None:
     comparisons = []
 
     def add(family, label, cell, split, a_pairs, b_pairs, kind="selection",
-            baseline_action=None, selected_genome=None, duplicate_of=None):
+            baseline_action=None, selected_genome=None, duplicate_of=None,
+            ga_seed=None):
         result = paired_test(a_pairs, b_pairs, n_boot=args.boots)
         result.update({
             "family": family,
@@ -276,7 +277,13 @@ def main() -> None:
             "selected_genome": selected_genome,
             "duplicate_of": duplicate_of,
             "same_baseline": duplicate_of is not None,
+            "ga_seed": ga_seed,
         })
+        if kind == "oracle_descriptive":
+            result["oracle_descriptive"] = True
+            result["inferential"] = False
+            for which in ("macro_f1", "j"):
+                result[which]["inferential"] = False
         comparisons.append(result)
 
     expected_seeds = {"17", "23", "41", "59", "73"}
@@ -304,10 +311,10 @@ def main() -> None:
                 ga_pairs = pair_rows(rows, policy_genome(g))
                 add("a1_ga", f"ga_s{seed}_minus_train_fixed", cell, split,
                     train_fixed, ga_pairs, kind="selection",
-                    baseline_action=train_action)
+                    baseline_action=train_action, ga_seed=seed)
                 add("a1_ga_heldout", f"ga_s{seed}_minus_heldout_oracle_fixed",
                     cell, split, desc_fixed, ga_pairs, kind="oracle_descriptive",
-                    baseline_action=desc_action,
+                    baseline_action=desc_action, ga_seed=seed,
                     duplicate_of=(f"ga_s{seed}_minus_train_fixed"
                                   if desc_action == train_action else None))
             for name, payload in (("a2", a2[cell]), ("a3", a3[cell])):
@@ -356,17 +363,21 @@ def main() -> None:
     # treated as sampling evidence (p is forced to 1 for the Holm step).
     for family in sorted({c["family"] for c in comparisons}):
         all_idx = [i for i, c in enumerate(comparisons) if c["family"] == family]
-        idx = [i for i in all_idx if not comparisons[i].get("same_baseline", False)]
-        for i in all_idx:
-            if comparisons[i].get("same_baseline", False):
-                comparisons[i]["independent_evidence"] = False
-                if family == "a5_incremental":
-                    comparisons[i]["p_holm"] = 1.0
-                    comparisons[i]["reject_holm"] = False
-                else:
-                    for which in ("macro_f1", "j"):
-                        comparisons[i][which]["p_holm"] = 1.0
-                        comparisons[i][which]["reject_holm"] = False
+        excluded = {
+            i for i in all_idx
+            if comparisons[i].get("same_baseline", False)
+            or comparisons[i].get("oracle_descriptive", False)
+        }
+        idx = [i for i in all_idx if i not in excluded]
+        for i in excluded:
+            comparisons[i]["independent_evidence"] = False
+            if family == "a5_incremental":
+                comparisons[i]["p_holm"] = 1.0
+                comparisons[i]["reject_holm"] = False
+            else:
+                for which in ("macro_f1", "j"):
+                    comparisons[i][which]["p_holm"] = 1.0
+                    comparisons[i][which]["reject_holm"] = False
         if family == "a5_incremental":
             pvals = [
                 1.0 if (comparisons[i]["degenerate"] or comparisons[i].get("cost_only", False))
@@ -404,6 +415,22 @@ def main() -> None:
     a5_path = final / "utility_text_features.json"
     if a5_path.exists():
         a5_raw = _load(a5_path)
+        a5_tests = {}
+        for c in comparisons:
+            if c["family"] != "a5_incremental":
+                continue
+            kind = c["label"].replace("a5_both_minus_prob_", "")
+            a5_tests.setdefault(c["cell"], {})[kind] = {
+                "est_pp": c["est_pp"],
+                "ci95_pp": c["ci95_pp"],
+                "cost_only": c["cost_only"],
+                "same_net_delta": c["same_net_delta"],
+                "degenerate": c["degenerate"],
+                "inferential": c["inferential"],
+                "p_value": c["p_value"],
+                "p_holm": c.get("p_holm", 1.0),
+                "reject_holm": c.get("reject_holm", False),
+            }
         a5 = {
             "status": a5_raw.get("status"),
             "scope_complete": a5_raw.get("scope_complete"),
@@ -411,7 +438,9 @@ def main() -> None:
             "multiplicity": a5_raw.get("multiplicity"),
             "inferential": True,
             "family": "a5_incremental",
-            "note": "12 within-model both_minus_prob comparisons; Holm in comparisons; degenerate [0,0] masks are forced p=1 and not treated as evidence.",
+            "note": "12 within-model both_minus_prob comparisons; Holm in comparisons; degenerate [0,0] and same_net_delta/cost_only comparisons are forced p=1 and not treated as evidence.",
+            "incremental_guard_note": "Use incremental_tests.*.inferential/reject_holm; excludes_zero alone is unsafe for cost-only rows.",
+            "incremental_tests": a5_tests,
             "incremental": {
                 cell: a5_raw.get("data", {}).get(cell, {}).get("incremental_signal")
                 for cell in CELL_SPECS
@@ -453,15 +482,23 @@ def main() -> None:
             family: {
                 "m": len([
                     c for c in comparisons
-                    if c["family"] == family and not c.get("same_baseline", False)
+                    if c["family"] == family
+                    and not c.get("same_baseline", False)
+                    and not c.get("oracle_descriptive", False)
                 ]),
                 "n_duplicates": len([
                     c for c in comparisons
                     if c["family"] == family and c.get("same_baseline", False)
                 ]),
+                "n_oracle_descriptive": len([
+                    c for c in comparisons
+                    if c["family"] == family and c.get("oracle_descriptive", False)
+                ]),
                 "labels": [
                     c["label"] for c in comparisons
-                    if c["family"] == family and not c.get("same_baseline", False)
+                    if c["family"] == family
+                    and not c.get("same_baseline", False)
+                    and not c.get("oracle_descriptive", False)
                 ],
             }
             for family in sorted({c["family"] for c in comparisons})
@@ -474,8 +511,11 @@ def main() -> None:
             "identical_predictions/identical_correctness=true means the two policies are row-identical; zero-width intervals are not evidence of equivalence.",
             "cost_only=true means identical predictions but different calls/row; the difference is arithmetic cost, not sampling evidence.",
             "degenerate=true comparisons are kept descriptive and excluded from Holm rejection.",
-            "a2/a3_descriptive families are heldout-oracle comparisons (fixed action chosen on the same heldout pool); they are not selection baselines.",
+            "a1_ga_heldout and a2/a3_descriptive are heldout-oracle diagnostics (fixed action chosen on the same heldout pool); they are excluded from Holm and are not confirmatory tests.",
             "a1_ga comparisons use the train-selected fixed action, not a heldout-selected baseline.",
+            "`seed` is the bootstrap RNG seed; use `ga_seed` for the GA seed on a1_ga/a1_ga_heldout rows.",
+            "code_vela's band class cannot represent 1-call CHOICE-only; its A2/A3 J deficit is the extra call, not a search failure.",
+            "FinDVer cells have 16 resampling groups (44 confirm rows); 5 GA seeds are 8 cell/split blocks, not 40 independent experiments.",
             "A5 is a 12-comparison within-model family; Holm is applied. Degenerate [0,0] masks and same_net_delta/cost_only comparisons are forced p=1 (not sampling evidence).",
         ],
     }
