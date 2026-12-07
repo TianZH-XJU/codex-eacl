@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -251,8 +252,10 @@ def main():
             mask = conf_sc >= t
             conf_net = net_utility(conf, mask)
             conf_net.update(bootstrap_net_cis(conf, mask, n_boot=args.boots))
+            finite_t = math.isfinite(float(t))
             candidates[kind] = {
-                "dev_t": round(float(t), 4),
+                "dev_t": round(float(t), 4) if finite_t else None,
+                "dev_t_is_never_switch": not finite_t,
                 "dev_net": dev_net,
                 "confirm_net": conf_net,
             }
@@ -290,7 +293,9 @@ def main():
         "cells": cells,
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    Path(args.out).write_text(
+        json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
     for k, c in cells.items():
         m = c["models"]
         print(k, "OOF rho", {x: m[x]["oof_spearman"] for x in m},
