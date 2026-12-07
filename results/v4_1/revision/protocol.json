@@ -42,7 +42,9 @@
   "seeds": [
     17,
     23,
-    41
+    41,
+    59,
+    73
   ],
   "model_calls": 0,
   "outputs": {
@@ -52,10 +54,12 @@
     "A5": "results/v4_1/final/utility_text_features.json",
     "A6": "results/v4_1/final/revision_stats.json"
   },
-  "status": "A0_complete_experiments_not_started",
+  "status": "A0-A5_complete_A6_pending",
   "notes": [
     "No test labels used.",
     "A3 is exact band enumeration, not budget-matched.",
     "A5 text features use input text only; no Choice output or gold."
-  ]
+  ],
+  "seed_note": "A1/Ga comparison uses the pre-existing ga5 extension seeds 59/73; 59/73 were frozen GA genomes from 2026-11-01, not selected on confirm. A2/A3 are deterministic.",
+  "updated_utc": "2026-12-07T23:10:46.032194+00:00"
 }

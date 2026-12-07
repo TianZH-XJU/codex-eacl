@@ -87,3 +87,11 @@
 - 文本特征只含长度类信息；不含 task/model one-hot、类别先验、项目 ID、Choice 输出、`switch_correct`、`switch_choice` 或 gold。
 - 该 addendum 写于 A5 全量（四 cell）运行之前；此前只跑过单 cell smoke 验证代码，未根据 smoke 结果改特征或模型。
 - confirm 已被 inspect；A5 仍只把它当冻结后的报告池。
+
+## 11. Addendum 2026-12-08（seed 扩展与重跑说明）
+
+- A1 的 GA 对比使用 5 个 seed：17/23/41/59/73。59/73 来自 2026-11-01 已冻结的 `ga5_*.json` GA 基因组，不是根据 confirm 选的。**5-seed 为主报告**；`summary_3seed_*` 同时给出 17/23/41 子集作为敏感性分析，避免“唯一 code_laya 正向来自 seed 73”被隐藏。
+- A2/A3 是确定性的，不使用 seed。
+- 此 addendum 写于 A0–A5 全量结果之后、A6 全量之前；不改变任何选择规则或 confirm 使用方式。
+- A4 暂不启动：A3 已在 band 类内找到 train 精确最优且不迁移；96-budget GA 不能改进该类，故不把预算问题留成未解释项。
+- A7/A8 本轮不做，状态记为 `not_run`。

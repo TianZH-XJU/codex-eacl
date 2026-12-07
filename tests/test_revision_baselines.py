@@ -106,6 +106,17 @@ def test_best_fixed_single_uses_macro_f1():
     assert best["choice"]["calls_per_row"] == 1.0
 
 
+def test_best_fixed_single_tie_prefers_noul_and_records_policy():
+    rows = [
+        row(True, 0.8, "vulnerable", True, "a"),
+        row(False, 0.2, "secure", True, "b"),
+    ]
+    best = best_fixed_single(rows, "code")
+    assert best["tie"] is True
+    assert best["best_action"] == "noul"
+    assert "NOUL" in best["tie_policy"]
+
+
 def test_grid_has_22_candidates_and_all_pairs_strict():
     genomes = grid_genomes()
     assert len(genomes) == 22

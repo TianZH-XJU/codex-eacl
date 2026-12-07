@@ -206,18 +206,29 @@ def best_fixed_single(rows: Sequence[dict], task: str) -> dict:
     """Descriptive comparison of NOUL-only and CHOICE-only at one call each."""
     noul = fixed_action_metrics(rows, "noul", task, calls=1.0)
     choice = fixed_action_metrics(rows, "choice", task, calls=1.0)
+    tie = (noul["macro_f1"], noul["accuracy"]) == (choice["macro_f1"], choice["accuracy"])
     best = max((noul, choice), key=lambda m: (m["macro_f1"], m["accuracy"]))
-    return {"noul": noul, "choice": choice, "best": best, "best_action": best["action"]}
+    return {
+        "noul": noul,
+        "choice": choice,
+        "best": best,
+        "best_action": best["action"],
+        "tie": tie,
+        "tie_policy": "prefer NOUL on an exact macro-F1/accuracy tie",
+    }
+
+
+def _switch_mask(genome: CascadeGenome, rows: Sequence[dict]) -> tuple[bool, ...]:
+    g = genome.repaired()
+    out = []
+    for row in rows:
+        p = clean_p(row.get("noul_p"))
+        out.append(bool(p is not None and g.use_second and g.lo <= p <= g.hi))
+    return tuple(out)
 
 
 def _switch_count(genome: CascadeGenome, rows: Sequence[dict]) -> int:
-    g = genome.repaired()
-    count = 0
-    for row in rows:
-        p = clean_p(row.get("noul_p"))
-        if p is not None and g.use_second and g.lo <= p <= g.hi:
-            count += 1
-    return count
+    return sum(_switch_mask(genome, rows))
 
 
 def genome_metrics(genome: CascadeGenome, rows: Sequence[dict]) -> dict:
@@ -323,16 +334,19 @@ def exhaustive_band_genomes(rows: Sequence[dict]) -> list[CascadeGenome]:
 
 
 def _descriptive_fixed(rows: Sequence[dict], task: str) -> dict:
+    best = best_fixed_single(rows, task)
     return {
         "noul_only": fixed_action_metrics(rows, "noul", task, calls=1.0),
         "choice_only": fixed_action_metrics(rows, "choice", task, calls=1.0),
-        "descriptive_best_fixed_single": best_fixed_single(rows, task)["best"],
+        "descriptive_best_fixed_single": best["best"],
+        "descriptive_best_fixed_tie": best["tie"],
+        "tie_policy": best["tie_policy"],
     }
 
 
 def _train_selected_fixed(cell: str, task: str, action: str, root: Path | None) -> dict:
     out = {"action": action}
-    for split in ("dev", "confirm"):
+    for split in ("train", "dev", "confirm"):
         rows = load_rows(cell, split, root=root)
         out[split] = fixed_action_metrics(rows, action, task, calls=1.0)
     return out
@@ -357,6 +371,8 @@ def choice_only_report(cells: Sequence[str], root: Path | None = None) -> dict:
                 "fixed_switch_cascade": fixed_switch,
                 "descriptive_best_fixed_single": best["best"],
                 "descriptive_best_fixed_action": best["best_action"],
+                "descriptive_best_fixed_tie": best["tie"],
+                "tie_policy": best["tie_policy"],
                 "choice_minus_noul": {
                     "accuracy": round(choice["accuracy"] - noul["accuracy"], 4),
                     "macro_f1": round(choice["macro_f1"] - noul["macro_f1"], 4),
@@ -431,32 +447,38 @@ def _ga_vs_best_fixed(
     if missing:
         return {"available": False, "reason": f"missing GA genomes for seeds {missing}", "path": str(path)}
     for split in ("dev", "confirm"):
-        deltas_mf = [
-            seed_data["splits"][split]["ga_minus_best_fixed"]["macro_f1"]
-            for seed_data in out["per_seed"].values()
-        ]
-        deltas_j = [
-            seed_data["splits"][split]["ga_minus_best_fixed"]["scalar"]
-            for seed_data in out["per_seed"].values()
-        ]
-        out[f"summary_{split}"] = {
-            "n_seeds": len(deltas_mf),
-            "headline_metric": "scalar",
-            "n_positive_macro_f1": sum(1 for d in deltas_mf if d > 0),
-            "n_negative_macro_f1": sum(1 for d in deltas_mf if d < 0),
-            "n_zero_macro_f1": sum(1 for d in deltas_mf if d == 0),
-            "n_positive_scalar": sum(1 for d in deltas_j if d > 0),
-            "n_negative_scalar": sum(1 for d in deltas_j if d < 0),
-            "n_zero_scalar": sum(1 for d in deltas_j if d == 0),
-            "any_ga_beats_best_fixed_macro_f1": any(d > 0 for d in deltas_mf),
-            "any_ga_beats_best_fixed_scalar": any(d > 0 for d in deltas_j),
-            # Headline flag uses the protocol objective J, not raw macro-F1.
-            "any_ga_beats_best_fixed": any(d > 0 for d in deltas_j),
-            "max_delta_macro_f1": max(deltas_mf) if deltas_mf else None,
-            "min_delta_macro_f1": min(deltas_mf) if deltas_mf else None,
-            "max_delta_scalar": max(deltas_j) if deltas_j else None,
-            "min_delta_scalar": min(deltas_j) if deltas_j else None,
-        }
+        for tag, seed_filter in (("", None), ("3seed_", {"17", "23", "41"})):
+            seed_data = [
+                v for k, v in out["per_seed"].items()
+                if seed_filter is None or k in seed_filter
+            ]
+            deltas_mf = [
+                d["splits"][split]["ga_minus_best_fixed"]["macro_f1"]
+                for d in seed_data
+            ]
+            deltas_j = [
+                d["splits"][split]["ga_minus_best_fixed"]["scalar"]
+                for d in seed_data
+            ]
+            out[f"summary_{tag}{split}"] = {
+                "n_seeds": len(deltas_mf),
+                "headline_metric": "scalar",
+                "n_positive_seeds_macro_f1": sum(1 for d in deltas_mf if d > 0),
+                "n_negative_seeds_macro_f1": sum(1 for d in deltas_mf if d < 0),
+                "n_zero_seeds_macro_f1": sum(1 for d in deltas_mf if d == 0),
+                "n_positive_seeds_scalar": sum(1 for d in deltas_j if d > 0),
+                "n_negative_seeds_scalar": sum(1 for d in deltas_j if d < 0),
+                "n_zero_seeds_scalar": sum(1 for d in deltas_j if d == 0),
+                # Multiplicity-blind "any seed positive" flags, not tests.
+                "any_seed_positive_macro_f1": any(d > 0 for d in deltas_mf),
+                "any_seed_positive_scalar": any(d > 0 for d in deltas_j),
+                "max_delta_macro_f1": max(deltas_mf) if deltas_mf else None,
+                "min_delta_macro_f1": min(deltas_mf) if deltas_mf else None,
+                "max_delta_scalar": max(deltas_j) if deltas_j else None,
+                "min_delta_scalar": min(deltas_j) if deltas_j else None,
+            }
+    out["seeds_primary"] = ["17", "23", "41"]
+    out["seeds_extension"] = ["59", "73"]
     return out
 
 
@@ -470,6 +492,9 @@ def grid_report(cells: Sequence[str], root: Path | None = None) -> dict:
         candidates = [genome_metrics(g, train_rows) for g in grid_genomes()]
         selected = select_best(candidates)
         diag = selection_diagnostics(candidates, selected)
+        unique_switch_sets = len({
+            _switch_mask(_genome_from_record(c), train_rows) for c in candidates
+        })
         dev = genome_metrics(_genome_from_record(selected), rows_by_split["dev"])
         confirm = genome_metrics(_genome_from_record(selected), rows_by_split["confirm"])
         train_action = best_fixed_single(train_rows, task)["best_action"]
@@ -477,6 +502,8 @@ def grid_report(cells: Sequence[str], root: Path | None = None) -> dict:
             "task": task,
             "grid_values": list(GRID_VALUES),
             "n_candidates": len(candidates),
+            "n_unique_switch_sets": unique_switch_sets,
+            "claim_scope": "band genome family (use_second=1), threshold on noul_p only + never-switch",
             "budget_matched": True,
             "selected_on": "search_train",
             "splits": {split: SPLIT_NAMES[split] for split in SPLIT_NAMES},
@@ -517,6 +544,9 @@ def exhaustive_report(cells: Sequence[str], top_k: int = 10, root: Path | None =
         candidates = [genome_metrics(g, train_rows) for g in genomes]
         selected = select_best(candidates)
         diag = selection_diagnostics(candidates, selected)
+        unique_switch_sets = len({
+            _switch_mask(_genome_from_record(c), train_rows) for c in candidates
+        })
         ranked = sorted(candidates, key=_best_key, reverse=True)
         dev = genome_metrics(_genome_from_record(selected), rows_by_split["dev"])
         confirm = genome_metrics(_genome_from_record(selected), rows_by_split["confirm"])
@@ -524,6 +554,8 @@ def exhaustive_report(cells: Sequence[str], top_k: int = 10, root: Path | None =
         out[cell] = {
             "task": task,
             **space,
+            "n_unique_switch_sets": unique_switch_sets,
+            "claim_scope": "band genome family (use_second=1), threshold on noul_p only + never-switch",
             "budget_matched": False,
             "selected_on": "search_train",
             "splits": {split: SPLIT_NAMES[split] for split in SPLIT_NAMES},
