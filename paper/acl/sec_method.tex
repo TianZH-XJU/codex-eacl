@@ -7,7 +7,7 @@ model returns a schema-validated decision with a probability. The policy reads
 only the first call and decides whether to issue a second call. Model weights,
 question templates and candidate label sets are never modified during search.
 This isolates inference-time control from fine-tuning the backbone on the
-routing objective.
+routing objective. Figure~\ref{fig:pipeline} summarises the protocol.
 
 \begin{figure}[t]
 \centering
@@ -24,13 +24,12 @@ The solid path is deployed. Both calls use the same frozen model $M$.}
 For the binary tasks, CodeXGLUE and FinDVer, the first action is \noul{}: the
 model answers a yes/no question and returns $p(x)=P(\text{true}\mid x)$. The
 second action is \choice{}: the model selects between two named labels. In
-CodeXGLUE the \noul{} question is ``Does this function contain a
-vulnerability?'' and the \choice{} options are \texttt{secure} and
-\texttt{vulnerable}; in FinDVer they are ``Is the claim supported by the
-report?'' and \texttt{supported}/\texttt{not supported}. The cascade always pays for
-\noul{} first and pays for \choice{} only when the gate opens. A policy is a
-genome $g_{\mathrm{cas}}=(\ell,h,u)$ with $\ell,h\in[0,1]$ and
-$u\in\{0,1\}$:
+CodeXGLUE the \noul{} question asks about a vulnerability and \choice{} selects
+\texttt{secure}/\texttt{vulnerable}; in FinDVer it asks whether the claim is
+supported and \choice{} selects \texttt{supported}/\texttt{not supported}. The
+cascade always pays for \noul{} first and pays for \choice{} only when the gate
+opens. A policy is a genome $g_{\mathrm{cas}}=(\ell,h,u)$ with
+$\ell,h\in[0,1]$ and $u\in\{0,1\}$:
 \begin{equation}
 \pi_{g}(x)=
 \begin{cases}
@@ -62,9 +61,8 @@ $\Delta(x)$:
 \end{cases}
 \label{eq:abstain}
 \end{equation}
-When the required confidence fields are missing, the evaluator fails closed:
-the row is forced to answer and is counted as incorrect rather than silently
-dropped. We report coverage (the fraction of rows answered) and selective
+When the required confidence fields are missing, the evaluator fails closed: the
+row is forced to answer and counted incorrect rather than silently dropped. We report coverage (the fraction of rows answered) and selective
 accuracy (accuracy on answered rows).
 
 Fitness combines task quality with the cost of the second call:
@@ -85,10 +83,11 @@ The GA uses a population of 8, tournament selection of size 3, uniform crossover
 at 0.8, per-gene mutation at 0.2 (Gaussian $\sigma=0.1$ on the endpoints and a
 bit flip on $u$), and one elite. The ES is a $(\mu+\lambda)$ strategy with
 $\mu=4$, $\lambda=8$, Gaussian mutation $\sigma=0.15$, and $u=1$ fixed. NSGA-II
-uses a population of 8, $\mu=4$, $\lambda=8$, Pareto rank with crowding
+uses $\mu=4$ parents and $\lambda=8$ offspring, Pareto rank with crowding
 distance, crossover 0.8 and mutation 0.2. At the main budget of 24 unique genome
 evaluations, the GA's three requested generations yield two effective
-generations; the ES stops on budget exhaustion or 50 generations. Seeds 17, 23
+generations; the ES stops on budget exhaustion or 50 generations, and NSGA-II
+runs at most three generations, with the budget possibly truncating the last. Seeds 17, 23
 and 41 are independent repeats, and a five-seed extension adds 59 and 73; they
 are not the population. NSGA-II's binary objective is accuracy and negative call
 cost rather than macro-F1 and cost, so we keep its intervals separate. A probe

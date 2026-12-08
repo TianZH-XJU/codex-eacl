@@ -107,19 +107,20 @@ def fig_headroom():
 
     ax = axes[0]
     x = np.arange(len(CELLS))
-    rep = [comp[c]["repairable"] for c in CELLS]
-    harm = [comp[c]["harmful"] for c in CELLS]
+    rep = [held[c]["train"]["repair"] for c in CELLS]
+    harm = [held[c]["train"]["harmful"] for c in CELLS]
     ax.bar(x - 0.19, rep, width=0.36, color=BLUE, label="repair")
     ax.bar(x + 0.19, harm, width=0.36, color=ORANGE, label="harmful switch")
     for i, c in enumerate(CELLS):
-        ax.text(i, max(rep[i], harm[i]) + 0.6, f"net {comp[c]['net_repair']:+d}",
-                ha="center", va="bottom", fontsize=6.5, color=GREY)
+        ax.text(i, max(rep[i], harm[i]) + 0.6, f"net {held[c]['train']['net']:+d}",
+                ha="center", va="bottom", fontsize=8.5, color=GREY)
     ax.set_xticks(x)
     ax.set_xticklabels([LABEL[c] for c in CELLS], rotation=18, ha="right")
-    ax.set_ylabel("rows (n=60)")
+    ax.tick_params(labelsize=8.5)
+    ax.set_ylabel("rows (n=60)", fontsize=8.5)
     ax.set_ylim(0, max(harm) + 3.0)
-    ax.legend(frameon=False, loc="upper right")
-    ax.set_title("(a) search pool: gross repairs are offset", loc="left")
+    ax.legend(frameon=False, loc="upper right", fontsize=8.5)
+    ax.set_title("(a) search pool: gross repairs are offset", loc="left", fontsize=8.5)
 
     ax = axes[1]
     dev = [held[c]["dev"]["net_pp"] for c in CELLS]
@@ -135,9 +136,10 @@ def fig_headroom():
     ax.axhline(0, color="black", lw=0.6, ls="--")
     ax.set_xticks(x)
     ax.set_xticklabels([LABEL[c] for c in CELLS], rotation=18, ha="right")
-    ax.set_ylabel("net repair rate (95% CI)")
-    ax.legend(frameon=False, loc="upper right")
-    ax.set_title("(b) held-out: sign is pool-dependent", loc="left")
+    ax.tick_params(labelsize=8.5)
+    ax.set_ylabel("net repair rate (95% CI)", fontsize=8.5)
+    ax.legend(frameon=False, loc="upper right", fontsize=8.5)
+    ax.set_title("(b) held-out: sign is pool-dependent", loc="left", fontsize=8.5)
     fig.tight_layout()
     fig.savefig(OUT / "fig_headroom.pdf")
     plt.close(fig)

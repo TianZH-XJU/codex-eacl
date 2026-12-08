@@ -1,10 +1,9 @@
 \section{Introduction}
 
-A claims analyst asks a model whether a sentence is supported by a financial
-report; a security engineer asks whether a C function contains a vulnerability;
-a mathematician asks where the first invalid step occurs. Each case needs a
-decision that software can branch on without a second interpretation step.
-System One models answer that demand directly. Given a state and a typed
+A claims analyst asks whether a sentence is supported by a financial report; a
+security engineer asks whether a C function contains a vulnerability. Each case
+needs a decision that software can branch on without a second interpretation
+step. System One models answer that demand directly: given a state and a typed
 question, Jev returns a binary \noul{}, a candidate \choice{}, or an ordered
 \score{} with probabilities \citep{typesafe2026,deusser2026jev}; Laya and Vela
 expose similar interfaces in open weights \citep{laya2026,vllm2026vela}.
@@ -14,26 +13,23 @@ read the returned probability, and spend a second call on a differently framed
 \choice{} question only when the first answer looks uncertain. The policy is
 easy to deploy and matches how practitioners use confidence thresholds. It also
 assumes that the probability of the current answer predicts the value of a
-different answer. That assumption does not follow from the training objective.
-RLCD, the recipe behind Jev and the one Laya documents, rewards honest
-probabilities for the question the model answered
+different answer, which does not follow from the training objective. RLCD, the
+recipe behind Jev and the one Laya documents, rewards honest probabilities for
+the question the model answered
 \citep{typesafe2026,laya2026,gneiting2007scoring}. A calibrated head can
-therefore coexist with a router that has no useful signal. Cascades face the
-same limit: confidence-based deferral is optimal only when downstream errors
-are tied to upstream confidence, and specialised errors, label noise or
-distribution shift can break that link \citep{jitkrittum2023cascade}.
+therefore coexist with a router that has no useful signal, as cascade theory
+also warns \citep{jitkrittum2023cascade}.
 
-We measure the distinction. Two structured decision
-models, Laya 0.4.16 and Vela 2.0 0.3B, are frozen, and routing is studied on
-CodeXGLUE defect detection \citep{lu2021codexglue}, FinDVer claim verification
-\citep{zhao2024findver} and ProcessBench reasoning-error localisation
-\citep{zheng2025processbench}. On the binary tasks the policy pays for \noul{}
-and may pay again for \choice{}; on ProcessBench it decides whether to answer or
-abstain. We first measure action complementarity, then ask whether the signed
-incremental value of \choice{} is predictable from the first call, and finally
-compare a genetic algorithm, an evolution strategy and NSGA-II with fixed
-policies and budget-matched random search. All comparisons are paired at the
-group level.
+We measure the distinction on two frozen structured decision models, Laya 0.4.16
+and Vela 2.0 0.3B, using CodeXGLUE defect detection \citep{lu2021codexglue},
+FinDVer claim verification \citep{zhao2024findver} and ProcessBench
+reasoning-error localisation \citep{zheng2025processbench}. On the binary tasks
+the policy pays for \noul{} and may pay again for \choice{}; on ProcessBench it
+decides whether to answer or abstain. We first measure action complementarity,
+then ask whether the signed value of \choice{} is predictable from the first
+call, and finally compare a genetic algorithm, an evolution strategy and NSGA-II
+with fixed policies and budget-matched random search, with all comparisons
+paired at the group level.
 
 Gross complementarity (repairs before subtracting harmful switches) is real:
 on CodeXGLUE, Laya gains 23.3 accuracy points
@@ -45,16 +41,15 @@ predictor trained on signed incremental utility has weak out-of-fold rank
 correlation, and its confirm cost-adjusted utility is non-positive in every
 cell. The genetic algorithm never significantly beats random search, and no GA
 seed shows a detectable macro-F1 improvement over the train-selected one-call
-action. Temperature scaling lowers calibration error but leaves the band policy class
-unchanged, so it cannot create the missing signal.
+action. Temperature scaling lowers calibration error but leaves the band policy
+class unchanged, so it cannot create the missing signal.
 
-The paper contributes a diagnostic decomposition of routing value into action
+We contribute a diagnostic decomposition of routing value into action
 complementarity, signed incremental-utility prediction and search efficacy,
 measured on frozen structured decision models rather than inferred from
 end-task accuracy. It reports a negative result under a prespecified protocol
-across five seeds,
-three pools and four binary task--model cells, and it shows that calibration and
-action-value prediction dissociate. The practical lesson is to measure net
-complementarity and the predictability of the alternative action before
-building a router; a stronger optimiser cannot recover a signal the action set
-does not contain.
+across five seeds, three pools and four binary task--model cells, and shows that
+calibration and action-value prediction dissociate. The practical lesson is to
+measure net complementarity and the predictability of the alternative action
+before building a router; a stronger optimiser cannot recover a signal the
+action set does not contain.

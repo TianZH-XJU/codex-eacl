@@ -3,8 +3,7 @@
 
 \input{tables/tab_complementarity}
 
-The first question is whether the action set offers anything to route. Table
-\ref{tab:complementarity} answers it at the level of individual rows. Gross
+Table~\ref{tab:complementarity} answers the first question at row level. Gross
 complementarity (repairs before subtracting harmful switches) is not scarce. On CodeXGLUE with Laya, \choice{} repairs 14 of
 60 rows (23.3\%; 14 of the 27 \noul{} errors), and the per-row oracle reaches
 0.783 accuracy against 0.550 for the better fixed action, a headroom of 0.233.
@@ -25,28 +24,23 @@ exception that tests the narrative. Its confirm net repair is $+13.6$ points
 $[+2.0,+24.6]$, and the fixed-action accuracy difference is $+0.136$
 $[+0.020,+0.246]$. The corresponding macro-F1 difference, however, is $+0.111$
 with an interval that crosses zero, and the better fixed action reverses from
-\noul{} on dev to \choice{} on confirm. The cell therefore contains a real
-accuracy-level repair signal on confirm, but no macro-F1 gain and no direction
-a train-selected policy could have exploited. CodeXGLUE
+\noul{} on dev to \choice{} on confirm. The cell therefore contains an
+unadjusted, single-pool accuracy gain on confirm, but no macro-F1 gain and no
+direction a train-selected policy could have exploited. CodeXGLUE
 with Vela moves the other way: the frozen direction is \choice{}-to-\noul{},
 the train net is $-6$, and confirm is exactly zero. FinDVer with Vela is negative
 on confirm ($-2.3$ points). Complementarity exists in the action set, but it is
 sparse, metric-dependent and pool-dependent.
 
-Because macro-F1 is the primary metric, every fixed-action macro-F1 difference
-on dev and confirm has a group-bootstrap interval covering zero. The positive
-accuracy-level repair on FinDVer with Laya therefore does not become a macro-F1
-gain.
+Every fixed-action macro-F1 difference on dev and confirm has a group-bootstrap
+interval covering zero, so the accuracy-level FinDVer gain does not become a
+macro-F1 gain.
 
-The location of the repairs matters as much as their count. Repairs
-concentrate in the middle and high bands,
-around $p\in[0.4,0.8]$, and are close to zero in the lowest band. This is the
-opposite of what a confidence cascade assumes: a threshold rule switches when
-the model is uncertain, which is precisely where \choice{} is least likely to
-fix anything, because the rows it can repair are rows where \noul{} was
-confident and wrong. It also explains why calibration cannot rescue the router:
-recalibration moves probability mass monotonically, but it does not move
-repairable rows from the middle of the distribution to the low-confidence tail.
+The location of repairs matters: they concentrate around $p\in[0.4,0.8]$ and are
+near zero in the lowest band. This is the opposite of a confidence cascade,
+which switches when the model is uncertain, whereas \choice{} repairs rows where
+\noul{} was confident and wrong. Recalibration is monotone and cannot move
+repairable rows into the low-confidence tail.
 
 \input{tables/tab_predictability}
 
@@ -62,9 +56,8 @@ Signed-$\Delta$ repair AUROC is 0.36, 0.74, 0.46 and 0.40; regression AUROC is
 confirm cost-adjusted utility in all four cells; the Vela on FinDVer interval
 $[-7.5,-0.1]$ is negative, and Vela on CodeXGLUE never switches. The raw
 always-switch baseline is $+1.7$, $0.0$, $+13.6$ and $-2.3$, so the predictor
-forgoes the $+13.6$ gain on FinDVer with Laya. A
-predictor trained on the binary repair label instead reaches 0.92 repair AUROC
-but also fails on confirm.
+forgoes the $+13.6$ gain on FinDVer with Laya. A repair-label predictor reaches
+0.92 repair AUROC but also fails on confirm.
 
 Adding five deployable input-length features to the probability score does not
 produce a positive incremental signal. Across four cells and three low-capacity
@@ -73,49 +66,47 @@ estimate is $+2.61$ points $[0.0,+7.50]$, but the probability baseline switches
 three rows (one harmful) while the augmented arm switches none, so the
 difference is one net row plus saved calls, not a ranking gain; the next is
 $+2.17$ points $[-8.33,+12.17]$. Seven of the twelve comparisons are cost-only or degenerate:
-the only raw interval that excludes zero is a switching-rate artifact
+the only cost-adjusted interval that excludes zero is a switching-rate artifact
 (FinDVer with Vela, ridge: $-2.27$ points $[-3.19,-1.25]$), where the policy
-switches 25 of 44 rows instead of five with the same net $\Delta$. A
-never-switch baseline scores $0.0$ and the cost-adjusted always-switch baseline
-is $+8.64$ points on FinDVer with Laya, above every learned arm in that cell. We therefore claim
-no evidence of a positive incremental text signal, not that text is useless in
-general.
+switches 25 of 44 rows instead of five with the same net $\Delta$. On FinDVer
+with Laya the cost-adjusted always-switch baseline ($+8.64$) beats every learned
+arm. We therefore claim no evidence of a positive incremental text signal, not
+that text is useless in general.
 
-Calibration is the most natural explanation for a failed probability-based
-router, so it serves as a control. Raw probabilities are poorly calibrated on
-confirm: ECE ranges from 0.090 to 0.290
-and Brier scores \citep{brier1950verification} from 0.218 to 0.287. Temperature scaling, fitted on
-\texttt{search\_train}, reduces ECE in three of four cells (to 0.045--0.169) and
-Brier in three of four; both rise slightly for Vela on FinDVer. The achievable band
-class is unchanged, but the selected policies move: raw probabilities give
-confirm net repairs of $-5.0$, $0.0$, $+2.3$ and $-2.3$ points, temperature-scaled
-ones give $-1.7$, $+1.7$, $0.0$ and $0.0$, consistent with threshold-selection
-noise. The raw-probability repair AUROC makes the point directly: 0.791, 0.444,
-0.336 and 0.095 for the four cells; in the last two the probability ranks
-repairable rows \emph{below} chance.
+Calibration is a natural control. Raw probabilities are poorly calibrated on
+confirm: ECE ranges from 0.090 to 0.290 and Brier scores
+\citep{brier1950verification} from 0.218 to 0.287. Temperature scaling, fitted
+on \texttt{search\_train}, reduces ECE in three of four cells (to 0.045--0.169)
+and Brier in three of four, but the achievable band class is unchanged. Selected
+policies move anyway: raw probabilities give confirm net repairs of $-5.0$,
+$0.0$, $+2.3$ and $-2.3$ points; scaled ones give $-1.7$, $+1.7$, $0.0$ and
+$0.0$, consistent with threshold-selection noise. The raw-probability repair
+AUROC makes the point directly: 0.791, 0.444, 0.336 and 0.095 for the four
+cells; in the last two the probability ranks repairable rows \emph{below}
+chance.
 
 The third question is whether search converts the available signal into a
-deployable policy. We compare one-call \noul-only, one-call \choice-only, the
-two-call fixed switch, five GA seeds, a budget-matched 22-point grid, and an
-exact enumeration of 1,831 band policies. Table~\ref{tab:revision-search}
-reports confirm macro-F1 and calls per row; the train-selected one-call action
-is \noul{} for CodeXGLUE with Laya and both FinDVer cells, and \choice{} for
-CodeXGLUE with Vela.
+deployable policy. We compare one-call \noul-only and \choice-only, the two-call
+fixed switch, five GA seeds, a budget-matched 22-point grid, and an exact
+enumeration of 1,831 candidates per cell. Table~\ref{tab:revision-search}
+reports confirm macro-F1 and calls per row; the train-selected one-call action is
+\noul{} except for CodeXGLUE with Vela.
 
-No GA seed shows a detectable macro-F1 advantage over that train-selected action: none of
-the 40 paired intervals excludes zero; the point estimates split 7 positive, 7
-negative and 26 exact ties. The only Holm rejection is a negative cost-adjusted
-result:
-CodeXGLUE with Vela, dev, seed 41, $J=-0.0751$ $[-0.1521,-0.0358]$, of which
-$-0.039$ is the extra call; its macro-F1 difference is $-0.0360$
-$[-0.1148,0.0]$. Against the diagnostic pool-best action (the best fixed action
-chosen on the same heldout pool; not deployable), both cells where that action
-differs from the train-selected one favour the fixed action.
+No GA seed shows a detectable macro-F1 advantage over that action: none of the
+40 paired intervals excludes zero, and the point estimates split 7 positive, 7
+negative and 26 exact ties. The only Holm rejection is negative and
+cost-adjusted: CodeXGLUE with Vela, dev, seed 41, $J=-0.0751$
+$[-0.1521,-0.0358]$, of which $-0.039$ is the extra call; its macro-F1
+difference is $-0.0360$ $[-0.1148,0.0]$. Against the diagnostic pool-best action
+(chosen on the same heldout pool; not deployable), both differing cells favour
+the fixed action.
 
 Deterministic search separates search adequacy from transfer. The 22-point grid
-improves train $J$ over the one-call action in two cells, ties in one and loses
-in one; the exact band improves it in three of four. Across dev and confirm,
-neither family has a macro-F1 interval excluding zero (0/8 each), and only 3 of
+improves train $J$ in two cells, ties in one and loses in one; the exact band
+improves it in three of four. Across dev and confirm,
+neither family has a macro-F1 interval excluding zero (0/8 each); within each
+family's eight, A2 and A3 produce predictions identical to the fixed action in
+4/8 and 3/8 cases, so the tests are not all non-degenerate. Only 3 of
 16 heldout evaluations exceed the pool-best fixed action (6 of 16 exceed the
 train-selected one; four of the six are one-row effects, as are two of the three
 pool-best wins). CodeXGLUE with Vela exposes a representational
@@ -124,35 +115,35 @@ is the extra call rather than a search failure. Exact enumeration therefore
 closes the "the optimiser did not find it" objection for this policy class, but
 it does not test other classes or feature sets.
 
-Across 132 comparisons (120 policy plus 12 utility-feature) there is no
-macro-F1 Holm rejection and one negative $J$ rejection; 36 inferential tests
-cluster in eight cell--split blocks, and
-the FinDVer cells contain only 16 report groups. The earlier GA-versus-random
-comparisons remain null (60/60 intervals include zero), ES versus random is null
-in 30 comparisons, and NSGA-II uses an accuracy-plus-cost objective that is not
-re-audited against the one-call baseline. We do not reuse the earlier locked
+Across 132 comparison records (90 unique, 42 duplicates; 36 inferential tests in
+eight cell--split blocks) there is no macro-F1 Holm rejection and one negative
+$J$ rejection; the FinDVer cells contain only 16 report groups. GA-versus-random
+remains null (60/60 intervals include zero), ES-versus-random is null in 30, and
+NSGA-II's accuracy-plus-cost objective is not re-audited against the one-call
+baseline. We do not reuse the earlier locked
 test as a new comparison because its cost basis is the older two-call policy.
 
 \input{tables/tab_revision_search}
 
-The trajectory diagnostics show early plateaus: in 15 of 21 runs best-so-far
-fitness does not improve after generation zero, and the mean neutral-mutation
-rate is 0.68--0.73. Train--dev rank correlations are negative on CodeXGLUE ($-0.56$,
-$-0.51$) and positive on FinDVer ($+0.44$, $+0.99$); at budget 48 the GA
-evaluates only 22, 17 and 23 unique genomes. This is consistent with a weak
-train signal; it does not show that another policy class is exhausted.
+The trajectory diagnostics show early plateaus: 15 of 21 runs do not improve
+after generation zero, the mean neutral-mutation rate is 0.68--0.73, and
+train--dev rank correlations are $-0.56$/$-0.51$ on CodeXGLUE and
+$+0.44$/$+0.99$ on FinDVer. At budget 48 the GA evaluates only 22, 17 and 23
+unique genomes. This is consistent with weak train signal, not proof that
+another class is exhausted.
 
-No off-diagonal transfer is positive: 4 of the 24 off-diagonal source--target
-units are significantly negative (6 of 32 including same-task diagonals). The
-fault map confirms 13/15 cells on
+Off-diagonal transfer is not positive: 7 of the 24 off-diagonal source--target
+units have positive point estimates but none is significantly positive, while 4
+of the 24 are significantly negative; 6 of 32 are negative once same-task
+diagonals are included. The fault map confirms 13/15 cells on
 dev and 10/15 on confirm; the stable high-severity region is the mid-confidence
 ProcessBench band.
 
-Table~\ref{tab:processbench} reports the selective baseline. Selective accuracy
+The selective baseline is weak. Selective accuracy
 is 0.133/0.083 at full coverage, 0.100/0.069 at 50\%, and 0.105/0.143 at 25\%;
-AURC (area under the risk-coverage curve) is 0.894/0.883. Confidence does not yield a stable, repeatable gain from
-abstention; the 25\% Vela point is a small-sample fluctuation.
+AURC (area under the risk-coverage curve) is 0.894/0.883. Confidence does not
+yield a stable abstention gain; the 25\% Vela point is a small-sample
+fluctuation.
 
-\input{tables/tab_processbench}
 
 

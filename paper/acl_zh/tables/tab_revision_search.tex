@@ -2,9 +2,10 @@
 \centering
 \scriptsize
 \caption{confirm macro-F1 / 每行平均调用数。Noul 与 Choice 为一次调用；
-fixed switch 为两次。C=CodeXGLUE，F=FinDVer，L=Laya，V=Vela。GA、22 点
-网格与 exact band 都在 \texttt{search\_train} 上选择；网格预算匹配，exact
-band 枚举 1,831 个候选（不匹配预算）。GA seed 列在表下。Oracle 诊断不列入。}
+fixed switch 先 Noul 后 Choice，成本两次。C=CodeXGLUE，F=FinDVer，L=Laya，
+V=Vela。GA、22 点网格与 exact band 都在 \texttt{search\_train} 上选择；网格
+预算匹配，exact band 每单元枚举 1,831 个候选（不匹配预算）。GA seed 列在表下。
+Oracle 诊断不列入。}
 \label{tab:revision-search}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lcccc@{}}
@@ -13,6 +14,7 @@ band 枚举 1,831 个候选（不匹配预算）。GA seed 列在表下。Oracle
 \midrule
 Noul & 0.549/1.00 & 0.446/1.00 & 0.496/1.00 & 0.617/1.00 \\
 Choice & 0.422/1.00 & 0.524/1.00 & 0.607/1.00 & 0.511/1.00 \\
+Fixed switch & 0.422/2.00 & 0.524/2.00 & 0.607/2.00 & 0.511/2.00 \\
 GA & 0.549/1.00 & 0.524/2.00 & 0.537/1.27 & 0.617/1.00 \\
 Grid-22 & 0.596/1.18 & 0.524/2.00 & 0.588/1.32 & 0.617/1.00 \\
 Exact & 0.549/1.00 & 0.524/1.98 & 0.516/1.09 & 0.636/1.02 \\

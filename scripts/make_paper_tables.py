@@ -158,7 +158,8 @@ def tab_complementarity() -> None:
 \footnotesize
 \caption{Action complementarity with the train-selected direction frozen across
 pools ($n=60$ training; FinDVer dev/confirm 59/44). \emph{Headroom} is the
-oracle gain over the better fixed action; \emph{repair/harmful} counts fixes and
+oracle accuracy gain over the better fixed action (selected by macro-F1 on
+train); \emph{repair/harmful} counts fixes and
 breaks. Net repair is the paired difference in points with 95\% group-bootstrap
 CIs. Headroom is an upper bound, not a deployable gain.}
 \label{tab:complementarity}
@@ -591,7 +592,7 @@ def tab_revision_search() -> None:
     def fmt(m, extra=""):
         return f"{m['macro_f1']:.3f}/{m['calls_per_row']:.2f}{extra}"
 
-    rows = {"Noul": [], "Choice": [], "GA": [], "Grid-22": [], "Exact": []}
+    rows = {"Noul": [], "Choice": [], "Fixed switch": [], "GA": [], "Grid-22": [], "Exact": []}
     seeds = []
     for cell in CELLS:
         c = a1[cell]
@@ -601,6 +602,7 @@ def tab_revision_search() -> None:
         seeds.append(seed)
         rows["Noul"].append(fmt(s["noul_only"]))
         rows["Choice"].append(fmt(s["choice_only"]))
+        rows["Fixed switch"].append(fmt(s["fixed_switch_cascade"]))
         rows["GA"].append(fmt(ga["splits"]["confirm"]["ga"]))
         rows["Grid-22"].append(fmt(a2[cell]["eval_confirm"]))
         rows["Exact"].append(fmt(a3[cell]["eval_confirm"]))
@@ -609,10 +611,11 @@ def tab_revision_search() -> None:
 \centering
 \scriptsize
 \caption{Confirm macro-F1 / mean calls per row. Noul and Choice cost one
-call; fixed switching costs two. C=CodeXGLUE, F=FinDVer, L=Laya, V=Vela. GA,
-grid-22 and exact band are selected on \texttt{search\_train}; grid-22 is
-budget-matched and the exact band enumerates 1,831 candidates (not
-budget-matched). GA seeds are listed below. Oracle diagnostics are omitted.}
+call; fixed switch pays Noul then Choice and costs two. C=CodeXGLUE, F=FinDVer,
+L=Laya, V=Vela. GA, grid-22 and exact band are selected on
+\texttt{search\_train}; grid-22 is budget-matched and the exact band enumerates
+1,831 candidates per cell (not budget-matched). GA seeds are listed below.
+Oracle diagnostics are omitted.}
 \label{tab:revision-search}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lcccc@{}}
@@ -649,7 +652,7 @@ Method & Population & Initialisation & Selection & Variation & Stopping \\
 \midrule
 GA & 8 & $\ell,h\sim U(0,1)$; $u\sim\{0,1\}$ & tournament, size 3; elitism 1 & uniform crossover 0.8; per-gene mutation 0.2 (Gaussian $\sigma=0.1$ on $\ell,h$; bit flip on $u$) & 24 unique evaluations; 3 requested $\rightarrow$ 2 effective generations \\
 ES & $\mu=4$, $\lambda=8$ & $\ell,h\sim U(0,1)$; $u=1$ & $(\mu+\lambda)$ truncation & Gaussian $\sigma=0.15$; no crossover & 24 unique evaluations or 50 generations \\
-NSGA-II & 8; $\mu=4$, $\lambda=8$ & uniform random genome & Pareto rank + crowding distance & uniform crossover 0.8; per-gene mutation 0.2 & 24 unique evaluations; 3 generations \\
+NSGA-II & $\mu=4$ parents; $\lambda=8$ offspring & uniform random genome & Pareto rank + crowding distance & uniform crossover 0.8; per-gene mutation 0.2 & 24 unique evaluations; $\le 3$ generations (budget may truncate) \\
 Random & one sample per evaluation & uniform genome & none & none & 24 unique evaluations \\
 \bottomrule
 \end{tabular}

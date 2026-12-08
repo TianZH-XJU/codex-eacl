@@ -2,7 +2,7 @@
 
 > 接手任务：修改论文 **When Evolutionary Routing Fails: Action Complementarity and Utility Prediction in Structured Decision Models**（EACL 2027 SRW Presubmission Mentorship, Submission 26），并按 2026-12-04 官方审稿意见补充实验。
 >
-> 审稿意见晚于仓库最后一次提交（`9076e5d`，2026-11-03）；**目前稿子还没有任何审稿修改落地**：摘要仍是被点名的黑话版，`14 of the 60 NOUL errors` 仍在，参考文献仍是 `\footnotesize`。不要假设审稿意见已经被处理。
+> 审稿意见晚于仓库最后一次送审提交（`9076e5d`，2026-11-03）。**本轮修订已落地**：摘要已重写，`14/60` 已改为 `14/27` + 相对比例，参考文献已去掉显式 `\footnotesize`；A0–A6 与 B/C 主体完成，英文正文 8 页、camera `aclpubcheck` All Clear；仅剩 D2 OpenReview 手动投稿。
 >
 > 本文件是当前任务的约束与背景说明；**可执行任务清单（实验类 / 论文结构类 / 论文文字类，v2 已按第一轮审核修订）见 `REVISION_TASKS.md`**。`README.md`、`STATUS.md`、`docs/`、`final-plan.md` 里的旧计划/旧数字只作背景，不是当前 TODO。`STATUS.md` 是实验日志（最后更新 2026-11-02），不是待办列表。
 >
@@ -13,7 +13,7 @@
 - 真实仓库根目录：`C:\Users\32085\Desktop\codex-eacl-main\codex-eacl-main`（外层只是壳）；所有命令在根目录执行。
 - Windows + PowerShell。用 `.\.venv\Scripts\python.exe`，不要用系统 `python`（那是 miniconda）。README 里的 `source .venv/bin/activate` 是 Unix 写法，Windows 直接调 venv 里的解释器。
 - Python 3.12.12；torch 2.14.1+cpu；CUDA 不可用；2 线程；峰值内存 < 3.5 GB；一次只驻留一个模型。
-- 当前可收集 **207 个测试**，全量 `pytest` 约 17 秒通过。没有项目级 lint/typecheck 配置；测试就是门槛。
+- 当前可收集 **235 个测试**，全量 `pytest` 约 17 秒通过。没有项目级 lint/typecheck 配置；测试就是门槛。
 - 英文论文：`paper/acl/main.tex`；中文审阅版：`paper/acl_zh/main.tex`。正文 **6 个一级章节，没有二级标题**（作者明确要求，现有稿已遵守）；不要加 `\subsection`。
 - `paper/acl/appendix.tex` 和 `paper/acl_zh/appendix.tex` **没有被 `main.tex` include**；改它们不会进 PDF。英文 appendix 里仍有 “The locked test was not run” 的过期句子，不要从 appendix 抄文字。
 - 英文版当前实际进入 PDF 的表只有 4 个：`tab_complementarity`、`tab_predictability`、`tab_locked`、`tab_processbench`；中文版是 `tab_complementarity`、`tab_predictability`、`tab_search`、`tab_processbench`（没有 `tab_locked`）。`tab_models/native/calibration/boundary.tex` 只服务未 include 的 appendix。加表时必须改 `main.tex` 或对应 `sec_*.tex`，否则不会显示。
@@ -50,7 +50,7 @@
    - 写法：`Choice repairs 14 of 60 rows (23.3%) and breaks 15 (25.0%), a net loss of 1 row (-1.7 pp); among the 27 NOUL errors it repairs 14 (51.9%).`
    - 不要写 “14 of the 60 NOUL errors”：60 是整个训练子集，不是 NOUL 错误数。审稿人说的 89–91 行对应 intro 的 14/15 句，454–455 行对应 results 的 60/14 句；当前文件已改版，**按句子找，不要按行号找**。
 2. **参考文献字号（ACL 红线）。**
-   - `paper/acl/main.tex:80-81` 仍是 `{\footnotesize \bibliography{references}}`。删掉 `\footnotesize`，让参考文献用正文 11pt。
+   - `paper/acl/main.tex` 的 `{\footnotesize \bibliography{references}}` 已删掉 `\footnotesize`，参考文献遵循 ACL 模板默认字号（正文 11pt、参考文献 10pt）。
    - 不要用缩字号、改页边距省页数；重建 `main.pdf` 和 `main_camera.pdf`，对 camera 版跑 aclpubcheck。参考文献变长可以接受，先核对 EACL 2027 SRW 当前页数规则（https://2027.eacl.org/calls/srw/）。
    - 潜台词：缩参考文献字号是 ACL 格式红线，严重时可能 desk reject；`aclpubcheck` 的 All Clear 不能替代人工检查。
 3. **摘要重写（不要逐句修补，直接重写）。**
@@ -141,7 +141,7 @@
 ## 5. 命令
 
 ```powershell
-# 全量测试（当前 207 个）
+# 全量测试（当前 235 个）
 .\.venv\Scripts\python.exe -m pytest tests\ -q
 
 # 单个测试文件 / 单个测试

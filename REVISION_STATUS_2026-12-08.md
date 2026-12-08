@@ -244,3 +244,20 @@
 - `results/v4_1/final/utility_text_features.json`
 - `paper/acl/main_camera.pdf`、`paper/acl_zh/main.pdf`
 - `MENTOR_FEEDBACK_RESPONSE.md`、`REVISION_TASKS.md`、`STATUS.md`
+
+---
+
+## 11. 2026-12-08 后续修复（审计后）
+
+上面第 4–6 节列的 blocker 已在本轮修完：
+
+1. **正文页数**：删减并压缩正文后，英文正文恰好 8 页，References 从第 9 页开始；`main.pdf` 共 10 页。
+2. **NSGA-II 描述**：英文/中文 Method、`tab_algorithms` 与生成器均改为“$\mu=4$ 个父代、$\lambda=8$ 个子代”，停止条件写“24 次唯一评估、最多 3 代、预算可截断”。
+3. **比较数量**：改为“132 条记录 = 90 条不同 + 42 条重复；36 项可推断检验，分布在 8 个 cell–split 区块”。
+4. **中文图字号**：`fig_headroom` 源字号提到 8.5pt；中文 PDF 实测 7.28pt，达到 ≥7pt。
+5. **其他 claim**：FinDVer +13.6 改为“未校正、单池准确率估计”；A5 −2.27 改为“成本调整区间”；transfer 改为“7/24 点估计为正、0 显著正向、4/24 显著负向”；A2/A3 的 0/8 同时披露 4/8、3/8 预测与固定动作相同；1,831 改为“每单元”。
+6. **表格与图**：Table 4 增加 `Fixed switch` 行，caption 写明两次调用、每单元 1,831 个候选；Method 引用 Figure 1；删除与正文重复的 ProcessBench 表（数字保留在正文）。
+7. **C13 回应文件**：参考文献字号改为“ACL 模板默认 10pt，正文 11pt”；正文页数改为“已验证 8 页”；区分送审稿基线 `9076e5d`、实验协议基线 `9c010898` 与当前快照。
+8. **状态文件**：`REVISION_TASKS.md`、`STATUS.md` 已同步；英文 appendix 的旧 locked-test 句子已改。
+
+仍剩余的唯一投稿动作：**D2，作者本人在 OpenReview 提交**（截止 2026-12-15 AoE）。

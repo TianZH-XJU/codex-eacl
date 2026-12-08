@@ -3,7 +3,7 @@
 > **版本 v2（2026-12-07，按第一轮审核意见修订）**
 > 论文：**When Evolutionary Routing Fails: Action Complementarity and Utility Prediction in Structured Decision Models**
 > 来源：EACL 2027 SRW Presubmission Mentorship（Submission 26），导师反馈 2026-12-04（Bruno Emanuel Martins）。
-> 仓库基线：`9076e5d`（2026-11-03）。当前稿尚未落实任何审稿修改：摘要仍是黑话版，`14 of the 60 NOUL errors` 仍在，参考文献仍是 `\footnotesize`。
+> 仓库基线：送审稿 `9076e5d`（2026-11-03）；实验协议 `9c010898`；本轮修订已完成 A0–A6 与 B/C 主体（C11 为轻度润色，C3 已完成）。论文正文 8 页、camera `aclpubcheck` All Clear、中文 15 页；仅剩 D2 手动投稿。
 > 用法：按 `P0 → P1 → P2` 做；同一批内先做不依赖新模型调用的离线任务。每完成一项，把状态改成 `完成`，并在 `STATUS.md` 追加一行日期记录。
 > 约束与背景见 `AGENTS.md`；本文件负责“具体做什么、先做什么、做到什么算完成”。
 
@@ -19,7 +19,7 @@
 6. **B4 要把 NSGA-II 的目标单独说清。** GA/ES 主要优化 macro-F1 + cost；NSGA-II 的二分类目标是 accuracy + negative cost。它们不是同一个标量目标，不能假装三种优化器在同口径下比搜索质量。
 7. **A0 要老实承认 confirm 已经被人看过。** `sec_design.tex` 已经写明 confirm 在分析中 inspect 过。本轮只能把它当“冻结后的留出报告池”，不能再说成全新盲测；旧 locked test 更不能重新调参。
 8. **几个小坑。** 协议里叫 `selection_dev`，实际 cache/API 叫 `search_dev`；`signed_utility.json` 里有 `Infinity`，不是标准 JSON；C13 改成导师反馈回应/修改记录，不要假定一定需要正式 rebuttal。
-9. **时间只有 8 天。** 今天 2026-12-07，SRW 直接投稿 2026-12-15（AoE）；长论文 8 页正文 + 不限参考文献。导师反馈已于 12-05 截止，且不替代正式投稿。A7、A8 本轮不做；A4 条件执行。
+9. **时间只有 8 天。** 今天 2026-12-08，SRW 直接投稿 2026-12-15（AoE）；长论文 8 页正文 + 不限参考文献。导师反馈已于 12-05 截止，且不替代正式投稿。A7、A8 本轮不做；A4 条件执行。
 
 ---
 
@@ -123,12 +123,12 @@
 | **B2** | P0 | 摘要结构重排 | 五段式：问题 → 关键区别（当前答案概率 ≠ 另一动作增量价值）→ 做法（2 模型 × 3 任务）→ 结果（互补性/可预测性/搜索/校准）→ 含义；200–230 词 | 不再出现未定义的 `gross repair`/`confirm cells`/`signed utility`/`locked test`；问题在前，方法在后；不提前堆数字 | A1–A6, C1, C4 | 完成 |
 | **B3** | P0 | Results 结构重排 | 按 RQ1（互补性）→ RQ2（可预测性）→ RQ3（搜索）→ 边界检查（迁移/故障图/ProcessBench）组织；A1–A5 的新结果插到对应 RQ；每段一个中心句；新表最小更新在这里完成 | 每段第一句能概括本段；表格在对应分析附近；不把四个 cell 的数字堆成流水账；新表数字来自 JSON | A1–A6, C1, C4 | 完成 |
 | **B4** | P0 | Method/Design 结构补齐 | 加算法细节表：GA population 8、tournament size 3、uniform crossover 0.8（逐基因随机选父代）、mutation 0.2（lo/hi Gaussian σ=0.1，`use_second` bit flip）、elitism 1；ES μ=4/λ=8/σ=0.15、固定 `use_second=1`、预算耗尽或 50 代停；NSGA-II pop 8/μ=4/λ=8/crossover 0.8/mutation 0.2，用 non-dominated sort + crowding distance，按 unique-eval 预算停并保留 Pareto front；写清 seeds ≠ population；在 budget 24 下 GA requested 3 / effective 2；写清 **NSGA-II 二分类目标是 accuracy + negative cost，不是 macro-F1 + cost** | 审稿人列的每个超参数都有值；成本口径前后一致；三种优化器目标差异写清；表格与 `src/evolution` 默认值一致 | 无（可与 A 并行） | 完成 |
-| **B5** | P1 | 表格/图生成链加固 | 最小表更新已并入 B3/B4；本任务负责完整生成链：在 `scripts/make_paper_tables.py` 加函数、确保 `main.tex`/`sec_*.tex` 真的 `\input`、中文表同步；不要手改生成物 | 每个新表都能从 JSON 一键重生成；正文表数量与页数匹配；中文表同步策略明确 | A1–A6, B3, B4 | 未开始 |
-| **B6** | P1 | Appendix 取舍 | 二选一：① 不设 appendix，细节放 Method；② 在英文/中文 `main.tex` 都加 `\input{appendix}`，删除“locked test was not run”等过期句 | 不存在“改了 appendix 但 PDF 不变”的死文件；appendix 内容与正文一致 | B4, B5 | 未开始 |
-| **B7** | P0（最后） | 格式与页数合规 | 删除 `paper/acl/main.tex:80-81` 的 `\footnotesize`；重建 review + camera；对 camera 跑 `scripts/run_aclpubcheck.py`；按 EACL 2027 SRW 长论文 8 页正文 + 不限参考文献核对 | 参考文献 11pt；camera PDF `All Clear!`；review 版行号不被误当 margin text；页数符合官网 | B2–B6 | 未开始 |
-| **B8** | P1 | Related Work 结构重述 | 加一段“已知 vs 本文新增”：承认 Jitkrittum 2023、Mozannar & Sontag 2020、Chuang 2025、Damani 2025 已说明 confidence deferral 会失效；本文贡献是结构化决策模型上的三层分解 + calibration 不能补信号；可补 Madras et al. 2018 | 不再把“confidence routing 会失效”写成新发现；贡献句具体、可检验 | B2 | 未开始 |
-| **B9** | P1 | 中文版结构镜像 | 同步六节结构、摘要、表图、caption、结论；注意 `paper/acl_zh` 的表集与英文不同（有 `tab_search`、无 `tab_locked`） | 中英文主张/数字/术语一致；中文能 xelatex 编译 | B2–B8 | 未开始 |
-| **B10** | P1 | 图/表可读性审计 | 检查 7–8pt 字号、矢量 PDF、colorblind 配色、caption 自含、panel 引用；`fig_pipeline.jpg` 检查分辨率/文字；必要时重画或更新 `ARCHITECTURE_PROMPT.md` | 没有 <7pt 字、没有裁切、caption 能独立读懂；中文 caption 同步 | B5 | 未开始 |
+| **B5** | P1 | 表格/图生成链加固 | 最小表更新已并入 B3/B4；本任务负责完整生成链：在 `scripts/make_paper_tables.py` 加函数、确保 `main.tex`/`sec_*.tex` 真的 `\input`、中文表同步；不要手改生成物 | 每个新表都能从 JSON 一键重生成；正文表数量与页数匹配；中文表同步策略明确 | A1–A6, B3, B4 | 完成 |
+| **B6** | P1 | Appendix 取舍 | 二选一：① 不设 appendix，细节放 Method；② 在英文/中文 `main.tex` 都加 `\input{appendix}`，删除“locked test was not run”等过期句 | 不存在“改了 appendix 但 PDF 不变”的死文件；appendix 内容与正文一致 | B4, B5 | 完成 |
+| **B7** | P0（最后） | 格式与页数合规 | 删除 `paper/acl/main.tex` 的 `\footnotesize`；重建 review + camera；对 camera 跑 `scripts/run_aclpubcheck.py`；按 EACL 2027 SRW 长论文 8 页正文 + 不限参考文献核对 | 参考文献遵循 ACL 模板默认 10pt（正文 11pt），无显式缩字号；camera PDF `All Clear!`；正文 8 页、References 从第 9 页开始 | B2–B6 | 完成 |
+| **B8** | P1 | Related Work 结构重述 | 加一段“已知 vs 本文新增”：承认 Jitkrittum 2023、Mozannar & Sontag 2020、Chuang 2025、Damani 2025 已说明 confidence deferral 会失效；本文贡献是结构化决策模型上的三层分解 + calibration 不能补信号；可补 Madras et al. 2018 | 不再把“confidence routing 会失效”写成新发现；贡献句具体、可检验 | B2 | 完成 |
+| **B9** | P1 | 中文版结构镜像 | 同步六节结构、摘要、表图、caption、结论；注意 `paper/acl_zh` 的表集与英文不同（有 `tab_search`、无 `tab_locked`） | 中英文主张/数字/术语一致；中文能 xelatex 编译 | B2–B8 | 完成 |
+| **B10** | P1 | 图/表可读性审计 | 检查 7–8pt 字号、矢量 PDF、colorblind 配色、caption 自含、panel 引用；`fig_pipeline.jpg` 检查分辨率/文字；必要时重画或更新 `ARCHITECTURE_PROMPT.md` | 没有 <7pt 字、没有裁切、caption 能独立读懂；中文 caption 同步 | B5 | 完成 |
 
 **论文结构类完成定义**
 
@@ -147,17 +147,17 @@
 |---|---|---|---|---|---|---|
 | **C1** | P0 | 修正 `14 of the 60 NOUL errors` | 英文 `sec_results.tex:8-12`、`sec_intro.tex:38-41`、中文对应句；改成“14/60 rows = 23.3% repaired；15/60 = 25.0% broken；net −1 row = −1.7pp；among 27 NOUL errors, 14 repaired = 51.9%” | 不再出现“60 NOUL errors”；27/33 的口径一致；英文/中文同步 | 无 | 完成 |
 | **C2** | P0 | 摘要逐句重写 | 按 B2 结构写；删 `gross repair opportunities`、`confirm cells`、`signed incremental utility`、`locked test`、`band policy class` 等黑话；首次出现的术语给人话定义 | 200–230 词；问题/动机在前；审稿人不用读全文就能懂；没有未定义缩写 | B2 | 完成 |
-| **C3** | P1 | 术语首次出现定义 | 在 Design/Results 首次出现处解释：oracle（上帝视角上界，不可部署）、headroom（oracle − 较好固定动作）、net repair（repair − harmful）、confirm cell（已被人看过的留出报告单元）、locked test（冻结后只跑一次官方 test） | 摘要和正文都不出现“只有作者懂”的词；定义与表格 caption 一致；时间不够时最低定义并入 C2 | B2, B3 | 未开始 |
+| **C3** | P1 | 术语首次出现定义 | 在 Design/Results 首次出现处解释：oracle（上帝视角上界，不可部署）、headroom（oracle − 较好固定动作）、net repair（repair − harmful）、confirm cell（已被人看过的留出报告单元）、locked test（冻结后只跑一次官方 test） | 摘要和正文都不出现“只有作者懂”的词；定义与表格 caption 一致；时间不够时最低定义并入 C2 | B2, B3 | 完成 |
 | **C4** | P0 | 相对比例与数值措辞 | 所有 repair/harm 句优先给“行数 + 百分比 + 分母是什么”；区分“占全部行”与“占 NOUL 错误”；CI 写成区间，不写“显著趋势” | 14/60、15/60、14/27 三个口径不混；−1.7pp 与 −1 row 对得上；中文同步 | C1 | 完成 |
 | **C5** | P0 | 算法细节文字与表 caption | 把 B4 的表写成一段 Method 文字 + 一个自含 caption；明确 seeds 是独立重复、不是 population；明确 GA requested 3 gens / effective 2 gens；写清 ES 停止条件；写清 NSGA-II 的 accuracy+cost 与 GA/ES 的 macro-F1+cost 不同 | 与代码默认值一致；不出现“3 generations”这种与实际不符的写法；三种优化器目标差异清楚 | B4 | 完成 |
 | **C6** | P0 | CHOICE-only 与成本措辞 | 写清 fixed switch 仍付 NOUL（2 calls）、CHOICE-only 只付 1 call、Choice 问题不读 NOUL 输出；所有成本句统一口径；重算后的最佳固定单动作写进 Results | 论文中不再出现“fixed CHOICE 是 1 call”这类矛盾；表 1/成本表/结论一致；GA 对比对象已更新 | A1, B4 | 完成 |
 | **C7** | P0 | 网格/穷举的叙事框架 | 把 A2/A3 写成“排除搜索失败”的诊断，而不是“再加一个 baseline”；A2 是 22 点 budget-matched，A3 是 1,831 候选的精确枚举，两者要分开说；如果穷举也失败，结论只限定在 train-selected band | 审稿人能看出“EA 失败”“band 类没信号”“train-selected band 不可迁移”三者的区别；不把 22 点网格写成玩具实验 | A2, A3 | 完成 |
 | **C8** | P1 | 特征扩展的叙事框架 | 先承认表 2 只证明 probability-only 的局限；再报轻量文本特征结果；若仍无提升，写成“简单部署可见文本特征仍不足”，不要写“增量效用不可预测” | 不把“概率特征”偷换成“所有特征”；不把文本特征说成“模型表征”；ProcessBench 不混入 | A5 | 完成 |
-| **C9** | P1 | Related Work 的 novelty 文字 | 按 B8 写“已知 vs 新增”；补 Madras et al. 2018 等 deferral 文献；每篇引用都支撑具体句子 | 不写“first to show confidence routing fails”；贡献句具体到“结构化决策模型 + 三层分解 + calibration 对照” | B8 | 未开始 |
-| **C10** | P1 | Conclusion / Limitations 重写 | 收束到：动作互补性稀疏、signed utility 难预测、搜索不是瓶颈、calibration 不补信号；限制写清 2 个开源模型、小 pool、无 Jev、confirm 已 inspect、locked test 一次 | 不引入新 claim；不把 oracle 上界写成可部署收益；限制与审稿人关切对应 | C7, C8 | 未开始 |
-| **C11** | P1 | 文风与段落连贯性 | 每段第一句是中心句；删机械连接词（首先/其次/然后）；混合长短句；避免连续短句和整齐三段式；用问题/总结自然过渡 | 逐段检查第一句能概括段意；没有模板化排比；没有 empty hedging | B3 | 未开始 |
-| **C12** | P0 | 全文一致性与 claim audit | grep 旧数字/旧术语；表格数字与 JSON 对账；英文/中文对照；检查 `selection_dev`/`search_dev`、`confirm/confirmation`、`switch-only/fixed switch` 等术语统一；核对每个数字的 CI；检查 JSON 里没有 `Infinity` | 没有旧 `14/60`；没有表文不一致；没有未定义术语；中英文数字一致；新 JSON 可被标准解析器读取 | 全部 A/B/C | 未开始 |
-| **C13** | P1 | 导师反馈回应 / 修改记录 | 产物命名为 `MENTOR_FEEDBACK_RESPONSE.md`，不要假定是 OpenReview 正式 rebuttal；逐条列 mentor point → 修改位置（section/table/line）→ 结果；对 14/60 和参考文献字号直接承认并致谢 | 每条反馈都有回应；修改位置可查；没有“we believe”式空话；不冒充正式 ARR rebuttal | C1–C12 | 未开始 |
+| **C9** | P1 | Related Work 的 novelty 文字 | 按 B8 写“已知 vs 新增”；补 Madras et al. 2018 等 deferral 文献；每篇引用都支撑具体句子 | 不写“first to show confidence routing fails”；贡献句具体到“结构化决策模型 + 三层分解 + calibration 对照” | B8 | 完成 |
+| **C10** | P1 | Conclusion / Limitations 重写 | 收束到：动作互补性稀疏、signed utility 难预测、搜索不是瓶颈、calibration 不补信号；限制写清 2 个开源模型、小 pool、无 Jev、confirm 已 inspect、locked test 一次 | 不引入新 claim；不把 oracle 上界写成可部署收益；限制与审稿人关切对应 | C7, C8 | 完成 |
+| **C11** | P1 | 文风与段落连贯性 | 每段第一句是中心句；删机械连接词（首先/其次/然后）；混合长短句；避免连续短句和整齐三段式；用问题/总结自然过渡 | 逐段检查第一句能概括段意；没有模板化排比；没有 empty hedging | B3 | 部分完成 |
+| **C12** | P0 | 全文一致性与 claim audit | grep 旧数字/旧术语；表格数字与 JSON 对账；英文/中文对照；检查 `selection_dev`/`search_dev`、`confirm/confirmation`、`switch-only/fixed switch` 等术语统一；核对每个数字的 CI；检查 JSON 里没有 `Infinity` | 没有旧 `14/60`；没有表文不一致；没有未定义术语；中英文数字一致；新 JSON 可被标准解析器读取 | 全部 A/B/C | 完成 |
+| **C13** | P1 | 导师反馈回应 / 修改记录 | 产物命名为 `MENTOR_FEEDBACK_RESPONSE.md`，不要假定是 OpenReview 正式 rebuttal；逐条列 mentor point → 修改位置（section/table/line）→ 结果；对 14/60 和参考文献字号直接承认并致谢 | 每条反馈都有回应；修改位置可查；没有“we believe”式空话；不冒充正式 ARR rebuttal | C1–C12 | 完成 |
 
 **论文文字类完成定义**
 

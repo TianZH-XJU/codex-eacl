@@ -2,10 +2,11 @@
 \centering
 \scriptsize
 \caption{Confirm macro-F1 / mean calls per row. Noul and Choice cost one
-call; fixed switching costs two. C=CodeXGLUE, F=FinDVer, L=Laya, V=Vela. GA,
-grid-22 and exact band are selected on \texttt{search\_train}; grid-22 is
-budget-matched and the exact band enumerates 1,831 candidates (not
-budget-matched). GA seeds are listed below. Oracle diagnostics are omitted.}
+call; fixed switch pays Noul then Choice and costs two. C=CodeXGLUE, F=FinDVer,
+L=Laya, V=Vela. GA, grid-22 and exact band are selected on
+\texttt{search\_train}; grid-22 is budget-matched and the exact band enumerates
+1,831 candidates per cell (not budget-matched). GA seeds are listed below.
+Oracle diagnostics are omitted.}
 \label{tab:revision-search}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lcccc@{}}
@@ -14,6 +15,7 @@ Strategy & C-L & C-V & F-L & F-V \\
 \midrule
 Noul & 0.549/1.00 & 0.446/1.00 & 0.496/1.00 & 0.617/1.00 \\
 Choice & 0.422/1.00 & 0.524/1.00 & 0.607/1.00 & 0.511/1.00 \\
+Fixed switch & 0.422/2.00 & 0.524/2.00 & 0.607/2.00 & 0.511/2.00 \\
 GA & 0.549/1.00 & 0.524/2.00 & 0.537/1.27 & 0.617/1.00 \\
 Grid-22 & 0.596/1.18 & 0.524/2.00 & 0.588/1.32 & 0.617/1.00 \\
 Exact & 0.549/1.00 & 0.524/1.98 & 0.516/1.09 & 0.636/1.02 \\

@@ -146,10 +146,12 @@ hosted CI runner is used: every model call was executed on the local Windows
 machine, and the cached outputs are the only inputs to the analyses reported
 here.
 
-\textbf{What is not reported.} The locked test was not run, the \noul{} template
+\textbf{What is not reported.} The earlier locked test is not reused for the
+one-call comparison, the \noul{} template
 was not audited against alternative wordings, real end-to-end latency was not
 measured for every searched policy, and Jev was not evaluated. These omissions
 are stated in the main text and are not filled with proxy numbers. The
 FinDVer/Laya confirm cell is the only cell with a positive net-repair accuracy
-interval; it should be treated as a lead for a larger replication, not as a
+interval; it is an unadjusted, single-pool estimate and should be treated as a
+lead for a larger replication, not as a
 deployable result.

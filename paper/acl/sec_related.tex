@@ -16,30 +16,26 @@ RLCD also appears in \citet{yang2023rlcd} for Reinforcement Learning from
 Contrast Distillation; the two are unrelated, and we use RLCD only in the
 calibrated-decision sense.
 
-The two models we run differ in backbone and supervision while sharing the
-interface. Laya 0.4.16 is a ModernBERT-large encoder with decision-specific
-heads, about 421M parameters, and supports \noul{}, \choice{} and \score{} in a
+Laya 0.4.16 is a ModernBERT-large encoder with decision-specific heads, about
+421M parameters, and supports \noul{}, \choice{} and \score{} in a
 non-autoregressive pass; it is the open model closest to the RLCD description
 \citep{laya2026,layastudio2026}. Vela 2.0 0.3B is a 22-layer ModernBERT encoder
-with an 8{,}192-token window; it exposes the same three actions plus \spanact{}
-and \setact{}, and was initialised from the Decision-1.0-Kai \choice{} path with
-task-specific losses and routing data \citep{vllm2026vela,warner2024modernbert}.
-Vela's card does not call the recipe RLCD, so we treat Laya as an open RLCD
-model and Vela as an interface-matched comparison with a different training
-route.
+with an 8{,}192-token window that exposes the same actions plus \spanact{} and
+\setact{}; we treat it as an interface-matched comparison with a different
+training route \citep{vllm2026vela,warner2024modernbert}.
 
 Calibration is the natural first lens on these probabilities. Neural networks
-are often overconfident, and temperature scaling or other post-hoc maps can
+are often overconfident, and post-hoc maps such as temperature scaling can
 reduce expected calibration error without changing the argmax
 \citep{guo2017calibration}. Language models can also partially recognise their
-own errors, which makes confidence a plausible routing feature
-\citep{kadavath2022know}, and proper scoring rules formalise why a reported
-probability should be rewarded for honesty rather than sharpness alone
-\citep{gneiting2007scoring}. All of this work concerns the probability of the
-answer the model has already produced, not whether that probability orders the
-counterfactual value of a different question type. We measure ECE and Brier for
-current-answer correctness, then measure the same probability's ability to rank
-rows that the alternative action would repair.
+own errors, making confidence a plausible routing feature
+\citep{kadavath2022know}, and proper scoring rules explain why a reported
+probability should reward honesty rather than sharpness alone
+\citep{gneiting2007scoring}. All of this concerns the probability of the answer
+the model has already produced, not whether it orders the counterfactual value
+of a different question type. We measure both: ECE and Brier for
+current-answer correctness, and the same probability's ability to rank rows that
+the alternative action would repair.
 
 Cascades and routers allocate computation across models or actions. The
 classical cascade rejects easy examples early and sends hard ones to a stronger
@@ -67,19 +63,19 @@ the threshold class changes the conclusion.
 For ProcessBench, selective prediction supplies the abstention framing
 \citep{chow1970optimum,geifman2017selective,kamath2020selective,xin2021art}.
 
-Evolutionary methods are a reasonable choice when the policy is a small
-non-differentiable object and the objective is a cached replay. Genetic
-algorithms, evolution strategies and NSGA-II cover single-objective and Pareto
-formulations \citep{deb2002nsga2,hansen2001cmaes,stanley2002neat}, and
-regularised evolution has been used for architecture search
-\citep{real2019regularized,elsken2019nas}. In NLP, EvoPrompt and Promptbreeder evolve prompts with language models in the loop
-\citep{guo2024evoprompt,fernando2024promptbreeder}. Those systems change what the
-model sees; we hold the model and template fixed and search a two-parameter gate
-over two fixed actions.
+Evolutionary methods suit a small non-differentiable policy with a cached
+objective. Genetic algorithms, evolution strategies and NSGA-II cover
+single-objective and Pareto formulations
+\citep{deb2002nsga2,hansen2001cmaes,stanley2002neat}, and regularised evolution
+has been used for architecture search
+\citep{real2019regularized,elsken2019nas}. EvoPrompt and Promptbreeder evolve
+prompts with language models in the loop
+\citep{guo2024evoprompt,fernando2024promptbreeder}; those systems change what the
+model sees, whereas we hold the model and template fixed and search a
+two-parameter gate over two actions.
 
 Our protocol follows the variance-aware reporting practices of
 \citet{henderson2018matters}, \citet{bouthillier2021variance} and
 \citet{dodge2019show}: we fix the action set, templates and budget before
-looking at confirm, report every seed-level interval rather than only the best
-cell, and treat confirm as an inspected report pool rather than a fresh blind
-test.
+looking at confirm, report every seed-level interval, and treat confirm as an
+inspected report pool rather than a fresh blind test.

@@ -7,22 +7,19 @@ only from the official training split, and functions are grouped by an exact
 hash of their text so that identical functions cannot cross the internal
 \texttt{search\_train}, \texttt{selection\_dev} and \texttt{confirm} pools
 \citep{lu2021codexglue,zhou2019devign}. Each internal pool contains 60
-functions. This controls duplicate-function leakage. FinDVer provides financial claims with \texttt{supported}/\texttt{not
-supported} labels; its pools are grouped by report, and contain 60, 59 and 44
-claims \citep{zhao2024findver}. The official FinDVer test labels are not used
-for controller search. ProcessBench contains 3{,}400 annotated records over
+functions. This controls duplicate-function leakage. FinDVer provides financial
+claims with \texttt{supported}/\texttt{not supported} labels; its pools are
+carved from official testmini and grouped by report (41/16/16 groups; 60/59/44
+claims), and labels are used inside these pools for fitting, thresholding and
+frozen evaluation \citep{zhao2024findver}. The official test labels were
+released in July 2026 (\texttt{test.json}, 1,700 rows) and are not used for the
+one-call comparison. State is a \texttt{Claim:} line, a blank line, then an
+\texttt{Evidence:} block. ProcessBench contains 3{,}400 annotated records over
 2{,}842 mathematical problems; its pools are grouped by problem and contain 60
 records each \citep{zheng2025processbench,cobbe2021gsm8k,lightman2024verify,uesato2022process}.
-FinDVer internal pools are carved from official testmini and grouped by report
-(41/16/16 groups; 60/59/44 claims); labels are used inside these pools for
-fitting, thresholding and frozen evaluation. The official test annotations were
-publicly released in July 2026 (\texttt{test.json}, 1,700 labelled rows); they
-are not used for the one-call comparison reported here. State is a \texttt{Claim:} line, a blank line, then an
-\texttt{Evidence:} block. CodeXGLUE state is raw
-function text
-(positive rates 0.50/0.40/0.45). ProcessBench asks ``Which step contains the
-earliest error?''; its state is the problem plus \texttt{[k] step} lines and an
-\texttt{ALL STEPS CORRECT} sentinel.
+CodeXGLUE state is raw function text (positive rates 0.50/0.40/0.45).
+ProcessBench asks ``Which step contains the earliest error?''; its state is the
+problem plus \texttt{[k] step} lines and an \texttt{ALL STEPS CORRECT} sentinel.
 
 All inference runs on one Windows machine with CPU-only PyTorch in FP32, two
 threads and one model resident at a time. Laya is pinned to source revision
@@ -33,11 +30,10 @@ accuracy is 0.450/0.650 for Laya
 (\noul/\choice) and 0.633/0.667 for Vela; FinDVer is 0.712/0.644 for Laya and
 0.458/0.458 for Vela; ProcessBench step accuracy is 0.10 for both models.
 The protocol's \texttt{selection\_dev} denotes the \texttt{search\_dev} split.
-The near-identical per-call latency of the two representations (about
-2.2--2.8~s) is why call count, rather than a model-specific latency model, is
-the cost term in Equation~\ref{eq:fitness}. The native numbers already contain a warning: the better representation depends
-on the task and the model, and on FinDVer the two Vela actions are
-indistinguishable at the aggregate level.
+Near-identical per-call latency (about 2.2--2.8~s) is why call count, not a
+model-specific latency model, is the cost term in Equation~\ref{eq:fitness}. The
+better representation already depends on the task and model, and on FinDVer the
+two Vela actions are indistinguishable in aggregate.
 
 The first experiment measures action complementarity without training a router. For each
 task--model cell we take the better fixed action on \texttt{search\_train} and
@@ -80,7 +76,10 @@ search trajectory itself: best-so-far fitness per generation, the number of
 unique genomes actually evaluated, the fraction of single-gene mutations that
 leave fitness unchanged, the rank correlation between train and dev fitness
 across the archive, and the effect of raising the budget cap from 24 to 48 on
-CodeXGLUE with Vela.
+CodeXGLUE with Vela. We do not add a 96-evaluation GA: the exact band enumeration
+already covers every candidate in this policy class on each training pool, so
+extra EA budget cannot change the in-class train optimum; what remains open is
+cross-pool transfer, not unexplored candidates in the same class.
 
 Two boundary checks test whether the conclusions generalise. The transfer experiment freezes each source-task
 genome and applies it to every target task and pool without re-searching;

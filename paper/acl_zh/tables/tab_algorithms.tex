@@ -13,7 +13,7 @@ NSGA-II 优化 accuracy 与负调用成本，因此其区间单独保留。种�
 \midrule
 GA & 8 & $\ell,h\sim U(0,1)$；$u\sim\{0,1\}$ & 锦标赛，大小 3；精英 1 & 均匀交叉 0.8；每基因变异 0.2（$\ell,h$ 高斯 $\sigma=0.1$；$u$ 位翻转） & 24 次唯一评估；请求 3 代 $\rightarrow$ 实际 2 代 \\
 ES & $\mu=4$，$\lambda=8$ & $\ell,h\sim U(0,1)$；$u=1$ & $(\mu+\lambda)$ 截断 & 高斯 $\sigma=0.15$；无交叉 & 24 次唯一评估或 50 代 \\
-NSGA-II & 8；$\mu=4$，$\lambda=8$ & 均匀随机基因组 & Pareto rank + crowding distance & 均匀交叉 0.8；每基因变异 0.2 & 24 次唯一评估；3 代 \\
+NSGA-II & $\mu=4$ 父代；$\lambda=8$ 子代 & 均匀随机基因组 & Pareto rank + crowding distance & 均匀交叉 0.8；每基因变异 0.2 & 24 次唯一评估；$\le 3$ 代（预算可截断） \\
 Random & 单样本 & 均匀基因组 & 无 & 无 & 24 次 \\
 \bottomrule
 \end{tabular}
