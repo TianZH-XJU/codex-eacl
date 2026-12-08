@@ -36,9 +36,10 @@ policies and budget-matched random search. A one-shot locked test on official
 test rows checks the frozen policies.
 
 Gross complementarity is real: on CodeXGLUE, Laya gains 23.3 accuracy points
-from a per-row oracle over the better fixed action, and \choice{} repairs 14
-\noul{} errors. The same action breaks 15 correct answers, so the net count on
-the training pool is $-1$, and held-out pools do not stabilise the sign. A
+from a per-row oracle over the better fixed action, and \choice{} repairs 14 of
+the 27 \noul{} errors (51.9\%). The same action breaks 15 of the 33 correct
+\noul{} answers (45.5\%), so the net loss on the training pool is 1 row
+($-1.7$ accuracy points), and held-out pools do not stabilise the sign. A
 predictor trained on signed incremental utility has weak out-of-fold rank
 correlation, and its confirm cost-adjusted utility is non-positive in every
 cell. The genetic algorithm never significantly beats random search; on a

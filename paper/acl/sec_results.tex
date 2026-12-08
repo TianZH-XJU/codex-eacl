@@ -6,12 +6,14 @@
 The first question is whether the action set offers anything to route. Table
 \ref{tab:complementarity} answers it at the level of individual rows. Gross
 complementarity is not scarce. On CodeXGLUE with Laya, \choice{} repairs 14 of
-the 60 \noul{} errors, and the per-row oracle reaches 0.783 accuracy against
-0.550 for the better fixed action, a headroom of 0.233. The same cell shows why
-headroom is a poor promise: \choice{} breaks 15 correct \noul{} answers, so the
-net count on the training pool is $-1$ and the net-repair interval spans zero.
+60 rows (23.3\%; 14 of the 27 \noul{} errors), and the per-row oracle reaches
+0.783 accuracy against 0.550 for the better fixed action, a headroom of 0.233.
+The same cell shows why headroom is a poor promise: \choice{} breaks 15 rows
+(25.0\%; 15 of the 33 correct \noul{} answers), so the net loss on the training
+pool is 1 row ($-1.7$ accuracy points) and the training net-repair interval
+spans zero.
 The other three binary cells have smaller gross opportunities (headroom
-0.067--0.100) and net counts between $-6$ and $+1$. Across the four cells, the
+0.067--0.117) and net counts between $-6$ and $+1$. Across the four cells, the
 training pool never produces a net repair distinguishable from zero.
 
 Held-out pools do not turn the gross opportunity into a stable net gain.

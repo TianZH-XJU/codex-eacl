@@ -138,14 +138,17 @@ def tab_complementarity() -> None:
     held = jload("results/v4_1/evolution/complementarity_heldout.json")["cells"]
     rows = []
     for cell in CELLS:
-        c = comp[cell]
         h = held[cell]
-        base = "Choice" if c["base_action"] == "switch" else "Noul"
+        # Use the frozen train-selected direction from the heldout analysis.
+        # The older action_complementarity base can be accuracy-selected and
+        # disagrees with the macro-F1 primary metric (FinDVer/Vela).
+        base = "Choice" if h["base_action_frozen"] == "switch" else "Noul"
         alt = "Noul" if base == "Choice" else "Choice"
         dv, cf = h["dev"], h["confirm"]
         rows.append(
             f"{CELL_TEX[cell]} & {base}$\\to${alt} & "
-            f"{f3(c['headroom'])} & {c['repairable']}/{c['harmful']} & "
+            f"{f3(h['train']['oracle_headroom_acc'])} & "
+            f"{h['train']['repair']}/{h['train']['harmful']} & "
             f"{dv['net_pp']*100:+.1f} {ci(dv, 'net_ci95')} & "
             f"{cf['net_pp']*100:+.1f} {ci(cf, 'net_ci95')} \\\\"
         )
