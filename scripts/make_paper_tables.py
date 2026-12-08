@@ -142,8 +142,8 @@ def tab_complementarity() -> None:
         # Use the frozen train-selected direction from the heldout analysis.
         # The older action_complementarity base can be accuracy-selected and
         # disagrees with the macro-F1 primary metric (FinDVer/Vela).
-        base = "Choice" if h["base_action_frozen"] == "switch" else "Noul"
-        alt = "Noul" if base == "Choice" else "Choice"
+        base = r"\choice{}" if h["base_action_frozen"] == "switch" else r"\noul{}"
+        alt = r"\noul{}" if base == r"\choice{}" else r"\choice{}"
         dv, cf = h["dev"], h["confirm"]
         rows.append(
             f"{CELL_TEX[cell]} & {base}$\\to${alt} & "
@@ -196,7 +196,7 @@ def tab_predictability() -> None:
             f"{conf['cost_pp']:+.1f} & {conf['n_switched']}/{c['n_confirm']} \\\\"
         )
     body = (
-        r"""\begin{table}[H]
+        r"""\begin{table}[t]
 \centering
 \scriptsize
 \caption{Signed incremental-utility prediction. Target
@@ -205,7 +205,9 @@ $\Delta_i=\mathbf{1}[\textsc{Choice}_i\text{ correct}]-
 group-aware three-fold CV on \texttt{search\_train}; the threshold is selected
 on \texttt{search\_dev} by cost-adjusted utility. Raw net is mean $\Delta$;
 cost-adjusted net subtracts $\lambda=0.05$ per switch; 95\% CIs and regression
-AUROC are in the text. Last column: switches/rows.}
+AUROC are in the text. Last column: switches/rows. A separate text-feature arm
+(five length features, three learners) is reported in the text and yields no
+positive increment.}
 \label{tab:predictability}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
@@ -625,10 +627,10 @@ Strategy & C-L & C-V & F-L & F-V \\
 """
         + "\n".join(f"{name} & " + " & ".join(vals) + r" \\" for name, vals in rows.items())
         + r"""
+\midrule
+\multicolumn{5}{@{}l}{\scriptsize GA train-$J$-best seeds: C-L """ + str(seeds[0]) + r""", C-V """ + str(seeds[1]) + r""", F-L """ + str(seeds[2]) + r""", F-V """ + str(seeds[3]) + r""".} \\
 \bottomrule
 \end{tabular}
-\par\smallskip
-{\scriptsize GA train-$J$-best seeds: C-L """ + str(seeds[0]) + r""", C-V """ + str(seeds[1]) + r""", F-L """ + str(seeds[2]) + r""", F-V """ + str(seeds[3]) + r""".}
 \end{table}
 """
     )
@@ -646,11 +648,11 @@ intervals are kept separate. Seeds 17/23/41 are independent repeats (extension
 59/73), not population size. At budget 24, the GA's three requested generations
 yield two effective generations.}
 \label{tab:algorithms}
-\begin{tabular}{@{}p{1.15cm}p{1.35cm}p{2.15cm}p{2.45cm}p{2.35cm}p{2.35cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.40cm}>{\raggedright\arraybackslash}p{2.00cm}>{\raggedright\arraybackslash}p{2.40cm}>{\raggedright\arraybackslash}p{2.60cm}>{\raggedright\arraybackslash}p{2.90cm}>{\raggedright\arraybackslash}p{2.70cm}@{}}
 \toprule
 Method & Population & Initialisation & Selection & Variation & Stopping \\
 \midrule
-GA & 8 & $\ell,h\sim U(0,1)$; $u\sim\{0,1\}$ & tournament, size 3; elitism 1 & uniform crossover 0.8; per-gene mutation 0.2 (Gaussian $\sigma=0.1$ on $\ell,h$; bit flip on $u$) & 24 unique evaluations; 3 requested $\rightarrow$ 2 effective generations \\
+GA & 8 & $\ell,h\sim U(0,1)$; $u\sim\{0,1\}$ & tournament, size 3; elitism 1 & uniform crossover 0.8; per-gene mutation 0.2 (Gaussian $\sigma=0.1$ on $\ell,h$; bit flip on $u$) & 24 unique evaluations; 3 requested $\rightarrow$ 2 effective \\
 ES & $\mu=4$, $\lambda=8$ & $\ell,h\sim U(0,1)$; $u=1$ & $(\mu+\lambda)$ truncation & Gaussian $\sigma=0.15$; no crossover & 24 unique evaluations or 50 generations \\
 NSGA-II & $\mu=4$ parents; $\lambda=8$ offspring & uniform random genome & Pareto rank + crowding distance & uniform crossover 0.8; per-gene mutation 0.2 & 24 unique evaluations; $\le 3$ generations (budget may truncate) \\
 Random & one sample per evaluation & uniform genome & none & none & 24 unique evaluations \\

@@ -72,7 +72,9 @@ has been used for architecture search
 prompts with language models in the loop
 \citep{guo2024evoprompt,fernando2024promptbreeder}; those systems change what the
 model sees, whereas we hold the model and template fixed and search a
-two-parameter gate over two actions.
+two-parameter gate over two actions. We keep EAs because the policy is
+non-differentiable, but the grid and exact enumeration are the primary test of
+whether search is the bottleneck.
 
 Our protocol follows the variance-aware reporting practices of
 \citet{henderson2018matters}, \citet{bouthillier2021variance} and

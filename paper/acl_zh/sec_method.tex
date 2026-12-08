@@ -27,11 +27,12 @@
 \draw[arr] (x) -- (m);
 \draw[arr] (m) -- (p);
 \draw[arr] (p) -- (g);
-\draw[arr] (g) -- node[above, font=\scriptsize]{$u=1$} (c);
+\draw[arr] (g) -- node[pos=0.45, above left, font=\scriptsize, xshift=2pt]{$u=1$} (c);
 \draw[arr] (g) -- node[below left, font=\scriptsize]{否则} (n);
 \node[box, below=22mm of p, fill=gray!8] (fit) {$J(g)=Q(g)-\lambda\,C(g)$};
 \node[box, left=of fit, fill=gray!8] (cache) {不可变输出缓存};
 \node[box, right=of fit, fill=gray!8] (search) {GA / ES / NSGA-II};
+\draw[dashedarr] (p.south) -- ++(0,-6mm) -| (cache.north);
 \draw[dashedarr] (cache) -- (fit);
 \draw[dashedarr] (fit) -- (search);
 \end{tikzpicture}

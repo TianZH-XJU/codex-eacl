@@ -76,10 +76,9 @@ search trajectory itself: best-so-far fitness per generation, the number of
 unique genomes actually evaluated, the fraction of single-gene mutations that
 leave fitness unchanged, the rank correlation between train and dev fitness
 across the archive, and the effect of raising the budget cap from 24 to 48 on
-CodeXGLUE with Vela. We do not add a 96-evaluation GA: the exact band enumeration
-already covers every candidate in this policy class on each training pool, so
-extra EA budget cannot change the in-class train optimum; what remains open is
-cross-pool transfer, not unexplored candidates in the same class.
+CodeXGLUE with Vela. The 24 cap is the 22-point grid plus two evaluations of
+slack, not a claim of optimality; the exact enumeration already covers the class,
+and the 48 probe gives a single-cell, train-only check of budget sensitivity.
 
 Two boundary checks test whether the conclusions generalise. The transfer experiment freezes each source-task
 genome and applies it to every target task and pool without re-searching;

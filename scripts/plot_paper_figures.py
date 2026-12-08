@@ -138,7 +138,7 @@ def fig_headroom():
     ax.set_xticklabels([LABEL[c] for c in CELLS], rotation=18, ha="right")
     ax.tick_params(labelsize=8.5)
     ax.set_ylabel("net repair rate (95% CI)", fontsize=8.5)
-    ax.legend(frameon=False, loc="upper right", fontsize=8.5)
+    ax.legend(frameon=False, loc="upper left", fontsize=8.5)
     ax.set_title("(b) held-out: sign is pool-dependent", loc="left", fontsize=8.5)
     fig.tight_layout()
     fig.savefig(OUT / "fig_headroom.pdf")

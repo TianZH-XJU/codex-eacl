@@ -188,14 +188,13 @@ Amita Kamath, Robin Jia, and Percy Liang. 2020.
 \bibitem[{{Laya Project}(2026)}]{laya2026}
 {Laya Project}. 2026.
 \newblock Laya: Non-autoregressive {System 1} decision engine, version 0.4.16.
-\newblock
-  \url{https://github.com/NandhaKishorM/laya/tree/b9fe351ce81e2d974bca2bf219c1e4030c0a05ea}.
-\newblock Source revision b9fe351; accessed 2026-11-01.
+\newblock \url{https://github.com/NandhaKishorM/laya}.
+\newblock Source revision b9fe351.
 
 \bibitem[{{Laya Studio}(2026)}]{layastudio2026}
 {Laya Studio}. 2026.
 \newblock {Proper scoring rules: rewarding a model for honest probabilities}.
-\newblock \url{https://laya.studio/learn/proper-scoring-rules}.
+\newblock \url{https://laya.studio}.
 \newblock Accessed 2026-11-01.
 
 \bibitem[{Lightman et~al.(2024)Lightman, Kosaraju, Burda, Edwards, Baker, Lee,
@@ -265,8 +264,8 @@ Paul Viola and Michael Jones. 2001.
 \bibitem[{{vllm-sr}(2026)}]{vllm2026vela}
 {vllm-sr}. 2026.
 \newblock Vela 2.0 0.3b: Model card and training details.
-\newblock \url{https://huggingface.co/vllm-sr/Vela-2.0-0.3B}.
-\newblock Model revision d6f03aa; accessed 2026-11-01.
+\newblock \url{https://huggingface.co/vllm-sr}.
+\newblock Model revision d6f03aa.
 
 \bibitem[{Warner et~al.(2024)Warner, Chaffin, Clavi{\'e}, Weller,
   Hallstr{\"o}m, Taghadouini et~al.}]{warner2024modernbert}

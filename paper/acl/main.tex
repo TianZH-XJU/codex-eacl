@@ -15,6 +15,7 @@
 \usepackage{microtype}
 \usepackage{inconsolata}
 \usepackage{graphicx}
+\usepackage{array}
 \usepackage{capt-of}
 \usepackage{float}
 \usepackage{needspace}
@@ -38,8 +39,9 @@
 \newcommand{\setact}{\textsc{Set}}
 \newcommand{\eg}{e.g.,}
 \newcommand{\ie}{i.e.,}
+\hyphenation{FinDVer}
 
-\title{When Evolutionary Routing Fails:\\ Action Complementarity and Utility Prediction in Structured Decision Models}
+\title{When Evolutionary Routing Fails:\\ Action Complementarity and Utility Prediction\\ in Structured Decision Models}
 
 \author{Anonymous ACL submission}
 
@@ -74,6 +76,10 @@ whether the second action's value is predictable before building a router.
 \input{sec_results}
 \input{sec_conclusion}
 
-\bibliography{references}
+\clearpage
+\enlargethispage{2\baselineskip}
+{\raggedright
+\setlength{\bibsep}{-0.4ex plus 0.2ex}
+\bibliography{references}}
 
 \end{document}
