@@ -63,10 +63,10 @@ and pool-dependent: only one of four confirm cells has a positive accuracy
 interval, and its macro-F1 interval still spans zero. Out-of-fold rank
 correlation for a signed-utility predictor is weak ($|\text{Spearman}|\le
 0.19$; every group-bootstrap interval includes zero), and confirm cost-adjusted
-utility is non-positive in all four cells. No genetic-algorithm genome beats
-the better fixed action, including on a one-shot locked test; the only
-locked-test gain is over the worse fixed switch, where it learns to stay on
-\noul{}. Calibration improves probabilities but does not create routing signal,
+utility is non-positive in all four cells. No genetic-algorithm seed shows a
+detectable macro-F1 improvement over the train-selected one-call action, and the
+only corrected difference is a cost penalty. Calibration improves probabilities
+but does not create routing signal,
 because monotone recalibration leaves the band policy class unchanged.
 \end{abstract}
 

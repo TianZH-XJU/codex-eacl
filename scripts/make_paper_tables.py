@@ -584,6 +584,54 @@ Fault-map cell & $n$ disc. & Severity & $n$ dev & Severity & $n$ conf. & Severit
     write("tab_boundary.tex", body)
 
 
+def tab_revision_search() -> None:
+    a1 = jload("results/v4_1/final/choice_only_baseline.json")["data"]
+    a2 = jload("results/v4_1/final/grid_22.json")["data"]
+    a3 = jload("results/v4_1/final/exhaustive_band.json")["data"]
+    def fmt(m, extra=""):
+        return f"{m['macro_f1']:.3f}/{m['calls_per_row']:.2f}{extra}"
+
+    rows = {"NOUL": [], "CHOICE": [], "GA": [], "Grid-22": [], "Exact": []}
+    seeds = []
+    for cell in CELLS:
+        c = a1[cell]
+        s = c["splits"]["confirm"]
+        ga_items = c["ga_vs_best_fixed"]["per_seed"].items()
+        seed, ga = max(ga_items, key=lambda kv: kv[1]["splits"]["train"]["ga"]["scalar"])
+        seeds.append(seed)
+        rows["NOUL"].append(fmt(s["noul_only"]))
+        rows["CHOICE"].append(fmt(s["choice_only"]))
+        rows["GA"].append(fmt(ga["splits"]["confirm"]["ga"]))
+        rows["Grid-22"].append(fmt(a2[cell]["eval_confirm"]))
+        rows["Exact"].append(fmt(a3[cell]["eval_confirm"]))
+    body = (
+        r"""\begin{table}[t]
+\centering
+\scriptsize
+\caption{Confirm macro-F1 / mean calls per row. NOUL and CHOICE cost one
+call; fixed switching costs two. C=CodeXGLUE, F=FinDVer, L=Laya, V=Vela. GA,
+grid-22 and exact band are selected on \texttt{search\_train}; grid-22 is
+budget-matched and the exact band enumerates 1,831 candidates (not
+budget-matched). GA seeds are listed below. Oracle diagnostics are omitted.}
+\label{tab:revision-search}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Strategy & C-L & C-V & F-L & F-V \\
+\midrule
+"""
+        + "\n".join(f"{name} & " + " & ".join(vals) + r" \\" for name, vals in rows.items())
+        + r"""
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\scriptsize GA train-$J$-best seeds: C-L """ + str(seeds[0]) + r""", C-V """ + str(seeds[1]) + r""", F-L """ + str(seeds[2]) + r""", F-V """ + str(seeds[3]) + r""".}
+\end{table}
+"""
+    )
+    write("tab_revision_search.tex", body)
+
+
 def tab_algorithms() -> None:
     body = r"""\begin{table*}[t]
 \centering
@@ -623,3 +671,4 @@ if __name__ == "__main__":
     tab_search()
     tab_boundary()
     tab_algorithms()
+    tab_revision_search()

@@ -17,8 +17,7 @@ FinDVer internal pools are carved from official testmini and grouped by report
 (41/16/16 groups; 60/59/44 claims); labels are used inside these pools for
 fitting, thresholding and frozen evaluation. The official test annotations were
 publicly released in July 2026 (\texttt{test.json}, 1,700 labelled rows); they
-are read only by the locked-test evaluator, which samples 60 rows from 14
-reports. State is a \texttt{Claim:} line, a blank line, then an
+are not used for the one-call comparison reported here. State is a \texttt{Claim:} line, a blank line, then an
 \texttt{Evidence:} block. CodeXGLUE state is raw
 function text
 (positive rates 0.50/0.40/0.45). ProcessBench asks ``Which step contains the
@@ -71,8 +70,9 @@ The search comparison runs optimisers under a matched evaluation budget. GA, ES 
 are run on the cached pools with 24 unique genome evaluations and seeds 17, 23
 and 41; the five-seed extension adds 59 and 73. Random search receives the same
 budget. The primary deployment comparison is prespecified: the GA genome
-selected on \texttt{search\_train} is frozen and compared with fixed
-switch-only on \texttt{confirm} using paired group-bootstrap macro-F1 intervals.
+selected on \texttt{search\_train} is frozen and compared with the
+train-selected best one-call action (\noul{} or \choice{}) on \texttt{confirm}
+using paired group-bootstrap macro-F1 intervals.
 All other cell-level comparisons are exploratory and are reported with effect
 estimates and intervals rather than as significance claims. We then examine the
 search trajectory itself: best-so-far fitness per generation, the number of
@@ -96,7 +96,7 @@ use paired group bootstrap with 5{,}000 resamples and a fixed random state
 report), not the row, so dependence within a report is preserved. We report
 McNemar exact tests for repair/harmful counts \citep{mcnemar1947} and Wilson
 intervals for within-cell severity \citep{wilson1927}, but we do not call a
-result significant on the basis of a single seed or a single pool. The locked
-test was run once under a protocol frozen before any test call. The confirm
-pools are held out from search and threshold selection but have been inspected
-during analysis.
+result significant on the basis of a single seed or a single pool. The older
+locked test is not reused for the one-call comparison because its cost basis is
+the two-call policy. The confirm pools are held out from search and threshold
+selection but have been inspected during analysis.

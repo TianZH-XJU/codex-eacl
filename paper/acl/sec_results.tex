@@ -33,15 +33,10 @@ the train net is $-6$, and confirm is exactly zero. FinDVer with Vela is negativ
 on confirm ($-2.3$ points). Complementarity exists in the action set, but it is
 sparse, metric-dependent and pool-dependent.
 
-Because macro-F1 is the primary metric, we also compute the fixed-action
-difference on dev and confirm. \choice{} minus \noul{} is $+0.074$
-$[-0.093,+0.248]$ and $-0.127$ $[-0.287,+0.034]$ for Laya on CodeXGLUE; $+0.003$
-$[-0.194,+0.197]$ and $+0.078$ $[-0.111,+0.253]$ for Vela on CodeXGLUE; $-0.072$
-$[-0.220,+0.046]$ and $+0.111$ $[-0.007,+0.218]$ for Laya on FinDVer; and
-$-0.106$ $[-0.204,+0.021]$ and $-0.106$ $[-0.217,+0.015]$ for Vela on FinDVer.
-Every interval includes zero, so no fixed-action macro-F1 difference is
-significant; the positive accuracy-level net repair on FinDVer with Laya does
-not become a macro-F1 gain.
+Because macro-F1 is the primary metric, every fixed-action macro-F1 difference
+on dev and confirm has a group-bootstrap interval covering zero. The positive
+accuracy-level repair on FinDVer with Laya therefore does not become a macro-F1
+gain.
 
 The location of the repairs matters as much as their count. Repairs
 concentrate in the middle and high bands,
@@ -70,6 +65,21 @@ $-2.3$, so the predictor forgoes the $+13.6$ gain on FinDVer with Laya. A
 predictor trained on the binary repair label instead reaches 0.92 repair AUROC
 but also fails on confirm.
 
+Adding five deployable input-length features to the probability score does not
+produce a positive incremental signal. Across four cells and three low-capacity
+learners there are five inferential comparisons, none survives Holm. One
+estimate is $+2.61$ points $[0.0,+7.50]$, but the probability baseline switches
+three rows (one harmful) while the augmented arm switches none, so the
+difference is one net row plus saved calls, not a ranking gain; the next is
+$+2.17$ points $[-8.33,+12.17]$. Seven of the twelve comparisons are cost-only or degenerate:
+the only raw interval that excludes zero is a switching-rate artifact
+(FinDVer with Vela, ridge: $-2.27$ points $[-3.19,-1.25]$), where the policy
+switches 25 of 44 rows instead of five with the same net $\Delta$. A
+never-switch baseline scores $0.0$ and an always-switch baseline $+8.64$ points
+on FinDVer with Laya, above every learned arm in that cell. We therefore claim
+no evidence of a positive incremental text signal, not that text is useless in
+general.
+
 Calibration is the most natural explanation for a failed probability-based
 router, so it serves as a control. Raw probabilities are poorly calibrated on
 confirm: ECE ranges from 0.090 to 0.290
@@ -84,39 +94,54 @@ for the four cells; in the last two the probability ranks repairable rows
 \emph{below} chance.
 
 The third question is whether search converts the available signal into a
-deployable policy. The comparison uses five seeds, four cells and three pools.
-GA versus
-random search is the cleanest test of optimiser value: with five seeds, four
-task--model cells and three pools, there are 60 paired macro-F1 comparisons, and
-none has an interval that excludes zero. GA versus fixed switch-only has five
-significant positive cells, all on the FinDVer training pool with Vela and all with
-an effect near $+0.12$; on dev and confirm, none of the 40 comparisons is
-significant. The prespecified deployment comparison---train-selected GA
-against fixed switch-only on confirm---is null in every seed-level cell. ES
-versus random search is null in all 30 comparisons; ES versus fixed switching
-has three significant training cells and one positive seed-level estimate on
-confirm (CodeXGLUE with Laya, seed 17, $+0.176$). That estimate is not replicated
-across seeds and is treated as exploratory. NSGA-II deployment is significantly
-worse than the fixed baseline in five dev cells and one confirm cell, with no
-positive cell. No optimiser beats the better fixed action at this budget.
+deployable policy. We compare one-call \noul-only, one-call \choice-only, the
+two-call fixed switch, five GA seeds, a budget-matched 22-point grid, and an
+exact enumeration of 1,831 band policies. Table~\ref{tab:revision-search}
+reports confirm macro-F1 and calls per row; the train-selected one-call action
+is \noul{} for CodeXGLUE with Laya and both FinDVer cells, and \choice{} for
+CodeXGLUE with Vela.
 
-Table~\ref{tab:locked} reports the one-shot locked test. GA beats fixed
-\choice{} only for Vela on FinDVer ($+0.243$ $[+0.138,+0.318]$), where \choice{} is
-the worse action (0.413 vs 0.677 for fixed \noul{}); the GA stays on \noul{}
-(1.00--1.05 calls/row) and does not beat \noul{} ($-0.021$ $[-0.081,0.000]$).
-No GA genome beats the better fixed action in any cell; seeds 23 and 41 show
-the same pattern.
+No GA seed shows a detectable macro-F1 advantage over that train-selected action: none of
+the 40 paired intervals excludes zero; the point estimates split 7 positive, 7
+negative and 26 exact ties. The only Holm rejection is a negative cost-adjusted
+result:
+CodeXGLUE with Vela, dev, seed 41, $J=-0.0751$ $[-0.1521,-0.0358]$, of which
+$-0.039$ is the extra call; its macro-F1 difference is $-0.0360$
+$[-0.1148,0.0]$. Against the diagnostic pool-best action, both cells where that
+action differs from the train-selected one favour the fixed action.
 
-\input{tables/tab_locked}
+Deterministic search separates search adequacy from transfer. The 22-point grid
+improves train $J$ over the one-call action in two cells, ties in one and loses
+in one; the exact band improves it in three of four. Across dev and confirm,
+neither family has a macro-F1 interval excluding zero (0/8 each), and only 3 of
+16 heldout evaluations exceed the pool-best fixed action (6 of 16 exceed the
+train-selected one; four of the six are one-row effects, as are two of the three
+pool-best wins). CodeXGLUE with Vela exposes a representational
+limit: a two-call band cannot express one-call \choice-only, so its $J$ deficit
+is the extra call rather than a search failure. Exact enumeration therefore
+closes the "the optimiser did not find it" objection for this policy class, but
+it does not test other classes or feature sets.
 
-The trajectory diagnostics explain why more search does not help. In 15 of 21
-runs best-so-far fitness does not improve after generation zero; neutral
-mutations are 0.68--0.73. Train--dev rank correlations are negative on
-CodeXGLUE ($-0.56$, $-0.51$) and positive on FinDVer ($+0.44$, $+0.99$); at
-budget 48 the GA evaluates only 22, 17 and 23 unique genomes.
+Across 132 comparisons there is no macro-F1 Holm rejection and one negative
+$J$ rejection; 36 inferential tests cluster in eight cell--split blocks, and
+the FinDVer cells contain only 16 report groups. The earlier GA-versus-random
+comparisons remain null (60/60 intervals include zero), ES versus random is null
+in 30 comparisons, and NSGA-II uses an accuracy-plus-cost objective that is not
+re-audited against the one-call baseline. We do not reuse the earlier locked
+test as a new comparison because its cost basis is the older two-call policy.
 
-Transfer is uniformly unhelpful: six of the 32 source--target units are
-significantly negative, none positive. The fault map confirms 13/15 cells on
+\input{tables/tab_revision_search}
+
+The trajectory diagnostics show early plateaus: in 15 of 21 runs best-so-far
+fitness does not improve after generation zero, and neutral mutations are
+0.68--0.73. Train--dev rank correlations are negative on CodeXGLUE ($-0.56$,
+$-0.51$) and positive on FinDVer ($+0.44$, $+0.99$); at budget 48 the GA
+evaluates only 22, 17 and 23 unique genomes. This is consistent with a weak
+train signal; it does not show that another policy class is exhausted.
+
+No off-diagonal transfer is positive: 4 of the 24 off-diagonal source--target
+units are significantly negative (6 of 32 including same-task diagonals). The
+fault map confirms 13/15 cells on
 dev and 10/15 on confirm; the stable high-severity region is the mid-confidence
 ProcessBench band.
 
