@@ -79,15 +79,21 @@ incremental call rather than the total inference bill. Model outputs are
 generated once and replayed from an immutable JSON cache, which makes candidate
 evaluation deterministic and cheap.
 
-The GA uses tournament selection, uniform crossover, Gaussian mutation and bit
-flips on $u$. The ES is a $(\mu+\lambda)$ strategy that mutates the two
-endpoints and fixes $u=1$. NSGA-II maintains a non-dominated front, optimising
-accuracy and negative call cost on the binary tasks and selective accuracy and
-coverage on ProcessBench; because its quality objective is accuracy rather than
-macro-F1, we keep its intervals separate. The main budget is 24 unique genome
-evaluations with seeds 17, 23 and 41; a five-seed extension adds 59 and 73. A
-probe raises the CodeXGLUE budget for Vela to 48. Random search uses the same budget
-and cache.
+The GA uses a population of 8, tournament selection of size 3, uniform crossover
+at 0.8, per-gene mutation at 0.2 (Gaussian $\sigma=0.1$ on the endpoints and a
+bit flip on $u$), and one elite. The ES is a $(\mu+\lambda)$ strategy with
+$\mu=4$, $\lambda=8$, Gaussian mutation $\sigma=0.15$, and $u=1$ fixed. NSGA-II
+uses a population of 8, $\mu=4$, $\lambda=8$, Pareto rank with crowding
+distance, crossover 0.8 and mutation 0.2. At the main budget of 24 unique genome
+evaluations, the GA's three requested generations yield two effective
+generations; the ES stops on budget exhaustion or 50 generations. Seeds 17, 23
+and 41 are independent repeats, and a five-seed extension adds 59 and 73; they
+are not the population. NSGA-II's binary objective is accuracy and negative call
+cost rather than macro-F1 and cost, so we keep its intervals separate. A probe
+raises the CodeXGLUE budget for Vela to 48; random search uses the same budget
+and cache. Table~\ref{tab:algorithms} lists the settings.
+
+\input{tables/tab_algorithms}
 
 One property of the policy class shapes the calibration experiment. The gate
 depends on $p(x)$ only through the interval $\ell\le p\le h$. Any strictly

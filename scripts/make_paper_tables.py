@@ -584,6 +584,32 @@ Fault-map cell & $n$ disc. & Severity & $n$ dev & Severity & $n$ conf. & Severit
     write("tab_boundary.tex", body)
 
 
+def tab_algorithms() -> None:
+    body = r"""\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Search settings. All methods replay the same frozen cache and use the
+same task cache; GA/ES optimise $J=\mathrm{macro\text{-}F1}-0.05(\text{calls/row}-1)$,
+whereas NSGA-II on binary tasks optimises accuracy and negative call cost, so its
+intervals are kept separate. Seeds 17/23/41 are independent repeats (extension
+59/73), not population size. At budget 24, the GA's three requested generations
+yield two effective generations.}
+\label{tab:algorithms}
+\begin{tabular}{@{}p{1.15cm}p{1.35cm}p{2.15cm}p{2.45cm}p{2.35cm}p{2.35cm}@{}}
+\toprule
+Method & Population & Initialisation & Selection & Variation & Stopping \\
+\midrule
+GA & 8 & $\ell,h\sim U(0,1)$; $u\sim\{0,1\}$ & tournament, size 3; elitism 1 & uniform crossover 0.8; per-gene mutation 0.2 (Gaussian $\sigma=0.1$ on $\ell,h$; bit flip on $u$) & 24 unique evaluations; 3 requested $\rightarrow$ 2 effective generations \\
+ES & $\mu=4$, $\lambda=8$ & $\ell,h\sim U(0,1)$; $u=1$ & $(\mu+\lambda)$ truncation & Gaussian $\sigma=0.15$; no crossover & 24 unique evaluations or 50 generations \\
+NSGA-II & 8; $\mu=4$, $\lambda=8$ & uniform random genome & Pareto rank + crowding distance & uniform crossover 0.8; per-gene mutation 0.2 & 24 unique evaluations; 3 generations \\
+Random & one sample per evaluation & uniform genome & none & none & 24 unique evaluations \\
+\bottomrule
+\end{tabular}
+\end{table*}
+"""
+    write("tab_algorithms.tex", body)
+
+
 if __name__ == "__main__":
     tab_models()
     tab_native()
@@ -596,3 +622,4 @@ if __name__ == "__main__":
     tab_calibration()
     tab_search()
     tab_boundary()
+    tab_algorithms()
