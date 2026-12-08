@@ -47,27 +47,24 @@
 \maketitle
 
 \begin{abstract}
-Structured decision models such as Jev turn a language-model call into a typed
-probabilistic judgment: a binary \noul{} decision, a candidate \choice{}, or a
-\score{}. This interface makes inference-time routing attractive: ask a cheap
-\noul{} question first and buy a second, differently framed \choice{} view only
-when the first answer looks uncertain. We test that intuition with frozen open
-models. Using Laya 0.4.16 and Vela 2.0 0.3B on CodeXGLUE defect detection,
-FinDVer claim verification and ProcessBench reasoning-error localisation, we
-compare a genetic algorithm, an evolution strategy and NSGA-II with fixed
-policies and budget-matched random search, and measure per-example action
-complementarity and the predictability of the second action's signed
-incremental utility. Gross repair opportunities exist: a per-row oracle gains
-up to 23.3 accuracy points over the better fixed action. Net repair is sparse
-and pool-dependent: only one of four confirm cells has a positive accuracy
-interval, and its macro-F1 interval still spans zero. Out-of-fold rank
-correlation for a signed-utility predictor is weak ($|\text{Spearman}|\le
-0.19$; every group-bootstrap interval includes zero), and confirm cost-adjusted
-utility is non-positive in all four cells. No genetic-algorithm seed shows a
-detectable macro-F1 improvement over the train-selected one-call action, and the
-only corrected difference is a cost penalty. Calibration improves probabilities
-but does not create routing signal,
-because monotone recalibration leaves the band policy class unchanged.
+Structured decision models such as Jev turn one model call into a typed
+probabilistic judgment: a yes/no \noul{} decision, a candidate \choice{}, or a
+\score{}. The obvious rule is to ask the cheap yes/no question first and pay
+for \choice{} only when that answer looks uncertain, assuming that uncertainty
+about the current answer predicts whether another action helps. We test this
+with Laya and Vela on code defects, financial claims, and reasoning errors. We
+measure how often the second action repairs or breaks the first, whether that
+gain is predictable from the first call, and whether GA, ES, and NSGA-II beat
+fixed one-call/two-call policies or budget-matched random search. Some rows are
+repairable: an oracle with gold labels gains up to 23.3 accuracy points. Net
+gains are sparse and uneven across datasets, and one-call \choice{} matches the
+two-call switch at half the cost. Across 120 policy comparisons on the two
+binary tasks, none shows a detectable macro-F1 improvement; the only difference
+surviving correction is a cost penalty. A first-call predictor has weak
+cross-validated rank correlation, and five text features add no detectable
+positive increment. Recalibration lowers calibration error in most cells but
+cannot supply the missing signal. The lesson: measure net complementarity and
+whether the second action's value is predictable before building a router.
 \end{abstract}
 
 \input{sec_intro}
