@@ -257,9 +257,24 @@
       "added_utc": "2026-12-07T23:43:37.908152+00:00",
       "git_sha": "6479d7f20c6899b0c3c1575d6cce6ab5ac0807b4",
       "model_calls": 0
+    },
+    "results/v4_1/final/revision_stats.json": {
+      "producer": "scripts/analyze_revision_stats.py",
+      "reproduce": "python scripts/analyze_revision_stats.py --boots 5000",
+      "inputs": [
+        "results/v4_1/final/choice_only_baseline.json",
+        "results/v4_1/final/grid_22.json",
+        "results/v4_1/final/exhaustive_band.json",
+        "results/v4_1/final/ga5_<cell>.json",
+        "results/v4_1/final/utility_text_features.json"
+      ],
+      "verified": "132 comparisons; 5000 boots; 0 macro-F1 Holm; 1 negative J-only (code_vela dev ga_seed 41); oracle m=0; cost-only/duplicate excluded; no NaN/Infinity; repo_commit f98a743",
+      "added_utc": "2026-12-07T23:57:28.787870+00:00",
+      "git_sha": "f98a743c17bc4afeaf8a591abcac257465eacb47",
+      "model_calls": 0
     }
   },
   "revision_entries_added_utc": "2026-12-07T22:51:51.964540+00:00",
-  "revision_git_sha": "6479d7f20c6899b0c3c1575d6cce6ab5ac0807b4",
-  "last_revision_rerun_utc": "2026-12-07T23:43:37.908152+00:00"
+  "revision_git_sha": "f98a743c17bc4afeaf8a591abcac257465eacb47",
+  "last_revision_rerun_utc": "2026-12-07T23:57:28.787870+00:00"
 }

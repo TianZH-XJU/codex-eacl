@@ -492,9 +492,30 @@
       "model_calls": 0,
       "has_run_manifest": false,
       "has_git_sha": true
+    },
+    "revision_stats": {
+      "file": "results/v4_1/final/revision_stats.json",
+      "experiment_id": "A6",
+      "protocol_version": "v4.1-revision-v2",
+      "status": "passed",
+      "n_comparisons": 132,
+      "n_boot": 5000,
+      "families": [
+        "a1_fixed",
+        "a1_ga",
+        "a1_ga_heldout",
+        "a2_selected",
+        "a2_descriptive",
+        "a3_selected",
+        "a3_descriptive",
+        "a5_incremental"
+      ],
+      "model_calls": 0,
+      "has_run_manifest": false,
+      "has_git_sha": true
     }
   },
   "revision_index_added_utc": "2026-12-07T22:52:01.424162+00:00",
-  "revision_git_sha": "6479d7f20c6899b0c3c1575d6cce6ab5ac0807b4",
+  "revision_git_sha": "f98a743c17bc4afeaf8a591abcac257465eacb47",
   "last_revision_rerun_utc": "2026-12-07T23:18:08.209927+00:00"
 }
