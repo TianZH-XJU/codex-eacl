@@ -50,14 +50,21 @@ routing and cascading in one objective \citep{dekoninck2025unified}. The
 theoretical caution comes from \citet{jitkrittum2023cascade}: confidence-based
 deferral is optimal only when downstream errors are sufficiently tied to
 upstream confidence, and it can fail under specialised downstream errors, label
-noise or distribution shift. That warning is central to learning-to-defer work
-as well \citep{mozannar2020consistent,chuang2025learning}.
+noise or distribution shift. That warning is central to confidence-based routing
+and learning-to-defer work as well
+\citep{mozannar2020consistent,chuang2025learning}.
 \citet{damani2025hard} argue that computation should
 follow expected benefit rather than surface difficulty. Our experiments
 instantiate this warning in a structured decision model: the second action is a
 different question to the same frozen network, not a larger model, and its value
-depends on an error structure that the first probability does not encode. For
-ProcessBench, selective prediction supplies the abstention framing
+depends on an error structure that the first probability does not encode. Prior
+work therefore already establishes that confidence-based deferral can fail; we
+do not present that observation as new. Our contribution is to measure, in a
+structured decision model, whether the action set contains net complementarity,
+whether the first probability orders the signed value of the alternative action,
+whether recalibration changes that ordering, and whether an exact enumeration of
+the threshold class changes the conclusion.
+For ProcessBench, selective prediction supplies the abstention framing
 \citep{chow1970optimum,geifman2017selective,kamath2020selective,xin2021art}.
 
 Evolutionary methods are a reasonable choice when the policy is a small

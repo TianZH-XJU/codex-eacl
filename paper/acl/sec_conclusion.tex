@@ -1,18 +1,32 @@
 \section{Conclusion}
 
 A returned probability should decide when a second judgment is worth buying.
-Our experiments on frozen Laya and Vela across three tasks do not support that
-promise: evolutionary search produces no detectable advantage over the better
-fixed action or budget-matched random search.
+Our experiments on frozen Laya and Vela do not support that promise on the two
+binary tasks: no tested GA/ES/grid/band policy shows a detectable macro-F1
+improvement over the train-selected one-call action, and GA/ES show no
+detectable advantage over budget-matched random search. The only corrected
+difference is a cost penalty.
 
-Gross complementarity is real---a per-row oracle gains up to 23.3 accuracy
+Repair opportunities exist---a per-row oracle gains up to 23.3 accuracy
 points---but harmful switches offset repairs, and the net balance is small,
-metric-dependent and unstable across pools. Calibration and action-value
-prediction dissociate: temperature scaling
-improves ECE and Brier but not row order, and in both FinDVer cells the
+metric-dependent and unstable across pools. One-call \choice{} matches the fixed
+two-call switch with half the calls; because \choice(x) does not depend on the
+\noul{} answer, the switch's first \noul{} call is redundant. Exact enumeration
+of 1,831 band policies improves train $J$ in three of four cells, but no heldout
+macro-F1 interval excludes zero (0/8; 2/8 exact-band point estimates, 3/16
+across both deterministic families, exceed the pool-best action). For this band
+class, the remaining failure is transfer, not search budget. A predictor of the signed value of switching has weak
+out-of-fold rank correlation, and its confirm cost-adjusted utility is
+non-positive in all four cells. Calibration and action-value prediction
+dissociate: recalibration lowers ECE and Brier in most cells without improving
+repair AUROC (the ranking of repairable rows), and in both FinDVer cells the
 probability ranks repairable rows below chance.
 
-\textbf{Limitations.} Pools are small, the \noul{} template was not audited,
-only two open models were run, and the confirm pools were inspected during
-analysis.
+\textbf{Limitations.} Pools are small (FinDVer confirm has 16 groups), the
+\noul{} template was not audited, only two open models were run (Jev was not),
+and the confirm pools were inspected during analysis. The earlier locked test
+was run once under the older two-call policy and is not reused. The band policy
+class also cannot express
+a one-call \choice{} action, so its deficit in CodeXGLUE with Vela is a
+representational limit rather than evidence about search. Code and data:
 \href{https://anonymous.4open.science/r/codex-eacl-8E1E/}{anonymous.4open.science/r/codex-eacl-8E1E}.
