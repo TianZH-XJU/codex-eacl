@@ -44,7 +44,9 @@ because a \noul{} question has a designated true label. Genome repair clips
 $\ell$ and $h$ to $[0,1]$, swaps them when $\ell>h$, and maps $u$ to $\{0,1\}$.
 Two fixed policies are special cases: $u=0$ is \noul-only, and
 $u=1,\ell=0,h=1$ is fixed switch-only, which still pays for the first \noul{}
-call and therefore costs two calls per row.
+call and therefore costs two calls per row. Because the \choice{} question does
+not consume the \noul{} answer, \choice-only is also a valid one-call policy.
+We call this interval-gate family the band policy class.
 
 ProcessBench has a different action space. The model returns a ranked list of
 candidate steps, and the policy decides whether to answer with the top-1 step or

@@ -35,7 +35,8 @@ compare a genetic algorithm, an evolution strategy and NSGA-II with fixed
 policies and budget-matched random search. All comparisons are paired at the
 group level.
 
-Gross complementarity is real: on CodeXGLUE, Laya gains 23.3 accuracy points
+Gross complementarity (repairs before subtracting harmful switches) is real:
+on CodeXGLUE, Laya gains 23.3 accuracy points
 from a per-row oracle over the better fixed action, and \choice{} repairs 14 of
 the 27 \noul{} errors (51.9\%). The same action breaks 15 of the 33 correct
 \noul{} answers (45.5\%), so the net loss on the training pool is 1 row
@@ -52,7 +53,7 @@ complementarity, signed incremental-utility prediction and search efficacy,
 measured on frozen structured decision models rather than inferred from
 end-task accuracy. It reports a negative result under a prespecified protocol
 across five seeds,
-three pools and four task--model cells, and it shows that calibration and
+three pools and four binary task--model cells, and it shows that calibration and
 action-value prediction dissociate. The practical lesson is to measure net
 complementarity and the predictability of the alternative action before
 building a router; a stronger optimiser cannot recover a signal the action set

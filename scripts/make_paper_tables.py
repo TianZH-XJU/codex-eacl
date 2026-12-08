@@ -591,7 +591,7 @@ def tab_revision_search() -> None:
     def fmt(m, extra=""):
         return f"{m['macro_f1']:.3f}/{m['calls_per_row']:.2f}{extra}"
 
-    rows = {"NOUL": [], "CHOICE": [], "GA": [], "Grid-22": [], "Exact": []}
+    rows = {"Noul": [], "Choice": [], "GA": [], "Grid-22": [], "Exact": []}
     seeds = []
     for cell in CELLS:
         c = a1[cell]
@@ -599,8 +599,8 @@ def tab_revision_search() -> None:
         ga_items = c["ga_vs_best_fixed"]["per_seed"].items()
         seed, ga = max(ga_items, key=lambda kv: kv[1]["splits"]["train"]["ga"]["scalar"])
         seeds.append(seed)
-        rows["NOUL"].append(fmt(s["noul_only"]))
-        rows["CHOICE"].append(fmt(s["choice_only"]))
+        rows["Noul"].append(fmt(s["noul_only"]))
+        rows["Choice"].append(fmt(s["choice_only"]))
         rows["GA"].append(fmt(ga["splits"]["confirm"]["ga"]))
         rows["Grid-22"].append(fmt(a2[cell]["eval_confirm"]))
         rows["Exact"].append(fmt(a3[cell]["eval_confirm"]))
@@ -608,7 +608,7 @@ def tab_revision_search() -> None:
         r"""\begin{table}[t]
 \centering
 \scriptsize
-\caption{Confirm macro-F1 / mean calls per row. NOUL and CHOICE cost one
+\caption{Confirm macro-F1 / mean calls per row. Noul and Choice cost one
 call; fixed switching costs two. C=CodeXGLUE, F=FinDVer, L=Laya, V=Vela. GA,
 grid-22 and exact band are selected on \texttt{search\_train}; grid-22 is
 budget-matched and the exact band enumerates 1,831 candidates (not

@@ -31,7 +31,8 @@ revision \texttt{d6f03aa}. Peak resident memory stays below 2.2~GB. The native
 single-action baselines on \texttt{search\_dev} are as follows: CodeXGLUE
 accuracy is 0.450/0.650 for Laya
 (\noul/\choice) and 0.633/0.667 for Vela; FinDVer is 0.712/0.644 for Laya and
-0.458/0.458 for Vela; ProcessBench \choice{} accuracy is 0.10 for both models.
+0.458/0.458 for Vela; ProcessBench step accuracy is 0.10 for both models.
+The protocol's \texttt{selection\_dev} denotes the \texttt{search\_dev} split.
 The near-identical per-call latency of the two representations (about
 2.2--2.8~s) is why call count, rather than a model-specific latency model, is
 the cost term in Equation~\ref{eq:fitness}. The native numbers already contain a warning: the better representation depends
@@ -93,7 +94,7 @@ dev or confirm severity is within 0.15 of the discover severity.
 Two statistical details matter for reading the tables. All binary comparisons
 use paired group bootstrap with 5{,}000 resamples and a fixed random state
 \citep{efron1993bootstrap}; the resampling unit is the group (function hash or
-report), not the row, so dependence within a report is preserved. We report
+report), not the row, so dependence within a report is preserved. We use
 McNemar exact tests for repair/harmful counts \citep{mcnemar1947} and Wilson
 intervals for within-cell severity \citep{wilson1927}, but we do not call a
 result significant on the basis of a single seed or a single pool. The older

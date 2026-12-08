@@ -5,7 +5,7 @@
 
 The first question is whether the action set offers anything to route. Table
 \ref{tab:complementarity} answers it at the level of individual rows. Gross
-complementarity is not scarce. On CodeXGLUE with Laya, \choice{} repairs 14 of
+complementarity (repairs before subtracting harmful switches) is not scarce. On CodeXGLUE with Laya, \choice{} repairs 14 of
 60 rows (23.3\%; 14 of the 27 \noul{} errors), and the per-row oracle reaches
 0.783 accuracy against 0.550 for the better fixed action, a headroom of 0.233.
 The same cell shows why headroom is a poor promise: \choice{} breaks 15 rows
@@ -54,14 +54,15 @@ The second question is whether the signed incremental value of \choice{} is
 predictable from the first call. Table~\ref{tab:predictability} uses
 $\Delta_i=\mathbf{1}[\choice_i\text{ correct}]-
 \mathbf{1}[\noul_i\text{ correct}]\in\{-1,0,+1\}$. This is per-example
-accuracy, not an additive macro-F1 increment. Out-of-fold Spearman
+accuracy, not an additive macro-F1 increment. Out-of-fold (OOF) Spearman
 correlation between predicted and realised $\Delta$ is $-0.02$, $+0.19$,
 $+0.13$ and $-0.17$; every group-bootstrap interval includes zero.
-Signed-$\Delta$ repair AUROC is 0.36, 0.74, 0.46 and 0.40. The dev-selected
-thresholds yield non-positive confirm cost-adjusted utility in all four cells;
-the Vela on FinDVer interval $[-7.5,-0.1]$ is negative, and Vela on CodeXGLUE
-never switches. The always-switch baseline is $+1.7$, $0.0$, $+13.6$ and
-$-2.3$, so the predictor forgoes the $+13.6$ gain on FinDVer with Laya. A
+Signed-$\Delta$ repair AUROC is 0.36, 0.74, 0.46 and 0.40; regression AUROC is
+0.61, 0.33, 0.71 and 0.36. The dev-selected thresholds yield non-positive
+confirm cost-adjusted utility in all four cells; the Vela on FinDVer interval
+$[-7.5,-0.1]$ is negative, and Vela on CodeXGLUE never switches. The raw
+always-switch baseline is $+1.7$, $0.0$, $+13.6$ and $-2.3$, so the predictor
+forgoes the $+13.6$ gain on FinDVer with Laya. A
 predictor trained on the binary repair label instead reaches 0.92 repair AUROC
 but also fails on confirm.
 
@@ -75,8 +76,8 @@ $+2.17$ points $[-8.33,+12.17]$. Seven of the twelve comparisons are cost-only o
 the only raw interval that excludes zero is a switching-rate artifact
 (FinDVer with Vela, ridge: $-2.27$ points $[-3.19,-1.25]$), where the policy
 switches 25 of 44 rows instead of five with the same net $\Delta$. A
-never-switch baseline scores $0.0$ and an always-switch baseline $+8.64$ points
-on FinDVer with Laya, above every learned arm in that cell. We therefore claim
+never-switch baseline scores $0.0$ and the cost-adjusted always-switch baseline
+is $+8.64$ points on FinDVer with Laya, above every learned arm in that cell. We therefore claim
 no evidence of a positive incremental text signal, not that text is useless in
 general.
 
@@ -89,9 +90,9 @@ Brier in three of four; both rise slightly for Vela on FinDVer. The achievable b
 class is unchanged, but the selected policies move: raw probabilities give
 confirm net repairs of $-5.0$, $0.0$, $+2.3$ and $-2.3$ points, temperature-scaled
 ones give $-1.7$, $+1.7$, $0.0$ and $0.0$, consistent with threshold-selection
-noise. The repair AUROC makes the point directly: 0.791, 0.444, 0.336 and 0.095
-for the four cells; in the last two the probability ranks repairable rows
-\emph{below} chance.
+noise. The raw-probability repair AUROC makes the point directly: 0.791, 0.444,
+0.336 and 0.095 for the four cells; in the last two the probability ranks
+repairable rows \emph{below} chance.
 
 The third question is whether search converts the available signal into a
 deployable policy. We compare one-call \noul-only, one-call \choice-only, the
@@ -107,8 +108,9 @@ negative and 26 exact ties. The only Holm rejection is a negative cost-adjusted
 result:
 CodeXGLUE with Vela, dev, seed 41, $J=-0.0751$ $[-0.1521,-0.0358]$, of which
 $-0.039$ is the extra call; its macro-F1 difference is $-0.0360$
-$[-0.1148,0.0]$. Against the diagnostic pool-best action, both cells where that
-action differs from the train-selected one favour the fixed action.
+$[-0.1148,0.0]$. Against the diagnostic pool-best action (the best fixed action
+chosen on the same heldout pool; not deployable), both cells where that action
+differs from the train-selected one favour the fixed action.
 
 Deterministic search separates search adequacy from transfer. The 22-point grid
 improves train $J$ over the one-call action in two cells, ties in one and loses
@@ -122,8 +124,9 @@ is the extra call rather than a search failure. Exact enumeration therefore
 closes the "the optimiser did not find it" objection for this policy class, but
 it does not test other classes or feature sets.
 
-Across 132 comparisons there is no macro-F1 Holm rejection and one negative
-$J$ rejection; 36 inferential tests cluster in eight cell--split blocks, and
+Across 132 comparisons (120 policy plus 12 utility-feature) there is no
+macro-F1 Holm rejection and one negative $J$ rejection; 36 inferential tests
+cluster in eight cell--split blocks, and
 the FinDVer cells contain only 16 report groups. The earlier GA-versus-random
 comparisons remain null (60/60 intervals include zero), ES versus random is null
 in 30 comparisons, and NSGA-II uses an accuracy-plus-cost objective that is not
@@ -133,8 +136,8 @@ test as a new comparison because its cost basis is the older two-call policy.
 \input{tables/tab_revision_search}
 
 The trajectory diagnostics show early plateaus: in 15 of 21 runs best-so-far
-fitness does not improve after generation zero, and neutral mutations are
-0.68--0.73. Train--dev rank correlations are negative on CodeXGLUE ($-0.56$,
+fitness does not improve after generation zero, and the mean neutral-mutation
+rate is 0.68--0.73. Train--dev rank correlations are negative on CodeXGLUE ($-0.56$,
 $-0.51$) and positive on FinDVer ($+0.44$, $+0.99$); at budget 48 the GA
 evaluates only 22, 17 and 23 unique genomes. This is consistent with a weak
 train signal; it does not show that another policy class is exhausted.
@@ -147,7 +150,7 @@ ProcessBench band.
 
 Table~\ref{tab:processbench} reports the selective baseline. Selective accuracy
 is 0.133/0.083 at full coverage, 0.100/0.069 at 50\%, and 0.105/0.143 at 25\%;
-AURC is 0.894/0.883. Confidence does not yield a stable, repeatable gain from
+AURC (area under the risk-coverage curve) is 0.894/0.883. Confidence does not yield a stable, repeatable gain from
 abstention; the 25\% Vela point is a small-sample fluctuation.
 
 \input{tables/tab_processbench}
