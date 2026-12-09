@@ -42,7 +42,8 @@ This runs the verifier, `pytest tests -q`, rebuilds `paper/acl/main.pdf` and `pa
 .
 ├─ archive/ai_docs/          AI-assisted project notes and paper drafts.
 │  ├─ docs/                  Project plans, protocols and audit notes.
-│  └─ paper/                 Markdown paper drafts and figure prompt.
+│  ├─ paper/                 Markdown paper drafts and figure prompt.
+│  └─ results/               Markdown result notes retained for provenance.
 ├─ configs/                  Experiment, task, model and evolution configuration.
 │  └─ v4/                    Frozen v4/v4.1 protocol, model pins, EA settings.
 ├─ data/raw/                 Downloaded datasets (ignored by Git; not committed).
@@ -243,6 +244,7 @@ These are the claims to keep when editing the abstract, introduction or conclusi
 - `MENTOR_FEEDBACK_RESPONSE.md`, `PAPER_ZH_PLAIN.md`, `final-plan.md`, `MULTIDOMAIN_RESEARCH_PLAN.md`
 - `docs/` (project plans and protocols)
 - `paper/main.md`, `paper/appendix.md`, `paper/ARCHITECTURE_PROMPT.md`
+- `results/` (Markdown result notes)
 
 They are useful for provenance and for tracing how the paper was assembled. If a number conflicts with the current JSON or `paper/acl/`, the JSON and `paper/acl/` win.
 
