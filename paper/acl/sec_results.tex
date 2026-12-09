@@ -72,7 +72,7 @@ $p=0.125$, the floor with three contributing groups, and it is behind B0 on dev
 ($+1.36$ vs $+1.53$). Laya's private-encoder arm truncates 74/180 and 112/163 rows; the
 untruncated refit (37/37/32) switches 6/32, not all 60, but stays null ($+6.88$
 $[-8.28,+22.34]$, $p=0.34$), and CodeXGLUE/Vela B3 never switches. B3 logistic
-reaches OOF 0.37 on FinDVer/Vela but confirm $-4.77$. The dual-head signed target
+loses $4.8$ on FinDVer/Vela confirm (fold-local OOF $-0.03$). The dual-head signed target
 is not identifiable for CodeXGLUE/Vela (4 training negatives) and adds nothing
 elsewhere ($+2.05$, $p=0.5$; $+1.14$ cost-only, $p=1$). We claim no reliable
 increment beyond that baseline, not that features are useless.

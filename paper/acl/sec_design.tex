@@ -53,8 +53,9 @@ $\Delta_i=\mathbf{1}[\choice_i\text{ correct}]-
 \mathbf{1}[\noul_i\text{ correct}]\in\{-1,0,+1\}$. The features are deployable at
 the moment of decision: $p$, $|p-0.5|$, the binary entropy, and a fixed spline
 on $p$; no \choice{} output, gold label or downstream feature is used. A second
-sweep adds structural/length counts (B1), 16-d train-fitted LSA (B2), and frozen
-input-only hidden states with train-fitted PCA (B3) for both models. We compare
+sweep adds structural/length counts (B1), 16-d LSA (B2), and frozen
+input-only hidden states with PCA (B3) for both models, all fold-fitted for OOF
+and refit on train for dev/confirm. We compare
 logistic regression, ridge, a shallow tree, a confidence threshold and a
 never-switch baseline. Laya has no documented hidden-state API, so its arm uses
 the loaded encoder directly (private, input-only, 512-token cap); the B5 dual

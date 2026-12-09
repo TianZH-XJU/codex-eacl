@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-09T11:04:56.488333+00:00",
-  "repo_commit": "58297c65bbacc7a1b616a3bb2e9ca18dbf403756",
+  "created_utc": "2026-12-09T14:58:38.718813+00:00",
+  "repo_commit": "75eb67c3e7b3731924bcfd64e20ec17c232a3359",
   "protocol": "v4.1-revision-a5b",
   "experiment": "A5-B feature incremental value",
   "analysis_type": "post-hoc_exploratory",
@@ -60,13 +60,13 @@
       "arms": {
         "B0": {
           "logreg3": {
-            "oof_spearman": -0.3464,
+            "oof_spearman": -0.3299,
             "oof_spearman_ci95": [
-              -0.5732,
-              -0.0842
+              -0.5576,
+              -0.0783
             ],
-            "repair_auroc": 0.2873,
-            "regression_auroc": 0.3319,
+            "repair_auroc": 0.3028,
+            "regression_auroc": 0.3348,
             "dev_t": -0.167959,
             "dev_net": {
               "raw": 0.2,
@@ -165,13 +165,13 @@
             "evidence_valid": true
           },
           "ridge": {
-            "oof_spearman": -0.3082,
+            "oof_spearman": -0.3075,
             "oof_spearman_ci95": [
-              -0.525,
-              -0.0569
+              -0.5183,
+              -0.0666
             ],
-            "repair_auroc": 0.2655,
-            "regression_auroc": 0.3926,
+            "repair_auroc": 0.2997,
+            "regression_auroc": 0.3615,
             "dev_t": -0.214344,
             "dev_net": {
               "raw": 0.2,
@@ -272,13 +272,13 @@
         },
         "B1": {
           "logreg3": {
-            "oof_spearman": 0.2093,
+            "oof_spearman": 0.201,
             "oof_spearman_ci95": [
-              -0.0948,
-              0.4895
+              -0.1054,
+              0.4812
             ],
-            "repair_auroc": 0.6398,
-            "regression_auroc": 0.5911,
+            "repair_auroc": 0.6366,
+            "regression_auroc": 0.5852,
             "dev_t": -0.787427,
             "dev_net": {
               "raw": 0.2,
@@ -377,13 +377,13 @@
             "evidence_valid": true
           },
           "ridge": {
-            "oof_spearman": 0.1875,
+            "oof_spearman": 0.186,
             "oof_spearman_ci95": [
-              -0.0662,
-              0.4336
+              -0.0684,
+              0.429
             ],
-            "repair_auroc": 0.6102,
-            "regression_auroc": 0.5956,
+            "repair_auroc": 0.6134,
+            "regression_auroc": 0.5911,
             "dev_t": -1.060131,
             "dev_net": {
               "raw": 0.2,
@@ -484,13 +484,13 @@
         },
         "B2": {
           "logreg3": {
-            "oof_spearman": -0.082,
+            "oof_spearman": -0.0013,
             "oof_spearman_ci95": [
-              -0.3694,
-              0.2056
+              -0.3085,
+              0.3006
             ],
-            "repair_auroc": 0.4348,
-            "regression_auroc": 0.4741,
+            "repair_auroc": 0.4581,
+            "regression_auroc": 0.5378,
             "dev_t": -0.986165,
             "dev_net": {
               "raw": 0.2,
@@ -589,13 +589,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": 0.0795,
+            "oof_spearman": 0.005,
             "oof_spearman_ci95": [
-              -0.1611,
-              0.3091
+              -0.2459,
+              0.2583
             ],
-            "repair_auroc": 0.5512,
-            "regression_auroc": 0.5363,
+            "repair_auroc": 0.4938,
+            "regression_auroc": 0.5111,
             "dev_t": -0.891836,
             "dev_net": {
               "raw": 0.2,
@@ -696,13 +696,13 @@
         },
         "B3": {
           "logreg3": {
-            "oof_spearman": 0.0336,
+            "oof_spearman": -0.1948,
             "oof_spearman_ci95": [
-              -0.2623,
-              0.3246
+              -0.4783,
+              0.1161
             ],
-            "repair_auroc": 0.5357,
-            "regression_auroc": 0.5022,
+            "repair_auroc": 0.4053,
+            "regression_auroc": 0.3822,
             "dev_t": -0.993171,
             "dev_net": {
               "raw": 0.2,
@@ -801,13 +801,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": -0.0761,
+            "oof_spearman": -0.2388,
             "oof_spearman_ci95": [
-              -0.29,
-              0.1388
+              -0.4516,
+              -0.0156
             ],
-            "repair_auroc": 0.4891,
-            "regression_auroc": 0.4296,
+            "repair_auroc": 0.2966,
+            "regression_auroc": 0.437,
             "dev_t": -1.109803,
             "dev_net": {
               "raw": 0.2,
@@ -1048,13 +1048,13 @@
       "arms": {
         "B0": {
           "logreg3": {
-            "oof_spearman": 0.1122,
+            "oof_spearman": 0.1284,
             "oof_spearman_ci95": [
-              -0.2099,
-              0.4139
+              -0.1844,
+              0.4262
             ],
-            "repair_auroc": 0.71,
-            "regression_auroc": 0.2411,
+            "repair_auroc": 0.72,
+            "regression_auroc": 0.2545,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -1153,13 +1153,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": 0.1139,
+            "oof_spearman": 0.1348,
             "oof_spearman_ci95": [
-              -0.2078,
-              0.4289
+              -0.1764,
+              0.4482
             ],
-            "repair_auroc": 0.692,
-            "regression_auroc": 0.2902,
+            "repair_auroc": 0.71,
+            "regression_auroc": 0.2946,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -1260,12 +1260,12 @@
         },
         "B1": {
           "logreg3": {
-            "oof_spearman": 0.037,
+            "oof_spearman": 0.0476,
             "oof_spearman_ci95": [
-              -0.2527,
-              0.3318
+              -0.2431,
+              0.3441
             ],
-            "repair_auroc": 0.628,
+            "repair_auroc": 0.638,
             "regression_auroc": 0.2679,
             "dev_t": null,
             "dev_net": {
@@ -1365,13 +1365,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": 0.0328,
+            "oof_spearman": 0.0441,
             "oof_spearman_ci95": [
-              -0.2774,
-              0.3483
+              -0.2789,
+              0.372
             ],
-            "repair_auroc": 0.624,
-            "regression_auroc": 0.2679,
+            "repair_auroc": 0.64,
+            "regression_auroc": 0.2545,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -1472,13 +1472,13 @@
         },
         "B2": {
           "logreg3": {
-            "oof_spearman": -0.0543,
+            "oof_spearman": 0.0304,
             "oof_spearman_ci95": [
-              -0.3479,
-              0.2525
+              -0.3064,
+              0.3535
             ],
-            "repair_auroc": 0.536,
-            "regression_auroc": 0.2812,
+            "repair_auroc": 0.636,
+            "regression_auroc": 0.2321,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -1577,13 +1577,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": -0.0394,
+            "oof_spearman": 0.0427,
             "oof_spearman_ci95": [
-              -0.3013,
-              0.2401
+              -0.2802,
+              0.368
             ],
-            "repair_auroc": 0.568,
-            "regression_auroc": 0.2366,
+            "repair_auroc": 0.678,
+            "regression_auroc": 0.1562,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -1684,13 +1684,13 @@
         },
         "B3": {
           "logreg3": {
-            "oof_spearman": -0.0533,
+            "oof_spearman": 0.1274,
             "oof_spearman_ci95": [
-              -0.342,
-              0.254
+              -0.187,
+              0.4148
             ],
-            "repair_auroc": 0.528,
-            "regression_auroc": 0.3036,
+            "repair_auroc": 0.728,
+            "regression_auroc": 0.2321,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -1789,13 +1789,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": 0.0864,
+            "oof_spearman": 0.1757,
             "oof_spearman_ci95": [
-              -0.1798,
-              0.3626
+              -0.1116,
+              0.4432
             ],
-            "repair_auroc": 0.632,
-            "regression_auroc": 0.375,
+            "repair_auroc": 0.722,
+            "regression_auroc": 0.3616,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -2131,13 +2131,13 @@
             "evidence_valid": true
           },
           "ridge": {
-            "oof_spearman": 0.1431,
+            "oof_spearman": 0.1363,
             "oof_spearman_ci95": [
-              -0.1349,
-              0.3971
+              -0.1545,
+              0.4105
             ],
-            "repair_auroc": 0.5855,
-            "regression_auroc": 0.6235,
+            "repair_auroc": 0.5782,
+            "regression_auroc": 0.6204,
             "dev_t": 0.196691,
             "dev_net": {
               "raw": 0.0169,
@@ -2222,13 +2222,13 @@
         },
         "B1": {
           "logreg3": {
-            "oof_spearman": -0.2049,
+            "oof_spearman": -0.2071,
             "oof_spearman_ci95": [
-              -0.4487,
-              0.0876
+              -0.4537,
+              0.0854
             ],
             "repair_auroc": 0.2618,
-            "regression_auroc": 0.4198,
+            "regression_auroc": 0.4167,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -2311,13 +2311,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": -0.0314,
+            "oof_spearman": -0.0292,
             "oof_spearman_ci95": [
-              -0.27,
-              0.2083
+              -0.2643,
+              0.2099
             ],
             "repair_auroc": 0.3709,
-            "regression_auroc": 0.5648,
+            "regression_auroc": 0.5679,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -2402,13 +2402,13 @@
         },
         "B2": {
           "logreg3": {
-            "oof_spearman": 0.1141,
+            "oof_spearman": 0.1482,
             "oof_spearman_ci95": [
-              -0.151,
-              0.3647
+              -0.1441,
+              0.4235
             ],
-            "repair_auroc": 0.7418,
-            "regression_auroc": 0.4537,
+            "repair_auroc": 0.7309,
+            "regression_auroc": 0.5093,
             "dev_t": 0.109196,
             "dev_net": {
               "raw": 0.0169,
@@ -2491,13 +2491,13 @@
             "evidence_valid": true
           },
           "ridge": {
-            "oof_spearman": 0.107,
+            "oof_spearman": 0.1256,
             "oof_spearman_ci95": [
-              -0.123,
-              0.3306
+              -0.1575,
+              0.3777
             ],
-            "repair_auroc": 0.7636,
-            "regression_auroc": 0.4259,
+            "repair_auroc": 0.7273,
+            "regression_auroc": 0.4815,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -2582,13 +2582,13 @@
         },
         "B3": {
           "logreg3": {
-            "oof_spearman": 0.1454,
+            "oof_spearman": 0.1998,
             "oof_spearman_ci95": [
-              -0.1354,
-              0.3894
+              -0.0898,
+              0.4683
             ],
-            "repair_auroc": 0.5782,
-            "regression_auroc": 0.6327,
+            "repair_auroc": 0.5855,
+            "regression_auroc": 0.7006,
             "dev_t": 0.696111,
             "dev_net": {
               "raw": 0.0169,
@@ -2671,13 +2671,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": 0.0569,
+            "oof_spearman": 0.0999,
             "oof_spearman_ci95": [
-              -0.157,
-              0.2962
+              -0.1771,
+              0.3619
             ],
-            "repair_auroc": 0.5818,
-            "regression_auroc": 0.5093,
+            "repair_auroc": 0.5927,
+            "regression_auroc": 0.5586,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -2991,13 +2991,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": -0.0942,
+            "oof_spearman": -0.1486,
             "oof_spearman_ci95": [
-              -0.4196,
-              0.2687
+              -0.4769,
+              0.2156
             ],
-            "repair_auroc": 0.1456,
-            "regression_auroc": 0.7716,
+            "repair_auroc": 0.062,
+            "regression_auroc": 0.787,
             "dev_t": 0.058305,
             "dev_net": {
               "raw": 0.0339,
@@ -3082,13 +3082,13 @@
         },
         "B1": {
           "logreg3": {
-            "oof_spearman": 0.2804,
+            "oof_spearman": 0.1846,
             "oof_spearman_ci95": [
-              -0.0544,
-              0.5784
+              -0.1615,
+              0.509
             ],
-            "repair_auroc": 0.8437,
-            "regression_auroc": 0.5216,
+            "repair_auroc": 0.5903,
+            "regression_auroc": 0.6728,
             "dev_t": null,
             "dev_net": {
               "raw": 0.0,
@@ -3171,13 +3171,13 @@
             "evidence_valid": false
           },
           "ridge": {
-            "oof_spearman": 0.174,
+            "oof_spearman": 0.1633,
             "oof_spearman_ci95": [
-              -0.1201,
-              0.4614
+              -0.1506,
+              0.4669
             ],
-            "repair_auroc": 0.4178,
-            "regression_auroc": 0.858,
+            "repair_auroc": 0.3908,
+            "regression_auroc": 0.8735,
             "dev_t": 1.066268,
             "dev_net": {
               "raw": 0.0169,
@@ -3262,13 +3262,13 @@
         },
         "B2": {
           "logreg3": {
-            "oof_spearman": -0.1848,
+            "oof_spearman": -0.0495,
             "oof_spearman_ci95": [
-              -0.5046,
-              0.1974
+              -0.4111,
+              0.3209
             ],
-            "repair_auroc": 0.5391,
-            "regression_auroc": 0.1759,
+            "repair_auroc": 0.6927,
+            "regression_auroc": 0.2006,
             "dev_t": 0.69185,
             "dev_net": {
               "raw": 0.0169,
@@ -3351,13 +3351,13 @@
             "evidence_valid": true
           },
           "ridge": {
-            "oof_spearman": -0.1877,
+            "oof_spearman": -0.048,
             "oof_spearman_ci95": [
-              -0.3997,
-              0.021
+              -0.3251,
+              0.2434
             ],
-            "repair_auroc": 0.3369,
-            "regression_auroc": 0.4074,
+            "repair_auroc": 0.5121,
+            "regression_auroc": 0.4136,
             "dev_t": 0.285561,
             "dev_net": {
               "raw": 0.0339,
@@ -3442,13 +3442,13 @@
         },
         "B3": {
           "logreg3": {
-            "oof_spearman": 0.3665,
+            "oof_spearman": -0.0282,
             "oof_spearman_ci95": [
-              0.0575,
-              0.6674
+              -0.3771,
+              0.318
             ],
-            "repair_auroc": 0.7062,
-            "regression_auroc": 0.8117,
+            "repair_auroc": 0.4636,
+            "regression_auroc": 0.5,
             "dev_t": 0.875016,
             "dev_net": {
               "raw": 0.0339,
@@ -3531,13 +3531,13 @@
             "evidence_valid": true
           },
           "ridge": {
-            "oof_spearman": 0.0801,
+            "oof_spearman": 0.1503,
             "oof_spearman_ci95": [
-              -0.1405,
-              0.2951
+              -0.111,
+              0.4052
             ],
-            "repair_auroc": 0.4447,
-            "regression_auroc": 0.6852,
+            "repair_auroc": 0.4852,
+            "regression_auroc": 0.7438,
             "dev_t": 0.657747,
             "dev_net": {
               "raw": 0.0339,

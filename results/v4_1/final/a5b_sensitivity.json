@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-09T11:38:17.193360+00:00",
-  "repo_commit": "da4f7789581882969b2cf2411816597a73f6ce4b",
+  "created_utc": "2026-12-09T14:59:24.022745+00:00",
+  "repo_commit": "75eb67c3e7b3731924bcfd64e20ec17c232a3359",
   "analysis_script": "scripts/analyze_a5b_sensitivity.py",
   "analysis_type": "post-hoc_exploratory",
   "confirm_inspected": true,
@@ -68,13 +68,13 @@
       },
       "B0": {
         "logreg3": {
-          "oof_spearman": -0.144,
+          "oof_spearman": -0.1483,
           "oof_spearman_ci95": [
-            -0.5452,
-            0.3121
+            -0.5474,
+            0.3112
           ],
           "repair_auroc": 0.5381,
-          "regression_auroc": 0.2375,
+          "regression_auroc": 0.2313,
           "dev_t": 0.303459,
           "dev_net": {
             "raw": 0.0811,
@@ -145,13 +145,13 @@
           "evidence_valid": true
         },
         "ridge": {
-          "oof_spearman": -0.1208,
+          "oof_spearman": -0.161,
           "oof_spearman_ci95": [
-            -0.5128,
-            0.346
+            -0.5611,
+            0.3152
           ],
-          "repair_auroc": 0.5667,
-          "regression_auroc": 0.2313,
+          "repair_auroc": 0.5429,
+          "regression_auroc": 0.2062,
           "dev_t": 0.224211,
           "dev_net": {
             "raw": 0.1081,
@@ -224,13 +224,13 @@
       },
       "B3": {
         "logreg3": {
-          "oof_spearman": -0.1931,
+          "oof_spearman": -0.1489,
           "oof_spearman_ci95": [
-            -0.5769,
-            0.2374
+            -0.5253,
+            0.2812
           ],
-          "repair_auroc": 0.4381,
-          "regression_auroc": 0.3063,
+          "repair_auroc": 0.5286,
+          "regression_auroc": 0.2438,
           "dev_t": 0.4117,
           "dev_net": {
             "raw": 0.1351,
@@ -301,13 +301,13 @@
           "evidence_valid": true
         },
         "ridge": {
-          "oof_spearman": -0.2143,
+          "oof_spearman": -0.1354,
           "oof_spearman_ci95": [
-            -0.6162,
-            0.1998
+            -0.5283,
+            0.2845
           ],
-          "repair_auroc": 0.3714,
-          "regression_auroc": 0.3688,
+          "repair_auroc": 0.4667,
+          "regression_auroc": 0.35,
           "dev_t": 0.264881,
           "dev_net": {
             "raw": 0.0811,
@@ -436,11 +436,11 @@
           "neg": 15,
           "oof_spearman": -0.1374,
           "oof_spearman_ci95": [
-            -0.3961,
-            0.1433
+            -0.3985,
+            0.1458
           ],
-          "auroc_pos": 0.4767,
-          "auroc_neg": 0.3763,
+          "auroc_pos": 0.4752,
+          "auroc_neg": 0.3778,
           "dev_t": -0.151095,
           "dev_net": {
             "raw": 0.2,
@@ -537,13 +537,13 @@
           "status": "ok",
           "pos": 14,
           "neg": 15,
-          "oof_spearman": -0.121,
+          "oof_spearman": -0.035,
           "oof_spearman_ci95": [
-            -0.389,
-            0.1585
+            -0.343,
+            0.2555
           ],
-          "auroc_pos": 0.4255,
-          "auroc_neg": 0.4415,
+          "auroc_pos": 0.3913,
+          "auroc_neg": 0.5644,
           "dev_t": -0.92498,
           "dev_net": {
             "raw": 0.2,
@@ -687,13 +687,13 @@
           "status": "ok",
           "pos": 5,
           "neg": 6,
-          "oof_spearman": 0.1911,
+          "oof_spearman": 0.2002,
           "oof_spearman_ci95": [
-            -0.1007,
-            0.4642
+            -0.0928,
+            0.4741
           ],
           "auroc_pos": 0.5491,
-          "auroc_neg": 0.7191,
+          "auroc_neg": 0.7315,
           "dev_t": null,
           "dev_net": {
             "raw": 0.0,
@@ -774,13 +774,13 @@
           "status": "ok",
           "pos": 5,
           "neg": 6,
-          "oof_spearman": 0.2041,
+          "oof_spearman": 0.1988,
           "oof_spearman_ci95": [
-            -0.0785,
-            0.451
+            -0.0698,
+            0.4514
           ],
-          "auroc_pos": 0.8073,
-          "auroc_neg": 0.5216,
+          "auroc_pos": 0.6727,
+          "auroc_neg": 0.6265,
           "dev_t": 0.146756,
           "dev_net": {
             "raw": 0.0169,
@@ -893,12 +893,12 @@
           "status": "ok",
           "pos": 7,
           "neg": 6,
-          "oof_spearman": -0.1412,
+          "oof_spearman": -0.1015,
           "oof_spearman_ci95": [
-            -0.4543,
-            0.2075
+            -0.4197,
+            0.2562
           ],
-          "auroc_pos": 0.5822,
+          "auroc_pos": 0.6334,
           "auroc_neg": 0.1914,
           "dev_t": 0.035171,
           "dev_net": {
@@ -980,13 +980,13 @@
           "status": "ok",
           "pos": 7,
           "neg": 6,
-          "oof_spearman": -0.0891,
+          "oof_spearman": 0.1385,
           "oof_spearman_ci95": [
-            -0.4265,
-            0.2507
+            -0.1994,
+            0.4743
           ],
-          "auroc_pos": 0.6442,
-          "auroc_neg": 0.1975,
+          "auroc_pos": 0.8005,
+          "auroc_neg": 0.358,
           "dev_t": null,
           "dev_net": {
             "raw": 0.0,
