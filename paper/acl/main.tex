@@ -58,17 +58,17 @@ with Laya and Vela on code defects, financial claims, and reasoning errors. We
 measure how often the second action repairs or breaks the first, whether that
 gain is predictable from the first call, and whether a genetic algorithm, an
 evolution strategy and NSGA-II beat
-fixed one-call/two-call policies or budget-matched random search. Some rows are
-repairable: an oracle with gold labels gains up to 23.3 accuracy points. Net
-gains are sparse and uneven across datasets, and one-call \choice{} matches the
-two-call switch at half cost. Across 120 policy comparisons (31
+fixed one-call/two-call policies or budget-matched random search. A per-row
+oracle gains up to 23.3 accuracy points on the training pool, but net gains are
+sparse and uneven across datasets, and one-call \choice{} matches the two-call
+switch at half cost. Across 120 policy comparisons (31
 inferential tests), none
 shows a detectable macro-F1 gain; the only corrected difference is a cost-adjusted
 penalty, half from extra calls. A first-call predictor has weak
 cross-validated rank correlation, and lexical and hidden-state features add no
-reliable increment. Recalibration lowers calibration error but cannot supply the
-missing signal. The lesson: measure net complementarity and
-whether the second action's value is predictable before building a router.
+reliable increment. Recalibration lowers calibration error in most cells but cannot supply the
+missing signal. These results argue for validating net complementarity and utility
+predictability before deployment.
 \end{abstract}
 
 \input{sec_intro}

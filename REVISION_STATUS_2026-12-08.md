@@ -82,15 +82,15 @@
 | 1 | 摘要太难懂、动机不清 | ✅ 解决 | 摘要 222 词重写，黑话删了 |
 | 2 | `14 of the 60 NOUL errors` 错 | ✅ 解决 | 改成 14/27、15/33、14/60、15/60、−1/−1.7pp |
 | 3 | 创新性不如 cascades / learning-to-defer | ✅ 解决 | Related Work 明确“前人已说明会失效”，贡献改成测量/分解 |
-| 4 | GA/ES/NSGA-II 细节不足 | ⚠️ 部分解决 | 表里补了参数，但 **NSGA-II 的 population 写错**（见下） |
-| 5 | 24 预算太小、应做简单确定性搜索 | ⚠️ 部分解决 | 22 点网格 + 1,831 精确枚举已做；但 24 的理由、96 未跑要写清 |
+| 4 | GA/ES/NSGA-II 细节不足 | ✅ 解决 | 表 1 补齐 population/初始化/选择/交叉/变异/停止；seeds 与 population 分开 |
+| 5 | 24 预算太小、应做简单确定性搜索 | ✅ 解决 | 22 点网格 + 1,831 精确枚举；24=22+2、exact 覆盖该类、48 探针已写明 |
 | 6 | oracle/headroom 不直观 | ✅ 解决 | 表注 + 正文解释“上界、不可部署” |
-| 7 | 特征只有单一概率 | ⚠️ 部分解决 | 加了 5 个文本长度特征；没做隐层/模型/task 特征，论文要说明范围 |
+| 7 | 特征只有单一概率 | ⚠️ 部分解决 | B1/B2/B3 + 双头已做；唯一正区间 exact p=0.125，B5 0/3，仍属探索性 |
 | 8 | 缺 CHOICE-only 单调用基线 | ✅ 解决 | Method 说明 CHOICE 不依赖 NOUL；A1 是 1 call/row |
 | 9 | 参考文献字号偏小 | ✅ 解决 | 显式 `\footnotesize` 删了；现在是 ACL 模板默认 10pt（不是正文 11pt） |
-| 10 | confirm/命名/Infinity/NSGA 目标/A4-A7-A8 | ✅ 解决 | 都已写清；中文版 `selection_dev=search_dev` 还可补一句 |
+| 10 | confirm/命名/Infinity/NSGA 目标/A4-A7-A8 | ✅ 解决 | 都已写清；deadline 与 not_run 状态已同步 |
 
-**总结：7 条解决，3 条部分解决（4、5、7）。**
+**总结：9 条解决，1 条部分解决（7），0 条未解决；第 7 条不要写成 SOLVED。**
 
 ---
 
@@ -259,6 +259,6 @@
 6. **表格与图**：Table 4 增加 `Fixed switch` 行，caption 写明两次调用、每单元 1,831 个候选；Method 引用 Figure 1；删除与正文重复的 ProcessBench 表（数字保留在正文）。
 7. **C13 回应文件**：参考文献字号改为“ACL 模板默认 10pt，正文 11pt”；正文页数改为“已验证 8 页”；区分送审稿基线 `9076e5d`、实验协议基线 `9c010898` 与当前快照。
 8. **状态文件**：`REVISION_TASKS.md`、`STATUS.md` 已同步；英文 appendix 的旧 locked-test 句子已改。
-9. **A5-B 特征增量实验**：新增结构/词汇、16 维 LSA、两个模型的输入隐状态 PCA、精确组符号翻转、Laya 截断重拟合与 B5 双头；24 个事后比较中 17 个退化/仅切换，七个非退化（两个涉及全切换臂）中唯一准确率相关区间为描述性（FinDVer/Laya B2 LSA，3/16 组，精确 p=0.125）；Laya 去截断重拟合（37/37/32）仍为零（p=0.34）；B5 在 CodeXGLUE/Vela 不可识别，其余无增量。第 7 条应记为 ADDRESSED/PARTIAL，而非 SOLVED。
+9. **A5-B 特征增量实验**：新增结构/词汇、16 维 LSA、两个模型的输入隐状态 PCA、精确组符号翻转、Laya 截断重拟合与 B5 双头；24 个事后比较中 17 个退化/仅切换，七个非退化（两个涉及全切换臂）中唯一准确率相关区间为描述性（FinDVer/Laya B2 LSA，3/16 组，精确 p=0.125）；Laya 去截断重拟合（37/37/32）仍跨零（p=0.34）；B5 在 CodeXGLUE/Vela 不可识别，其余无增量。第 7 条应记为 ADDRESSED/PARTIAL，而非 SOLVED。
 
 仍剩余的唯一投稿动作：**D2，作者本人在 OpenReview 提交**（截止 2026-12-15 AoE）。第 7 条保持 **ADDRESSED / PARTIAL**，不要写成 SOLVED；原因是唯一准确率相关正区间 exact p=0.125、B5 0/3 通过验收、Laya 私有接口/截断。

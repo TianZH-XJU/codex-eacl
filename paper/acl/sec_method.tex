@@ -33,7 +33,7 @@ $\ell,h\in[0,1]$ and $u\in\{0,1\}$:
 \[
 \pi_{g}(x)=
 \begin{cases}
-\choice(x), & u=1,\ \ell\le p(x)\le h,\\
+\choice(x), & u=1,\ \ell\le p\le h,\\
 \noul(x), & \text{otherwise}.
 \end{cases}
 \]
@@ -64,10 +64,9 @@ row is forced to answer and counted incorrect rather than silently dropped. We r
 accuracy (accuracy on answered rows).
 
 Fitness combines task quality with the cost of the second call:
-\begin{equation}
+\[
 J(g)=Q(g)-\lambda\,C(g),
-\label{eq:fitness}
-\end{equation}
+\]
 where $Q$ is macro-F1 on the binary tasks and step accuracy on ProcessBench,
 $C(g)$ is the mean number of model calls per row minus one, and $\lambda=0.05$
 is fixed before search. Macro-F1 is primary because both binary datasets are
@@ -86,9 +85,8 @@ distance, crossover 0.8 and mutation 0.2. At the main budget of 24 unique genome
 evaluations, the GA's three requested generations yield two effective
 generations; the ES stops on budget exhaustion or 50 generations, and NSGA-II
 runs at most three generations, with the budget possibly truncating the last. Seeds 17, 23
-and 41 are independent repeats, and a five-seed extension adds 59 and 73; they
-are not the population. NSGA-II's binary objective is accuracy and negative call
-cost rather than macro-F1 and cost, so we keep its intervals separate. A probe
+and 41 are independent repeats, and a five-seed extension adds 59 and 73. NSGA-II's binary objective is accuracy and negative call
+cost rather than macro-F1 and cost, so its intervals are reported separately. A probe
 raises the CodeXGLUE budget for Vela to 48; random search uses the same budget
 and cache. Table~\ref{tab:algorithms} lists the settings.
 

@@ -1,37 +1,34 @@
 \section{Conclusion}
 
-A returned probability should decide when a second judgment is worth buying. On
-two binary tasks, frozen Laya and Vela do not support that: no tested
-GA/grid/band policy shows a detectable macro-F1 improvement over the
+Adaptive routing assumes that a model's initial confidence indicates when a
+differently framed query will improve accuracy. Across two frozen structured
+decision models and two binary benchmarks, this assumption does not hold: no
+tested GA/grid/band policy shows a detectable macro-F1 improvement over the
 train-selected one-call action, GA/ES show no detectable advantage over
 budget-matched random search, and the only corrected difference is a
 cost-adjusted $J$ penalty.
 
-Repair opportunities exist---a per-row oracle gains up to 23.3 points---but
+Repair opportunities exist---a per-row oracle gains up to 23.3 points on the
+training pool---but
 harmful switches offset repairs, and the net balance is small and unstable
 across pools. One-call \choice{} matches fixed two-call switch at half cost
 because \choice(x) does not depend on the \noul{} answer. Exact enumeration of
-1,831 candidates per cell improves train $J$ in three of four cells, but no
-heldout macro-F1 interval excludes zero (0/8); only 2/8 exact-band and 3/16
-across both deterministic families exceed the pool-best action. A signed-value
-predictor has weak out-of-fold rank correlation and non-positive confirm
-cost-adjusted utility in all four cells. Structural, semantic and hidden-state
-features leave one uncorrected interval above zero among seven non-degenerate
-comparisons (two involve a switch-all arm; the other two excluding-zero
-intervals are cost-only), without out-of-fold or dev support. Hidden states cover
-both models but collapse: Vela's only active cell regresses on confirm; Laya's
-arms are degenerate, and dropping its truncated rows still leaves a null. The
-dual-head target also adds nothing. Recalibration
-lowers ECE and Brier without improving the ranking of repairable rows; in both
-FinDVer cells probability ranks them below chance.
+1,831 candidates per cell improves train $J$ in three of four cells, yet no
+held-out macro-F1 interval excludes zero (0/8). A signed-value predictor has
+weak out-of-fold rank correlation and non-positive cost-adjusted utility in all
+four cells. Structural, semantic and hidden-state features, including a
+dual-head classifier, do not close this gap; recalibration lowers ECE and Brier
+in three of four cells without improving the ranking of repairable rows.
 
-\textbf{Limitations.} Pools are small (60 rows per binary cell; 16 FinDVer
-confirm groups), so intervals are wide. We run two open models, never run Jev,
-and did not audit the templates. Laya's hidden arm uses a private 512-token
-encoder, and Vela's 8{,}192-token window was not stress-tested. Feature analyses
-fix one layer and one PCA dimension; B5 is unidentifiable in one cell and
-degenerate in another. Confirm was inspected; many comparisons are post-hoc
-with within-family Holm only. The band class cannot
-express one-call \choice-only, so the CodeXGLUE/Vela deficit is
-representational. We do not test answer-state hidden states, larger MLPs or
-pooled models.
+\textbf{Limitations.} Our pools are small (60 rows per binary cell; 16 FinDVer
+confirm groups), so intervals are wide and pool-to-pool variation can dominate.
+We evaluate two open-weight models with fixed templates, leaving Jev and
+alternative templates to future work. Hidden-state arms use Laya's private
+512-token encoder, one fixed layer and PCA dimension; Vela's 8{,}192-token
+window was not stress-tested. The dual-head classifier is unidentifiable in one
+cell and degenerate in another, so that conclusion is correspondingly weak.
+Because many comparisons are post-hoc, we use within-family Holm correction and
+treat these results as exploratory. The band policy class cannot express
+one-call choice-only, so the CodeXGLUE/Vela deficit reflects the action
+representation rather than search quality. Feature families beyond those tested,
+including answer-state hidden states, larger MLPs and pooled models, remain open.

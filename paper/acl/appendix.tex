@@ -12,7 +12,7 @@ here.
 
 \textbf{Native single-action baselines.} Table~\ref{tab:native} reports the
 accuracy and mean per-call latency of the two native actions on the
-\texttt{search\_dev} pools. These numbers define the fixed policies that every
+dev pools. These numbers define the fixed policies that every
 searched policy is compared against. The two representations have similar
 per-call cost, which is why the fitness function uses call count rather than a
 model-specific latency term. Peak resident memory is included to document the
@@ -55,7 +55,7 @@ $p\in[0.4,0.8]$, where a confidence cascade is least likely to switch.}
 \textbf{Calibration details.} Table~\ref{tab:calibration} reports calibration
 and its relation to routing; Figure~\ref{fig:calibration} plots reliability
 diagrams on confirm for the four binary cells, before and after temperature
-scaling. The scaling parameters are fitted on \texttt{search\_train} and applied
+scaling. The scaling parameters are fitted on train and applied
 unchanged to confirm. Because temperature scaling is monotone, it changes the
 numerical probabilities but not the ordering of rows, and therefore not the set
 of band policies available to the router.

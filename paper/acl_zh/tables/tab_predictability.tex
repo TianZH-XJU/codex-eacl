@@ -4,9 +4,9 @@
 \caption{有符号增量效用预测。目标为
 $\Delta_i=\mathbf{1}[\textsc{Choice}_i\text{ 正确}]-
 \mathbf{1}[\textsc{Noul}_i\text{ 正确}]\in\{-1,0,+1\}$。折外 $\rho$ 是
-\texttt{search\_train} 上分组感知三折交叉验证中预测与真实 $\Delta$ 的
-Spearman 相关；阈值在 \texttt{search\_dev} 上按成本调整效用选择，冻结后用
-于 \texttt{confirm}。原始净值为平均 $\Delta$；成本调整净值为原始净值减去
+train 上分组感知三折交叉验证中预测与真实 $\Delta$ 的
+Spearman 相关；阈值在 dev 上按成本调整效用选择，冻结后用
+于 confirm。原始净值为平均 $\Delta$；成本调整净值为原始净值减去
 每次切换 $\lambda=0.05$；单位为百分点，区间为 95\% 分组自助法。最后一列为
 confirm 行中的切换数。}
 \label{tab:predictability}

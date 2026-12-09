@@ -1,14 +1,14 @@
 \begin{table}[t]
 \centering
-\scriptsize
+\footnotesize
 \caption{Confirm macro-F1 / mean calls per row. Noul and Choice cost one
 call; fixed switch pays Noul then Choice and costs two. C=CodeXGLUE, F=FinDVer,
 L=Laya, V=Vela. GA, grid-22 and exact band are selected on
-\texttt{search\_train}; grid-22 is budget-matched and the exact band enumerates
+train; grid-22 is budget-matched and the exact band enumerates
 1,831 candidates per cell (not budget-matched). GA seeds are listed below.
 Oracle diagnostics are omitted.}
 \label{tab:revision-search}
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Strategy & C-L & C-V & F-L & F-V \\
@@ -20,7 +20,7 @@ GA & 0.549/1.00 & 0.524/2.00 & 0.537/1.27 & 0.617/1.00 \\
 Grid-22 & 0.596/1.18 & 0.524/2.00 & 0.588/1.32 & 0.617/1.00 \\
 Exact & 0.549/1.00 & 0.524/1.98 & 0.516/1.09 & 0.636/1.02 \\
 \midrule
-\multicolumn{5}{@{}l}{\scriptsize GA train-$J$-best seeds: C-L 59, C-V 23, F-L 73, F-V 73.} \\
+\multicolumn{5}{@{}l}{\footnotesize GA train-$J$-best seeds: C-L 59, C-V 23, F-L 73, F-V 73.} \\
 \bottomrule
 \end{tabular}
 \end{table}

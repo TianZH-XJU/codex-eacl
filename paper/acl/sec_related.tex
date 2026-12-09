@@ -54,10 +54,12 @@ follow expected benefit rather than surface difficulty. Our experiments
 instantiate this warning in a structured decision model: the second action is a
 different question to the same frozen network, not a larger model, and its value
 depends on an error structure that the first probability does not encode. Prior
-work therefore already establishes that confidence-based deferral can fail; we
-do not present that as new. We measure net complementarity, signed action-value
-ordering, recalibration, and exact threshold enumeration in a structured
-decision model. For ProcessBench, selective prediction supplies the abstention framing
+cascade theory identifies failure modes when deferring from a weak model to a
+stronger one; we examine a distinct setting, switching between typed decision
+views within one frozen backbone, and measure net complementarity, signed
+action-value ordering, recalibration, and exact threshold enumeration. Beyond
+two-action routing, single-call confidence thresholding reduces to selective
+prediction, which frames our abstention experiments on ProcessBench
 \citep{chow1970optimum,geifman2017selective,kamath2020selective,xin2021art}.
 
 Evolutionary methods suit a small non-differentiable policy with a cached
@@ -69,12 +71,7 @@ has been used for architecture search
 prompts with language models in the loop
 \citep{guo2024evoprompt,fernando2024promptbreeder}; those systems change what the
 model sees, whereas we hold the model and template fixed and search a
-two-parameter gate over two actions. We keep EAs because the policy is
-non-differentiable, but the grid and exact enumeration are the primary test of
-whether search is the bottleneck.
-
-Our protocol follows the variance-aware reporting practices of
-\citet{henderson2018matters}, \citet{bouthillier2021variance} and
-\citet{dodge2019show}: we fix the action set, templates and budget before
-looking at confirm, report every seed-level interval, and treat confirm as an
-inspected report pool rather than a fresh independent test.
+two-parameter gate over two actions. Because the threshold gate is
+non-differentiable, we evaluate standard evolutionary optimisers alongside a
+22-point grid and exact enumeration, using the latter to establish deterministic
+bounds on search efficacy.

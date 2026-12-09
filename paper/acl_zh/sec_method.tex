@@ -50,14 +50,13 @@
 被支持，以及应标为 \texttt{supported} 还是 \texttt{not supported}。级联
 总是先支付 \noul{}，只有当门打开时才支付 \choice{}。策略是基因组
 $g_{\mathrm{cas}}=(\ell,h,u)$，其中 $\ell,h\in[0,1]$，$u\in\{0,1\}$：
-\begin{equation}
+\[
 \pi_{g}(x)=
 \begin{cases}
-\choice(x), & u=1\!\land\!\ell\le p(x)\le h,\\
+\choice(x), & u=1,\ \ell\le p\le h,\\
 \noul(x), & \text{否则}.
 \end{cases}
-\label{eq:cascade}
-\end{equation}
+\]
 门使用正类概率而不是对称置信度，因为 \noul{} 问题有一个指定的真标签。
 基因组修复会把 $\ell$ 与 $h$ 裁剪到 $[0,1]$，在 $\ell>h$ 时交换二者，并把
 $u$ 映射到 $\{0,1\}$。两个固定策略是特例：$u=0$ 是仅 \noul{}；
@@ -69,31 +68,29 @@ ProcessBench 的动作空间不同。模型返回候选步骤的排序列表，�
 top-1 步骤回答还是弃权。基因组 $g_{\mathrm{abs}}=(t,v,m)$，其中
 $t,m\in[0,1]$，$v\in\{0,1\}$，使用 top-1 概率 $s_1(x)$ 与 top-1/top-2
 间隔 $\Delta(x)$：
-\begin{equation}
+\[
 \mathrm{abstain}(x)=
 \begin{cases}
 \text{真}, & s_1(x)<t,\\
-\text{真}, & v=1\,\land\,\Delta(x)<m,\\
+\text{真}, & v=1,\ \Delta(x)<m,\\
 \text{假}, & \text{否则}.
 \end{cases}
-\label{eq:abstain}
-\end{equation}
+\]
 当所需置信度字段缺失时，评估器按失败关闭处理：该行被强制回答，并计为错误，
 而不是被悄悄丢弃。我们报告覆盖率（被回答行的比例）与选择性准确率（被回答
-行上的准确率）。两个基因组从不共享动作集或成本模型，因此我们从不合并它们
-的准确率数字。
+行上的准确率）。两个基因组使用不同的动作集与成本模型，因此准确率数字
+分别报告。
 
 适应度把任务质量与第二次调用的成本结合起来：
-\begin{equation}
+\[
 J(g)=Q(g)-\lambda\,C(g),
-\label{eq:fitness}
-\end{equation}
+\]
 其中 $Q$ 在二元任务上是 macro-F1，在 ProcessBench 上是步骤准确率；$C(g)$
 是每行模型调用均值减一；$\lambda=0.05$ 在搜索前固定。Macro-F1 作为主指标，
 因为两个二元数据集都类别不平衡；准确率同时报告。第一次 \noul{} 调用计入
 每个策略，包括仅 \noul{}，因此成本项隔离的是增量调用，而不是总推理账单。
 模型输出只生成一次，并从不可变 JSON 缓存回放，这使候选评估确定且廉价。
-我们测量原生动作的端到端延迟，但不为每个搜索出的策略声称延迟。
+我们测量原生动作的端到端延迟；搜索策略按调用次数计成本。
 
 GA 使用种群 8、锦标赛选择大小 3、均匀交叉 0.8、每个基因变异 0.2（端点
 高斯 $\sigma=0.1$，$u$ 位翻转）和一个精英。ES 是 $(\mu+\lambda)$，$\mu=4$、

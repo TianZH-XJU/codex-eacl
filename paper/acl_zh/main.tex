@@ -19,6 +19,9 @@
 \setlength{\emergencystretch}{2em}
 \setlength{\textfloatsep}{10pt plus 3pt minus 3pt}
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 \newcommand{\noul}{\textsc{Noul}}
 \newcommand{\choice}{\textsc{Choice}}
@@ -42,13 +45,14 @@
 主张和推理错误定位三个任务上，用 Laya 与 Vela 检验这一假设。我们测量第二个
 动作修复或破坏第一个答案的频率、该增量能否从第一次调用预测，以及遗传算法
 （GA）、进化策略（ES）和 NSGA-II 是否优于固定的一次/两次调用策略或预算匹配
-随机搜索。部分样本可修复：带 gold 的 oracle 最多提升 23.3 个准确率点。净收益
-稀疏且跨数据集不均；一次调用 \choice{} 以一半成本匹配两次调用切换。在两个
+随机搜索。在训练池上，带 gold 的逐行 oracle 最多提升 23.3 个准确率点，但净收益稀疏且
+跨数据集不均；一次调用 \choice{} 以一半成本匹配两次调用切换。在两个
 二元任务上的 120 条策略比较记录（31 项推断性检验；另有 12 条特征比较，共
 132 条）中，没有策略显示可检测的 macro-F1 提升；唯一经多重比较校正后仍存在
 的差异是成本调整后的惩罚，其中约一半来自额外调用。第一次调用的预测器交叉验证排序相关性很弱，
 词汇与两个模型的隐状态特征也没有可靠增量。重校准在多数单元降低校准误差，但不能
-提供缺失的信号。启示：在建路由器前先测净互补性与第二动作价值的可预测性。
+提供缺失的信号。这些结果表明，部署自适应路由器前应验证净动作互补性与
+效用可预测性。
 \end{abstract}
 
 \input{sec_intro}

@@ -26,6 +26,7 @@ CELL_TEX = {
     "findver_laya": "FinDVer (Laya)",
     "findver_vela": "FinDVer (Vela)",
 }
+CELL_SHORT = {"code_laya": "C-L", "code_vela": "C-V", "findver_laya": "F-L", "findver_vela": "F-V"}
 TASK_TEX = {"code": "CodeXGLUE", "findver": "FinDVer", "math": "ProcessBench"}
 
 
@@ -117,7 +118,7 @@ def tab_native() -> None:
 \centering
 \small
 \caption{Native single-action baselines on the selection pools
-(\texttt{search\_dev}, seed 17; CodeXGLUE/ProcessBench 60 rows, FinDVer 59).
+(dev, seed 17; CodeXGLUE/ProcessBench 60 rows, FinDVer 59).
 Latency is the per-call mean on the local CPU
 and is reported only to show that the two representations cost roughly the
 same; it is not used in the fitness function.}
@@ -197,28 +198,32 @@ def tab_predictability() -> None:
         m = c["models"][champ]
         cand = c["candidates"][champ]
         conf = cand["confirm_net"]
+        def num(x, nd):
+            s = f"{x:+.{nd}f}"
+            return s.replace("-", "$-$", 1)
         rows.append(
-            f"{CELL_TEX[cell]} & {m['oof_spearman']:+.2f} & "
-            f"{f3(m['oof_auroc_repair'])} & {conf['raw_pp']:+.1f} & "
-            f"{conf['cost_pp']:+.1f} & {conf['n_switched']}/{c['n_confirm']} \\\\"
+            f"{CELL_SHORT[cell]} & {num(m['oof_spearman'], 2)} & "
+            f"{f3(m['oof_auroc_repair'])} & {num(conf['raw_pp'], 1)} & "
+            f"{num(conf['cost_pp'], 1)} & {conf['n_switched']}/{c['n_confirm']} \\\\"
         )
     body = (
         r"""\begin{table}[t]
 \centering
-\scriptsize
+\footnotesize
 \caption{Signed incremental-utility prediction. Target
 $\Delta_i=\mathbf{1}[\textsc{Choice}_i\text{ correct}]-
 \mathbf{1}[\textsc{Noul}_i\text{ correct}]\in\{-1,0,+1\}$. OOF $\rho$ uses
-group-aware three-fold CV on \texttt{search\_train}; the threshold is selected
-on \texttt{search\_dev} by cost-adjusted utility. Raw net is mean $\Delta$;
+group-aware three-fold CV on train; the threshold is selected
+on dev by cost-adjusted utility. Raw net is mean $\Delta$;
 cost-adjusted net subtracts $\lambda=0.05$ per switch; key 95\% CIs are in the
-text. Last column: switches/rows. A later exploratory sweep (structural, LSA,
+text. Last column: switches/rows. C=CodeXGLUE, F=FinDVer, L=Laya, V=Vela. A
+later exploratory sweep (structural, LSA,
 hidden states for both models) is reported in the text; among seven
 non-degenerate comparisons one uncorrected interval excludes zero.}
 \label{tab:predictability}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Cell & OOF $\rho$ & Repair & Raw (pp) & Cost (pp) & Sw. \\
+Cell & $\rho$ & Repair & Raw & Cost & Sw. \\
 \midrule
 """
         + "\n".join(rows)
@@ -287,7 +292,7 @@ def tab_processbench() -> None:
 \small
 \caption{ProcessBench selective prediction on confirm. Selective accuracy at
 full, 50\% and 25\% target coverage; parentheses show achieved coverage.
-Thresholds are selected on \texttt{selection\_dev}; AURC lower is better.}
+Thresholds are selected on dev; AURC lower is better.}
 \label{tab:processbench}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -325,7 +330,7 @@ def zh_processbench() -> None:
 \small
 \caption{ProcessBench 在 confirm 上的选择性预测。各列为全覆盖、50\% 目标覆盖与
 25\% 目标覆盖下的选择性准确率；括号内为实际 confirm 覆盖率。阈值在
-\texttt{selection\_dev} 上选择并冻结。AURC 为风险—覆盖曲线下面积（越低越好）。}
+dev 上选择并冻结。AURC 为风险—覆盖曲线下面积（越低越好）。}
 \label{tab:processbench}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -370,9 +375,9 @@ def zh_predictability() -> None:
 \caption{有符号增量效用预测。目标为
 $\Delta_i=\mathbf{1}[\textsc{Choice}_i\text{ 正确}]-
 \mathbf{1}[\textsc{Noul}_i\text{ 正确}]\in\{-1,0,+1\}$。折外 $\rho$ 是
-\texttt{search\_train} 上分组感知三折交叉验证中预测与真实 $\Delta$ 的
-Spearman 相关；阈值在 \texttt{search\_dev} 上按成本调整效用选择，冻结后用
-于 \texttt{confirm}。原始净值为平均 $\Delta$；成本调整净值为原始净值减去
+train 上分组感知三折交叉验证中预测与真实 $\Delta$ 的
+Spearman 相关；阈值在 dev 上按成本调整效用选择，冻结后用
+于 confirm。原始净值为平均 $\Delta$；成本调整净值为原始净值减去
 每次切换 $\lambda=0.05$；单位为百分点，区间为 95\% 分组自助法。最后一列为
 confirm 行中的切换数。}
 \label{tab:predictability}
@@ -418,11 +423,11 @@ def tab_calibration() -> None:
 \centering
 \small
 \caption{Calibration on \texttt{confirm} and its relation to routing.
-Temperature $T$ is fitted on \texttt{search\_train}; ECE uses 15 equal-width
+Temperature $T$ is fitted on train; ECE uses 15 equal-width
 bins. Gold AUROC is the probability's ability to rank current-action
 correctness; repair AUROC is its ability to rank rows that the second action
 would fix. The last two columns are the net repair of a band policy selected
-on \texttt{search\_dev} with raw and temperature-scaled probabilities.}
+on dev with raw and temperature-scaled probabilities.}
 \label{tab:calibration}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
@@ -618,15 +623,15 @@ def tab_revision_search() -> None:
     body = (
         r"""\begin{table}[t]
 \centering
-\scriptsize
+\footnotesize
 \caption{Confirm macro-F1 / mean calls per row. Noul and Choice cost one
 call; fixed switch pays Noul then Choice and costs two. C=CodeXGLUE, F=FinDVer,
 L=Laya, V=Vela. GA, grid-22 and exact band are selected on
-\texttt{search\_train}; grid-22 is budget-matched and the exact band enumerates
+train; grid-22 is budget-matched and the exact band enumerates
 1,831 candidates per cell (not budget-matched). GA seeds are listed below.
 Oracle diagnostics are omitted.}
 \label{tab:revision-search}
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Strategy & C-L & C-V & F-L & F-V \\
@@ -635,7 +640,7 @@ Strategy & C-L & C-V & F-L & F-V \\
         + "\n".join(f"{name} & " + " & ".join(vals) + r" \\" for name, vals in rows.items())
         + r"""
 \midrule
-\multicolumn{5}{@{}l}{\scriptsize GA train-$J$-best seeds: C-L """ + str(seeds[0]) + r""", C-V """ + str(seeds[1]) + r""", F-L """ + str(seeds[2]) + r""", F-V """ + str(seeds[3]) + r""".} \\
+\multicolumn{5}{@{}l}{\footnotesize GA train-$J$-best seeds: C-L """ + str(seeds[0]) + r""", C-V """ + str(seeds[1]) + r""", F-L """ + str(seeds[2]) + r""", F-V """ + str(seeds[3]) + r""".} \\
 \bottomrule
 \end{tabular}
 \end{table}

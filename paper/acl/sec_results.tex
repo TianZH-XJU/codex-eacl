@@ -7,7 +7,7 @@ Table~\ref{tab:complementarity} answers the first question at row level. Gross
 complementarity (repairs before subtracting harmful switches) is not scarce. On CodeXGLUE with Laya, \choice{} repairs 14 of
 60 rows (23.3\%; 14 of the 27 \noul{} errors), and the per-row oracle reaches
 0.783 accuracy against 0.550 for the better fixed action, a headroom of 0.233.
-The same cell shows why headroom is a poor promise: \choice{} breaks 15 rows
+The same cell shows why headroom overstates deployable gain: \choice{} breaks 15 rows
 (25.0\%; 15 of the 33 correct \noul{} answers), so the net loss on the training
 pool is 1 row ($-1.7$ accuracy points) and the training net-repair interval
 spans zero.
@@ -16,7 +16,7 @@ The other three binary cells have smaller gross opportunities (headroom
 training pool never produces a net repair distinguishable from zero.
 
 Held-out pools do not turn the gross opportunity into a stable net gain.
-Laya on CodeXGLUE gains 20.0 points on \texttt{selection\_dev}
+Laya on CodeXGLUE gains 20.0 points on dev
 ($[+1.7,+38.3]$), but the same frozen direction gains only 1.7 points on confirm
 ($[-18.3,+20.0]$). That gap is pool variability, not a routing effect: the
 direction was fixed on train, and dev is the first held-out pool. FinDVer with Laya is the
@@ -33,8 +33,8 @@ on confirm ($-2.3$ points). Complementarity exists in the action set, but it is
 sparse, metric-dependent and pool-dependent, and every fixed-action macro-F1
 interval covers zero.
 
-The location of repairs matters: they concentrate around $p\in[0.4,0.8]$ and are
-near zero in the lowest band. This is the opposite of a confidence cascade,
+Repairs concentrate around $p\in[0.4,0.8]$ and are near zero in the lowest band,
+the opposite of a confidence cascade,
 which switches when the model is uncertain, whereas \choice{} repairs rows where
 \noul{} was confident and wrong. Recalibration is monotone and cannot move
 repairable rows into the low-confidence tail.
@@ -57,33 +57,34 @@ always-switch baseline is $+1.7$, $0.0$, $+13.6$ and $-2.3$, so the predictor
 forgoes the $+13.6$ gain on FinDVer with Laya. A repair-label predictor reaches
 0.92 repair AUROC but also fails on confirm.
 
-Adding features to the probability score yields no reliable increment. The
-length-feature arm gives a nominal $+2.61$ $[0.0,+7.50]$ (one net row plus saved
-calls), then $+2.17$ $[-8.33,+12.17]$; none survives Holm, and the only
-excluding-zero interval is negative and cost-only ($-2.27$ $[-3.19,-1.25]$). A
-second sweep adds structural counts (B1), 16-d LSA (B2) and input-only hidden
-states (B3) for both models: 17 of 24 post-hoc comparisons are degenerate or
-switch-only. Of seven non-degenerate comparisons (two switch every row), one
-accuracy-bearing interval excludes zero: FinDVer/Laya B2 logistic, $+6.48$
-$[+0.09,+12.89]$, 3 repairs in 3/16 groups, below the two-call $+8.64$ baseline.
-It is descriptive: one-sided exact group sign-flip $p=0.125$, the floor with
-three contributing groups, and behind B0 on dev ($+1.36$ vs $+1.53$). Laya's
-private arm truncates 74/180 and 112/163 rows; its untruncated refit (37/37/32)
-switches 6/32 but does not establish a reliable increment ($+6.88$
-$[-8.28,+22.34]$, $p=0.34$), and CodeXGLUE/Vela B3 never switches. B3 logistic
-loses $4.8$ on FinDVer/Vela confirm (fold-local OOF $-0.03$). The dual head is
-unidentifiable for CodeXGLUE/Vela (4 negatives), degenerate for CodeXGLUE/Laya;
-0/3 cells met all four criteria ($+2.05$, $p=0.5$; $+1.14$ cost-only, $p=1$). We
-claim no reliable increment beyond that baseline, not that features are useless.
+Adding features to the probability score does not produce a reliable increment.
+A length-feature arm is nominal ($+2.61$, then $+2.17$); neither survives Holm,
+and the only excluding-zero interval is negative and cost-only
+($-2.27$ $[-3.19,-1.25]$).
+
+The second sweep is mostly degenerate: 17 of 24 post-hoc comparisons are
+degenerate or switch-only. The single accuracy-bearing increment is FinDVer/Laya
+with LSA logistic, $+6.48$ $[+0.09,+12.89]$ over the probability-only arm,
+resting on 3/16 groups with one-sided exact $p=0.125$. Its confirm policy net
+($6.25$) remains below the two-call $+8.64$ baseline, and its dev net ($1.36$)
+trails the probability-only baseline ($1.53$).
+
+Hidden-state and dual-head arms do not close the gap. Laya's private encoder
+truncates 74/180 CodeXGLUE rows and 112/163 FinDVer rows. On CodeXGLUE/Laya,
+removing truncated rows still leaves an interval spanning zero ($+6.88$
+$[-8.28,+22.34]$, $p=0.34$); on FinDVer/Laya, the hidden-state arm never
+switches. The dual-head classifier shows no reliable increment in any of the 3
+identifiable cells (0/3).
 
 Calibration is a control. Raw probabilities are poorly calibrated on confirm
 (ECE 0.090--0.290; Brier 0.218--0.287). Temperature scaling, fitted on train,
 reduces ECE in three of four cells (to 0.045--0.141; FinDVer/Vela rises to
 0.169) and Brier in three of four, but leaves the band class unchanged. Selected
-policies still move: raw net repairs are $-5.0$, $0.0$, $+2.3$, $-2.3$; scaled
-ones $-1.7$, $+1.7$, $0.0$, $0.0$, consistent with threshold noise.
-Raw-probability repair AUROC is 0.791, 0.444, 0.336, 0.095; in the last two
-cells probability ranks repairable rows \emph{below} chance.
+policies still move: raw net repairs are $-5.0$, $0.0$, $+2.3$, $-2.3$
+(CodeXGLUE/Laya, CodeXGLUE/Vela, FinDVer/Laya, FinDVer/Vela); scaled ones are
+$-1.7$, $+1.7$, $0.0$, $0.0$, consistent with threshold noise.
+Raw-probability repair AUROC is 0.791, 0.444, 0.336, 0.095 in the same order;
+the two FinDVer cells rank repairable rows \emph{below} chance.
 
 The third question is whether search converts the available signal into a
 deployable policy. We compare one-call \noul-only and \choice-only, the two-call
@@ -105,15 +106,16 @@ Deterministic search separates search adequacy from transfer. The 22-point grid
 improves train $J$ in two cells, ties in one and loses in one; the exact band
 improves it in three of four. Across dev and confirm,
 neither family has a macro-F1 interval excluding zero (0/8 each); within each
-family's eight, A2 and A3 produce predictions identical to the fixed action in
-4/8 and 3/8 cases, so the tests are not all non-degenerate. Only 3 of
+family's eight, the 22-point grid and exact enumeration produce predictions
+identical to the fixed action in 4/8 and 3/8 cases, so some tests are
+degenerate. Only 3 of
 16 heldout evaluations exceed the pool-best fixed action (6 of 16 exceed the
 train-selected one; four of the six are one-row effects, as are two of the three
 pool-best wins). CodeXGLUE with Vela exposes a representational
 limit: a two-call band cannot express one-call \choice-only, so its $J$ deficit
 is the extra call rather than a search failure. Exact enumeration therefore
-closes the "the optimiser did not find it" objection for this policy class, but
-it does not test other classes or feature sets.
+closes the search-adequacy question for this policy class, but it does not test
+other classes or feature sets.
 
 Across 120 policy rows (31 macro-F1 inferential tests) plus 12 feature
 comparisons (132 records), there is no macro-F1 Holm rejection and one negative
@@ -123,17 +125,18 @@ $J$ rejection; GA-versus-random remains null (60/60), ES-versus-random null in
 \input{tables/tab_revision_search}
 
 The trajectory diagnostics show early plateaus: 15/21 runs stop improving after
-generation zero, mean neutral-mutation 0.68--0.73, and at budget 48 the GA
-evaluates 22/17/23 unique genomes.
+generation zero, the mean neutral-mutation rate is 0.68--0.73, and at budget 48
+the GA evaluates 22/17/23 unique genomes.
 
 Off-diagonal transfer is not positive: 7/24 point estimates are positive but
 none has an interval above zero; 4/24 intervals lie below zero (6/32 with
-diagonals). The fault map confirms 13/15 on dev and 10/15 on confirm; the stable
-high-severity region is mid-confidence ProcessBench.
-ProcessBench band.
+diagonals). The fault map reproduces 13/15 dev and 10/15 confirm cells; the
+stable high-severity region is the mid-confidence band on ProcessBench.
 
-The selective baseline is weak: accuracy is 0.133/0.083 at full coverage,
-0.100/0.069 at 50\% and 0.105/0.143 at 25\%, AURC is 0.894/0.883.
+Selective abstention on ProcessBench is weak: accuracy is 0.133/0.083 for
+Laya/Vela at full coverage, 0.100/0.069 at 50\% and 0.105/0.143 at 25\%; the
+area under the risk--coverage curve (AURC) is 0.894 for Laya
+and 0.883 for Vela.
 
 
 

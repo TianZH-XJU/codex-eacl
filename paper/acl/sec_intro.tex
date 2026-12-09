@@ -3,7 +3,7 @@
 A claims analyst asks whether a sentence is supported by a financial report; a
 security engineer asks whether a C function contains a vulnerability. Each case
 needs a decision that software can branch on without a second interpretation
-step. System One models answer that demand directly: given a state and a typed
+step. System One models address this requirement directly: given a state and a typed
 question, Jev returns a binary \noul{}, a candidate \choice{}, or an ordered
 \score{} with probabilities \citep{typesafe2026,deusser2026jev}; Laya and Vela
 expose similar interfaces in open weights \citep{laya2026,vllm2026vela}.
@@ -13,7 +13,7 @@ read the returned probability, and spend a second call on a differently framed
 \choice{} question only when the first answer looks uncertain. The policy is
 easy to deploy and matches how practitioners use confidence thresholds. It also
 assumes that the probability of the current answer predicts the value of a
-different answer, which does not follow from the training objective. RLCD, the
+different answer, an assumption unsupported by their training objective. RLCD, the
 recipe behind Jev and the one Laya documents, rewards honest probabilities for
 the question the model answered
 \citep{typesafe2026,laya2026,gneiting2007scoring}. A calibrated head can
@@ -29,24 +29,25 @@ decides whether to answer or abstain. We first measure action complementarity,
 then ask whether the signed value of \choice{} is predictable from the first
 call, and finally compare a genetic algorithm, an evolution strategy and NSGA-II
 with fixed policies and budget-matched random search, with all comparisons
-paired at the group level.
+paired at the group level (groups are function hashes, reports or problems).
 
 Gross complementarity (repairs before subtracting harmful switches) is real:
-on CodeXGLUE, Laya gains 23.3 accuracy points from a per-row oracle, and
+on the CodeXGLUE training pool, Laya gains 23.3 accuracy points from a per-row oracle, and
 \choice{} repairs 14 of 27 \noul{} errors (51.9\%) while breaking 15 of 33
 correct answers (45.5\%), a net loss of 1 row ($-1.7$ points); held-out pools do
 not stabilise the sign. A predictor trained on signed incremental utility has
-weak out-of-fold rank correlation, and the probability-only predictor's confirm
-cost-adjusted utility is non-positive in every cell. The genetic algorithm never beats random search by a detectable margin, and no GA
+weak out-of-fold rank correlation, and the probability-only predictor's held-out
+cost-adjusted utility is non-positive in every cell. The genetic algorithm does not beat random search by a detectable margin, and no GA
 seed shows a detectable macro-F1 improvement over the train-selected one-call
-action. Temperature scaling lowers calibration error but leaves the band policy
+action (0/40; 7 positive, 7 negative, 26 ties). Temperature scaling lowers calibration error in most cells but leaves the band policy
 class unchanged, so it cannot create the missing signal.
 
 We contribute a diagnostic decomposition of routing value into action
 complementarity, signed incremental-utility prediction and search efficacy,
 measured on frozen structured decision models rather than inferred from
-end-task accuracy. It reports a negative result under a prespecified protocol
-across five seeds, three pools and four binary task--model cells, and shows that
-calibration and action-value prediction dissociate. The lesson: measure net
-complementarity and action-value predictability before building a router; a
-stronger optimiser cannot recover a missing signal.
+end-task accuracy. Under a prespecified protocol across five seeds, three pools
+and four binary task--model cells, we show that calibration and action-value
+prediction dissociate. For system design, this means that a stronger optimiser
+cannot recover a routing signal that the representation does not contain; net
+complementarity and utility predictability should be measured before a router is
+deployed.
