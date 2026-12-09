@@ -13,8 +13,10 @@ CHOICE. CHOICE output, its probability, and its correctness are labels only.
 
 ## 2. Data and splits
 
-- Cells: `code_vela`, `findver_vela` for hidden-state arms (Vela only), all four
-  cells for text-only arms.
+- Cells: all four for text-only arms; hidden-state arms now cover **both** models
+  (`laya` and `vela`). Laya has no documented hidden-state API; the addendum
+  below records that its loaded `Agent.model` is used as an exploratory,
+  input-only encoder. `code_vela`, `findver_vela`, `code_laya`, `findver_laya`.
 - `search_train` for OOF fitting, `search_dev` for threshold selection,
   `confirm` for one frozen report.
 - `confirm` was already inspected in A5. Results here are **post-hoc /
@@ -28,7 +30,7 @@ CHOICE. CHOICE output, its probability, and its correctness are labels only.
 | B0 | probability baseline | `p`, `|p-0.5|`, entropy + a fixed spline on `p` (nonlinear p-only baseline) | yes |
 | B1 | structure / lexical | code: length, lines, branch/loop/call counts, nesting depth, operator and identifier counts, comment ratio; FinDVer: claim/evidence lengths, word overlap, number/negation counts, length ratio | yes |
 | B2 | lexical semantic | word 1–2 gram TF-IDF → TruncatedSVD 16, fitted on train only (LSA; no neural sentence encoder is installed) | yes |
-| B3 | Vela hidden states | frozen Vela input forward for the exact cached NOUL request (`{"message": text}`, one NOUL question), BOS and state-span mean from last layer + fixed layer 15/22, PCA 16 fitted on train only | yes |
+| B3 | hidden states | frozen input forward for the exact cached NOUL request, first token and state-span mean from the last layer + fixed layer 15 (Vela 15/22; Laya `hidden_states[15]` of 28 layers), PCA 16 fitted on train only | yes |
 | B5 | rescue/harm dual head | deferred to `not_run` before the full run; the three-class signed target remains the primary control | — |
 
 No task/model one-hot, class prior, project ID, gold, `switch_correct`,
@@ -59,7 +61,19 @@ of the same frozen revision, not from the NOUL answer.
   increment beyond the probability baseline was detected”, not “features are
   useless”.
 
-## 6. Cost accounting
+## 6. Addendum 2026-12-09: Laya hidden-state arm
+
+The original protocol limited B3 to Vela and allowed Laya only via a documented
+hidden-state API. Laya's public adapter has none. To answer reviewer point 7 for
+both models, the Laya arm now uses the loaded `Agent.model` encoder directly:
+state `{"message": text}`, single NOUL question, the same `_encode_state` and
+`collate_items` path as the cached call. This is private-API, exploratory, and
+input-only; it does not read the NOUL/CHOICE answer. Laya truncates to
+`max_len=512` exactly as the cache does, so truncation is faithful, not a
+mismatch. Mean pooling excludes the closing separator. If the private interface
+changes or fails, the arm is recorded as `blocked`, not silently skipped.
+
+## 7. Cost accounting
 
 Record one-time extraction wall time, peak RSS, number of forwards, and whether
 extraction can share the NOUL forward. Cache features under

@@ -54,7 +54,7 @@ def test_load_hidden_rejects_key_mismatch(tmp_path):
         gold=np.array([False, True]), noul_p=np.array([0.7, 0.2]),
         switch_correct=np.array([False, True]),
     )
-    X, err, valid = F.load_hidden(tmp_path, "code_vela", "train", rows)
+    X, err, valid = F.load_hidden(tmp_path, "code_vela", "train", rows, "vela")
     assert X is None and valid is None
     assert "key order mismatch" in err
 

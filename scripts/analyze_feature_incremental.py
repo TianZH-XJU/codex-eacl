@@ -145,8 +145,8 @@ def fit_svd(train_texts, others, dim=16):
     return [Ztr] + [svd.transform(vec.transform(t)) for t in others], n, bool(svd.explained_variance_ratio_.sum())
 
 
-def load_hidden(feature_dir: Path, cell: str, split: str, rows: list):
-    p = feature_dir / f"vela_hidden_{cell}_{split}.npz"
+def load_hidden(feature_dir: Path, cell: str, split: str, rows: list, model_name: str):
+    p = feature_dir / f"{model_name}_hidden_{cell}_{split}.npz"
     if not p.exists():
         return None, f"missing {p.name}", None
     with np.load(p, allow_pickle=True) as d:
@@ -161,10 +161,12 @@ def load_hidden(feature_dir: Path, cell: str, split: str, rows: list):
         if not np.allclose(np.asarray(d["noul_p"], float), [float(r["noul_p"]) for r in rows]):
             return None, f"noul_p mismatch in {p.name}", None
         X = np.hstack([d["first_last"], d["mean_last"], d["first_mid"], d["mean_mid"]]).astype(float)
-        valid = d["valid"].astype(bool) if "valid" in d else np.ones(len(rows), dtype=bool)
+        trunc = d["truncated"].astype(bool) if "truncated" in d else np.zeros(len(rows), dtype=bool)
+        if "hidden" in d and int(np.asarray(d["hidden"]).reshape(-1)[0]) != X.shape[1] // 4:
+            return None, f"hidden-size mismatch in {p.name}", None
     if not np.all(np.isfinite(X)):
         return None, f"non-finite values in {p.name}", None
-    return X, None, valid
+    return X, None, trunc
 
 
 def policy_macro_f1(rows, mask, task):
@@ -265,7 +267,7 @@ def main():
         "arm_status": {"B0": "available", "B1": "available", "B2": "available", "B3": "per-cell", "B5": "not_run"},
         "data": {},
     }
-    b3_expected = [c for c in cells if CELL_SPECS[c]["model"] == "vela"]
+    b3_expected = list(cells)
     b3_ok = []
     for cell in cells:
         spec = CELL_SPECS[cell]
@@ -289,11 +291,12 @@ def main():
         pca_dim = 0
         n_bad = 0
         if cell in b3_expected:
+            model_name = spec["model"]
             H = {s: None for s in rows_by_split}
-            valid = {}
+            trunc = {}
             err = None
             for s in rows_by_split:
-                H[s], err, valid[s] = load_hidden(feature_dir, cell, s, rows_by_split[s])
+                H[s], err, trunc[s] = load_hidden(feature_dir, cell, s, rows_by_split[s], model_name)
                 if err:
                     break
             if err:
@@ -306,7 +309,7 @@ def main():
                 for s in ("dev", "confirm"):
                     B3[s] = np.hstack([B0[s], pca.transform(H[s])])
                 arms["B3"] = B3
-                n_bad = int(sum((~v).sum() for v in valid.values()))
+                n_bad = int(sum(int(v.sum()) for v in trunc.values()))
                 pca_dim = n_comp
                 b3_status = f"available:{n_comp}pca;truncated={n_bad}"
                 b3_ok.append(cell)
