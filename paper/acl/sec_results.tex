@@ -70,12 +70,14 @@ $[+0.09,+12.89]$, 3 repairs in 3/16 groups, still below the two-call $+8.64$
 always-switch baseline. It is descriptive: one-sided exact group sign-flip
 $p=0.125$, the floor with three contributing groups, and it is behind B0 on dev
 ($+1.36$ vs $+1.53$). Laya's private-encoder arm truncates 74/180 and 112/163 rows; the
-untruncated refit (37/37/32) switches 6/32, not all 60, but stays null ($+6.88$
-$[-8.28,+22.34]$, $p=0.34$), and CodeXGLUE/Vela B3 never switches. B3 logistic
-loses $4.8$ on FinDVer/Vela confirm (fold-local OOF $-0.03$). The dual-head signed target
-is not identifiable for CodeXGLUE/Vela (4 training negatives) and adds nothing
-elsewhere ($+2.05$, $p=0.5$; $+1.14$ cost-only, $p=1$). We claim no reliable
-increment beyond that baseline, not that features are useless.
+untruncated refit (37/37/32) switches 6/32, not all 60, but does not establish a
+reliable increment (interval includes zero; $+6.88$ $[-8.28,+22.34]$, $p=0.34$),
+and CodeXGLUE/Vela B3 never switches. B3 logistic loses $4.8$ on FinDVer/Vela
+confirm (fold-local OOF $-0.03$). The dual head is not identifiable for
+CodeXGLUE/Vela (4 negatives), degenerate for CodeXGLUE/Laya, and 0/3
+identifiable cells met all four criteria ($+2.05$, $p=0.5$; $+1.14$ cost-only,
+$p=1$). We claim no reliable increment beyond that baseline, not that features
+are useless.
 
 Calibration is a control. Raw probabilities are poorly calibrated on
 confirm: ECE ranges from 0.090 to 0.290 and Brier scores
@@ -120,7 +122,7 @@ is the extra call rather than a search failure. Exact enumeration therefore
 closes the "the optimiser did not find it" objection for this policy class, but
 it does not test other classes or feature sets.
 
-Across 132 records (90 unique, 36 inferential tests in eight cell--split blocks)
+Across 132 records (90 unique, 31 inferential tests in eight cell--split blocks)
 there is no macro-F1 Holm rejection and one negative $J$ rejection.
 GA-versus-random remains null (60/60), ES-versus-random null in 30, and
 NSGA-II's accuracy-plus-cost objective is not re-audited. The earlier locked
