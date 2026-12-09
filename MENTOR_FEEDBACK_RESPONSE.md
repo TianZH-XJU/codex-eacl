@@ -52,4 +52,5 @@ aclpubcheck: no errors or warnings.
 
 ## Remaining work before submission
 
+- Point 7 stays **ADDRESSED / PARTIAL** in the response; do not relabel it SOLVED.
 - D2 OpenReview Direct Submission (requires the user's OpenReview account and final anonymity check).

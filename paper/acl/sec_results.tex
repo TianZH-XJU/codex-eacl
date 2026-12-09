@@ -58,39 +58,32 @@ forgoes the $+13.6$ gain on FinDVer with Laya. A repair-label predictor reaches
 0.92 repair AUROC but also fails on confirm.
 
 Adding features to the probability score yields no reliable increment. The
-length-feature arm (three learners, five of twelve comparisons inferential) gives
-a nominal $+2.61$ $[0.0,+7.50]$ (one net row plus saved calls), then $+2.17$
-$[-8.33,+12.17]$; none survives Holm, and the only excluding-zero interval is
-negative and cost-only ($-2.27$ $[-3.19,-1.25]$). A second sweep adds structural
-counts (B1), 16-d LSA (B2) and input-only hidden states (B3) for both models,
-with logistic/ridge: 17 of 24 post-hoc comparisons are degenerate or
-switch-only. Of the seven non-degenerate ones (two of them switch every row),
-one accuracy-bearing interval excludes zero: FinDVer/Laya B2 logistic, $+6.48$
-$[+0.09,+12.89]$, 3 repairs in 3/16 groups, still below the two-call $+8.64$
-always-switch baseline. It is descriptive: one-sided exact group sign-flip
-$p=0.125$, the floor with three contributing groups, and it is behind B0 on dev
-($+1.36$ vs $+1.53$). Laya's private-encoder arm truncates 74/180 and 112/163 rows; the
-untruncated refit (37/37/32) switches 6/32, not all 60, but does not establish a
-reliable increment (interval includes zero; $+6.88$ $[-8.28,+22.34]$, $p=0.34$),
-and CodeXGLUE/Vela B3 never switches. B3 logistic loses $4.8$ on FinDVer/Vela
-confirm (fold-local OOF $-0.03$). The dual head is not identifiable for
-CodeXGLUE/Vela (4 negatives), degenerate for CodeXGLUE/Laya, and 0/3
-identifiable cells met all four criteria ($+2.05$, $p=0.5$; $+1.14$ cost-only,
-$p=1$). We claim no reliable increment beyond that baseline, not that features
-are useless.
+length-feature arm gives a nominal $+2.61$ $[0.0,+7.50]$ (one net row plus saved
+calls), then $+2.17$ $[-8.33,+12.17]$; none survives Holm, and the only
+excluding-zero interval is negative and cost-only ($-2.27$ $[-3.19,-1.25]$). A
+second sweep adds structural counts (B1), 16-d LSA (B2) and input-only hidden
+states (B3) for both models: 17 of 24 post-hoc comparisons are degenerate or
+switch-only. Of seven non-degenerate comparisons (two switch every row), one
+accuracy-bearing interval excludes zero: FinDVer/Laya B2 logistic, $+6.48$
+$[+0.09,+12.89]$, 3 repairs in 3/16 groups, below the two-call $+8.64$ baseline.
+It is descriptive: one-sided exact group sign-flip $p=0.125$, the floor with
+three contributing groups, and behind B0 on dev ($+1.36$ vs $+1.53$). Laya's
+private arm truncates 74/180 and 112/163 rows; its untruncated refit (37/37/32)
+switches 6/32 but does not establish a reliable increment ($+6.88$
+$[-8.28,+22.34]$, $p=0.34$), and CodeXGLUE/Vela B3 never switches. B3 logistic
+loses $4.8$ on FinDVer/Vela confirm (fold-local OOF $-0.03$). The dual head is
+unidentifiable for CodeXGLUE/Vela (4 negatives), degenerate for CodeXGLUE/Laya;
+0/3 cells met all four criteria ($+2.05$, $p=0.5$; $+1.14$ cost-only, $p=1$). We
+claim no reliable increment beyond that baseline, not that features are useless.
 
-Calibration is a control. Raw probabilities are poorly calibrated on
-confirm: ECE ranges from 0.090 to 0.290 and Brier scores
-\citep{brier1950verification} from 0.218 to 0.287. Temperature scaling, fitted
-on \texttt{search\_train}, reduces ECE in three of four cells (to 0.045--0.141;
-FinDVer/Vela rises to 0.169) and Brier in three of four, but leaves the band
-class unchanged. Selected
-policies move anyway: raw probabilities give confirm net repairs of $-5.0$,
-$0.0$, $+2.3$ and $-2.3$ points; scaled ones give $-1.7$, $+1.7$, $0.0$ and
-$0.0$, consistent with threshold-selection noise. The raw-probability repair
-AUROC makes the point directly: 0.791, 0.444, 0.336 and 0.095 for the four
-cells; in the last two the probability ranks repairable rows \emph{below}
-chance.
+Calibration is a control. Raw probabilities are poorly calibrated on confirm
+(ECE 0.090--0.290; Brier 0.218--0.287). Temperature scaling, fitted on train,
+reduces ECE in three of four cells (to 0.045--0.141; FinDVer/Vela rises to
+0.169) and Brier in three of four, but leaves the band class unchanged. Selected
+policies still move: raw net repairs are $-5.0$, $0.0$, $+2.3$, $-2.3$; scaled
+ones $-1.7$, $+1.7$, $0.0$, $0.0$, consistent with threshold noise.
+Raw-probability repair AUROC is 0.791, 0.444, 0.336, 0.095; in the last two
+cells probability ranks repairable rows \emph{below} chance.
 
 The third question is whether search converts the available signal into a
 deployable policy. We compare one-call \noul-only and \choice-only, the two-call
@@ -122,11 +115,10 @@ is the extra call rather than a search failure. Exact enumeration therefore
 closes the "the optimiser did not find it" objection for this policy class, but
 it does not test other classes or feature sets.
 
-Across 132 records (90 unique, 31 inferential tests in eight cell--split blocks)
-there is no macro-F1 Holm rejection and one negative $J$ rejection.
-GA-versus-random remains null (60/60), ES-versus-random null in 30, and
-NSGA-II's accuracy-plus-cost objective is not re-audited. The earlier locked
-test is not reused because its cost basis is the two-call policy.
+Across 120 policy rows (31 macro-F1 inferential tests) plus 12 feature
+comparisons (132 records), there is no macro-F1 Holm rejection and one negative
+$J$ rejection; GA-versus-random remains null (60/60), ES-versus-random null in
+30, and NSGA-II's accuracy-plus-cost objective is not re-audited.
 
 \input{tables/tab_revision_search}
 
@@ -135,9 +127,9 @@ generation zero, mean neutral-mutation 0.68--0.73, and at budget 48 the GA
 evaluates 22/17/23 unique genomes.
 
 Off-diagonal transfer is not positive: 7/24 point estimates are positive but
-none has an interval above zero; 4/24 lie below zero (6/32 with diagonals). The
-fault map confirms 13/15 on dev and 10/15 on confirm; the stable high-severity
-region is the mid-confidence
+none has an interval above zero; 4/24 intervals lie below zero (6/32 with
+diagonals). The fault map confirms 13/15 on dev and 10/15 on confirm; the stable
+high-severity region is mid-confidence ProcessBench.
 ProcessBench band.
 
 The selective baseline is weak: accuracy is 0.133/0.083 at full coverage,

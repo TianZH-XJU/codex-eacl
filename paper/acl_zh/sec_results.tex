@@ -48,7 +48,7 @@ $p\in[0.4,0.8]$，在最低带接近零。这与置信度级联的假设相反�
 重校准单调地移动概率质量，但不会把可修复行从分布中部移到低置信度尾部。
 
 第二个问题是 \choice{} 的有符号增量价值能否从第一次调用预测。表~\ref{tab:predictability}
-使用 $\Delta_i=\mathbf{1}[\choice_i\text{ 正确}]-
+使用 \linebreak[4]$\Delta_i=\mathbf{1}[\choice_i\text{ 正确}]-
 \mathbf{1}[\noul_i\text{ 正确}]\in\{-1,0,+1\}$。这是逐样本 accuracy 增量，
 不是 macro-F1 的可加增量；策略级 macro-F1 单独报告。所选模型的折外预测与真实
 $\Delta$ 的 Spearman 相关为 $-0.02$、$+0.19$、$+0.13$ 和 $-0.17$；每个
@@ -119,11 +119,10 @@ pool-best 的三个中两个是一行效应）。CodeXGLUE/Vela 暴露表示限�
 band 不能表达一次调用 \choice-only，因此其 $J$ 赤字是额外调用而不是搜索
 失败。精确枚举因此排除了“优化器没找到”的质疑，但不测试其他策略类或特征集。
 
-共有 132 条比较记录（90 条不同、42 条重复；31 项可推断检验集中在 8 个
-cell--split 区块），没有 macro-F1 Holm 拒绝，只有一个负向 $J$ 拒绝；
-FinDVer 只有 16 个 report group。早先 GA 对随机搜索仍为 0/60；ES 对随机搜索
-为 0/30；NSGA-II 使用 accuracy+cost 目标，未对 one-call 基线重新审计。旧
-locked test 的成本口径是两次调用，因此不复用为新比较。
+共有 120 条策略记录（31 项 macro-F1 推断性检验）加 12 条特征比较（共 132 条
+记录），没有 macro-F1 Holm 拒绝，只有一个负向 $J$ 拒绝；GA 对随机搜索仍为
+0/60，ES 对随机搜索为 0/30，NSGA-II 使用 accuracy+cost 目标，未重新审计。旧
+locked test 的成本口径是两次调用，因此不复用。
 
 \input{tables/tab_revision_search}
 

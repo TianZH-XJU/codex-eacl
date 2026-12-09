@@ -86,22 +86,28 @@ def tab_native() -> None:
         ("code_vela", "unified_code_vela.summary.json", "noul", "switch"),
         ("findver_laya", "unified_findver_laya.summary.json", "noul", "switch"),
         ("findver_vela", "unified_findver_vela.summary.json", "noul", "switch"),
-        ("math_laya", "unified_math_laya.summary.json", "choice", None),
-        ("math_vela", "unified_math_vela.summary.json", "choice", None),
+        ("math_laya", "unified_math_laya.summary.json", None, "choice"),
+        ("math_vela", "unified_math_vela.summary.json", None, "choice"),
     ]
     for cell, fname, a1, a2 in spec:
         d = jload(f"results/v4/native/{fname}")
         br = d["by_rep"]
         task = TASK_TEX[cell.split("_")[0]]
         model = cell.split("_")[1].capitalize()
-        n = br[a1]["n"]
-        acc1 = f3(br[a1]["accuracy"])
-        ms1 = f"{br[a1]['mean_ms']:.0f}"
-        if a2 is None:
-            acc2, ms2 = "--", "--"
-        else:
+        if a1 is None:
+            n = br[a2]["n"]
+            acc1, ms1 = "--", "--"
             acc2 = f3(br[a2]["accuracy"])
             ms2 = f"{br[a2]['mean_ms']:.0f}"
+        else:
+            n = br[a1]["n"]
+            acc1 = f3(br[a1]["accuracy"])
+            ms1 = f"{br[a1]['mean_ms']:.0f}"
+            if a2 is None:
+                acc2, ms2 = "--", "--"
+            else:
+                acc2 = f3(br[a2]["accuracy"])
+                ms2 = f"{br[a2]['mean_ms']:.0f}"
         rows.append(
             f"{task} & {model} & {n} & {acc1} & {acc2} & {ms1} & {ms2} & "
             f"{d['peak_rss_mb']:.0f} \\\\"
@@ -110,8 +116,9 @@ def tab_native() -> None:
         r"""\begin{table*}[t]
 \centering
 \small
-\caption{Native single-action baselines on the 60-row selection pools
-(\texttt{search\_dev}, seed 17). Latency is the per-call mean on the local CPU
+\caption{Native single-action baselines on the selection pools
+(\texttt{search\_dev}, seed 17; CodeXGLUE/ProcessBench 60 rows, FinDVer 59).
+Latency is the per-call mean on the local CPU
 and is reported only to show that the two representations cost roughly the
 same; it is not used in the fitness function.}
 \label{tab:native}

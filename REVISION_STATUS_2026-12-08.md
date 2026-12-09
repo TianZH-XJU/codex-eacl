@@ -261,4 +261,4 @@
 8. **状态文件**：`REVISION_TASKS.md`、`STATUS.md` 已同步；英文 appendix 的旧 locked-test 句子已改。
 9. **A5-B 特征增量实验**：新增结构/词汇、16 维 LSA、两个模型的输入隐状态 PCA、精确组符号翻转、Laya 截断重拟合与 B5 双头；24 个事后比较中 17 个退化/仅切换，七个非退化（两个涉及全切换臂）中唯一准确率相关区间为描述性（FinDVer/Laya B2 LSA，3/16 组，精确 p=0.125）；Laya 去截断重拟合（37/37/32）仍为零（p=0.34）；B5 在 CodeXGLUE/Vela 不可识别，其余无增量。第 7 条应记为 ADDRESSED/PARTIAL，而非 SOLVED。
 
-仍剩余的唯一投稿动作：**D2，作者本人在 OpenReview 提交**（截止 2026-12-15 AoE）。
+仍剩余的唯一投稿动作：**D2，作者本人在 OpenReview 提交**（截止 2026-12-15 AoE）。第 7 条保持 **ADDRESSED / PARTIAL**，不要写成 SOLVED；原因是唯一准确率相关正区间 exact p=0.125、B5 0/3 通过验收、Laya 私有接口/截断。

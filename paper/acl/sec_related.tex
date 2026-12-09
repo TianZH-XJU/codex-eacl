@@ -19,7 +19,7 @@ calibrated-decision sense.
 Laya 0.4.16 is a ModernBERT-large encoder with decision-specific heads, about
 421M parameters, and supports \noul{}, \choice{} and \score{} in a
 non-autoregressive pass; it is the open model closest to the RLCD description
-\citep{laya2026,layastudio2026}. Vela 2.0 0.3B is a 22-layer ModernBERT encoder
+\citep{laya2026}. Vela 2.0 0.3B is a 22-layer ModernBERT encoder
 with an 8{,}192-token window that exposes the same actions plus \spanact{} and
 \setact{}; we treat it as an interface-matched comparison with a different
 training route \citep{vllm2026vela,warner2024modernbert}.
@@ -55,12 +55,9 @@ instantiate this warning in a structured decision model: the second action is a
 different question to the same frozen network, not a larger model, and its value
 depends on an error structure that the first probability does not encode. Prior
 work therefore already establishes that confidence-based deferral can fail; we
-do not present that observation as new. Our contribution is to measure, in a
-structured decision model, whether the action set contains net complementarity,
-whether the first probability orders the signed value of the alternative action,
-whether recalibration changes that ordering, and whether an exact enumeration of
-the threshold class changes the conclusion.
-For ProcessBench, selective prediction supplies the abstention framing
+do not present that as new. We measure net complementarity, signed action-value
+ordering, recalibration, and exact threshold enumeration in a structured
+decision model. For ProcessBench, selective prediction supplies the abstention framing
 \citep{chow1970optimum,geifman2017selective,kamath2020selective,xin2021art}.
 
 Evolutionary methods suit a small non-differentiable policy with a cached

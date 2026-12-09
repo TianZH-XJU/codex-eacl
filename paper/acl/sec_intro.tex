@@ -32,14 +32,12 @@ with fixed policies and budget-matched random search, with all comparisons
 paired at the group level.
 
 Gross complementarity (repairs before subtracting harmful switches) is real:
-on CodeXGLUE, Laya gains 23.3 accuracy points
-from a per-row oracle over the better fixed action, and \choice{} repairs 14 of
-the 27 \noul{} errors (51.9\%). The same action breaks 15 of the 33 correct
-\noul{} answers (45.5\%), so the net loss on the training pool is 1 row
-($-1.7$ accuracy points), and held-out pools do not stabilise the sign. A
-predictor trained on signed incremental utility has weak out-of-fold rank
-correlation, and the probability-only predictor's confirm cost-adjusted utility
-is non-positive in every cell. The genetic algorithm never beats random search by a detectable margin, and no GA
+on CodeXGLUE, Laya gains 23.3 accuracy points from a per-row oracle, and
+\choice{} repairs 14 of 27 \noul{} errors (51.9\%) while breaking 15 of 33
+correct answers (45.5\%), a net loss of 1 row ($-1.7$ points); held-out pools do
+not stabilise the sign. A predictor trained on signed incremental utility has
+weak out-of-fold rank correlation, and the probability-only predictor's confirm
+cost-adjusted utility is non-positive in every cell. The genetic algorithm never beats random search by a detectable margin, and no GA
 seed shows a detectable macro-F1 improvement over the train-selected one-call
 action. Temperature scaling lowers calibration error but leaves the band policy
 class unchanged, so it cannot create the missing signal.

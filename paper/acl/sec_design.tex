@@ -81,8 +81,9 @@ unique genomes actually evaluated, the fraction of single-gene mutations that
 leave fitness unchanged, the rank correlation between train and dev fitness
 across the archive, and the effect of raising the budget cap from 24 to 48 on
 CodeXGLUE with Vela. The 24 cap is the 22-point grid plus two evaluations of
-slack, not a claim of optimality; the exact enumeration already covers the class,
-and the 48 probe gives a single-cell, train-only check of budget sensitivity.
+slack, not a claim of optimality; exact enumeration covers the class, and a
+single-cell 48 probe checks budget sensitivity. We do not run a 96-evaluation GA
+because exact enumeration already covers this class.
 
 Two boundary checks test whether the conclusions generalise. The transfer experiment freezes each source-task
 genome and applies it to every target task and pool without re-searching;

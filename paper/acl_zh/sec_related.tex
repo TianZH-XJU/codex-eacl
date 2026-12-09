@@ -15,7 +15,7 @@ Reinforcement Learning for Calibrated Decisions（RLCD），用严格适当评�
 我们运行的两个模型在骨干与监督上不同，但共享接口。Laya 0.4.16 是带决策头
 的 ModernBERT\allowbreak-large 编码器，约 4.21 亿参数，在一次非自回归前向中支持
 \noul{}、\choice{} 与 \score{}；它是最接近 RLCD 描述的开源模型
-\citep{laya2026,layastudio2026}。Vela 2.0 0.3B 是 22 层 ModernBERT 编码器，
+\citep{laya2026}。Vela 2.0 0.3B 是 22 层 ModernBERT 编码器，
 上下文窗口 8{,}192 个 token；它提供同样三种动作以及 \spanact{} 与 \setact{}，
 并从 Decision-1.0-Kai 的 \choice{} 路径初始化，使用任务特定损失与路由数据
 \citep{vllm2026vela,warner2024modernbert}。Vela 的模型卡没有把配方称为

@@ -1,23 +1,21 @@
 \section{Conclusion}
 
 A returned probability should decide when a second judgment is worth buying. On
-the two binary tasks, our experiments on frozen Laya and Vela do not support that
-promise: no tested GA/grid/band policy shows a detectable macro-F1 improvement
-over the train-selected one-call action, GA/ES show no detectable advantage over
+two binary tasks, frozen Laya and Vela do not support that: no tested
+GA/grid/band policy shows a detectable macro-F1 improvement over the
+train-selected one-call action, GA/ES show no detectable advantage over
 budget-matched random search, and the only corrected difference is a
-cost-adjusted $J$ penalty, half from extra calls.
+cost-adjusted $J$ penalty.
 
-Repair opportunities exist---a per-row oracle gains up to 23.3 accuracy
-points---but harmful switches offset repairs, and the net balance is small,
-metric-dependent and unstable across pools. One-call \choice{} matches the fixed
-two-call switch at half the cost because \choice(x) does not depend on the \noul{}
-answer. Exact enumeration of 1,831 band candidates per cell improves train $J$
-in three of four cells, but no heldout macro-F1 interval excludes zero (0/8; 2/8
-exact-band point estimates, 3/16 across both deterministic families, exceed the
-pool-best action); for this class the remaining failure is transfer, not search
-budget. A predictor of the signed value of switching has weak out-of-fold rank
-correlation, and the probability-only predictor's confirm cost-adjusted utility
-is non-positive in all four cells. Structural, semantic and hidden-state
+Repair opportunities exist---a per-row oracle gains up to 23.3 points---but
+harmful switches offset repairs, and the net balance is small and unstable
+across pools. One-call \choice{} matches fixed two-call switch at half cost
+because \choice(x) does not depend on the \noul{} answer. Exact enumeration of
+1,831 candidates per cell improves train $J$ in three of four cells, but no
+heldout macro-F1 interval excludes zero (0/8); only 2/8 exact-band and 3/16
+across both deterministic families exceed the pool-best action. A signed-value
+predictor has weak out-of-fold rank correlation and non-positive confirm
+cost-adjusted utility in all four cells. Structural, semantic and hidden-state
 features leave one uncorrected interval above zero among seven non-degenerate
 comparisons (two involve a switch-all arm; the other two excluding-zero
 intervals are cost-only), without out-of-fold or dev support. Hidden states cover
@@ -27,4 +25,13 @@ dual-head target also adds nothing. Recalibration
 lowers ECE and Brier without improving the ranking of repairable rows; in both
 FinDVer cells probability ranks them below chance.
 
-\textbf{Limitations.} Pools are small (FinDVer: 16 groups).
+\textbf{Limitations.} Pools are small (60 rows per binary cell; 16 FinDVer
+confirm groups), so intervals are wide. We run two open models, never run Jev,
+and did not audit the templates. Laya's hidden arm uses a private 512-token
+encoder, and Vela's 8{,}192-token window was not stress-tested. Feature analyses
+fix one layer and one PCA dimension; B5 is unidentifiable in one cell and
+degenerate in another. Confirm was inspected; many comparisons are post-hoc
+with within-family Holm only. The band class cannot
+express one-call \choice-only, so the CodeXGLUE/Vela deficit is
+representational. We do not test answer-state hidden states, larger MLPs or
+pooled models.

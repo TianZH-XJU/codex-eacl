@@ -30,14 +30,13 @@ supported and \choice{} selects \texttt{supported}/\texttt{not supported}. The
 cascade always pays for \noul{} first and pays for \choice{} only when the gate
 opens. A policy is a genome $g_{\mathrm{cas}}=(\ell,h,u)$ with
 $\ell,h\in[0,1]$ and $u\in\{0,1\}$:
-\begin{equation}
+\[
 \pi_{g}(x)=
 \begin{cases}
-\choice(x), & u=1\!\land\!\ell\le p(x)\le h,\\
+\choice(x), & u=1,\ \ell\le p(x)\le h,\\
 \noul(x), & \text{otherwise}.
 \end{cases}
-\label{eq:cascade}
-\end{equation}
+\]
 The gate uses the positive-class probability rather than symmetric confidence,
 because a \noul{} question has a designated true label. Genome repair clips
 $\ell$ and $h$ to $[0,1]$, swaps them when $\ell>h$, and maps $u$ to $\{0,1\}$.
@@ -52,15 +51,14 @@ candidate steps, and the policy decides whether to answer with the top-1 step or
 to abstain. A genome $g_{\mathrm{abs}}=(t,v,m)$ with $t,m\in[0,1]$ and
 $v\in\{0,1\}$ uses the top-1 probability $s_1(x)$ and the top-1/top-2 margin
 $\Delta(x)$:
-\begin{equation}
+\[
 \mathrm{abstain}(x)=
 \begin{cases}
 \text{true}, & s_1(x)<t,\\
-\text{true}, & v=1\,\land\,\Delta(x)<m,\\
+\text{true}, & v=1,\ \Delta(x)<m,\\
 \text{false}, & \text{otherwise}.
 \end{cases}
-\label{eq:abstain}
-\end{equation}
+\]
 When the required confidence fields are missing, the evaluator fails closed: the
 row is forced to answer and counted incorrect rather than silently dropped. We report coverage (the fraction of rows answered) and selective
 accuracy (accuracy on answered rows).
