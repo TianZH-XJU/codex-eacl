@@ -283,9 +283,9 @@
         "results/v4_1/features/vela_hidden_*_*.npz",
         "results/v4/evolution/cache_*"
       ],
-      "verified": "A5-B 4 cells, fold-local OOF spline/SVD/PCA; 24 comparisons, 17 degenerate, 7 nondegenerate; B2 +6.48 p=0.125 descriptive; repo_commit 4ffa9fd",
+      "verified": "A5-B 4 cells, fold-local OOF spline/SVD/PCA; 24 comparisons, 17 degenerate, 7 nondegenerate; B2 +6.48 p=0.125 descriptive; repo_commit 09adedd",
       "added_utc": "2026-12-09T19:39:32.489477+00:00",
-      "git_sha": "4ffa9fd35cffa477545c2e1b0a6d9ac6c7665d5d",
+      "git_sha": "09adedd4496e3ba05ad8baf5ff3a9adb5b404aa3",
       "model_calls": 0
     },
     "results/v4_1/features/vela_hidden_manifest.json": {
