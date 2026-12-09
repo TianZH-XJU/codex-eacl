@@ -1,9 +1,9 @@
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def test_required_project_docs_exist():
- assert (ROOT/"AGENTS.md").exists()
- assert (ROOT/"docs"/"PROJECT_PLAN.md").exists()
- assert (ROOT/"STATUS.md").exists()
+ assert (ROOT/"archive"/"ai_docs"/"AGENTS.md").exists()
+ assert (ROOT/"archive"/"ai_docs"/"docs"/"PROJECT_PLAN.md").exists()
+ assert (ROOT/"archive"/"ai_docs"/"STATUS.md").exists()
 def test_pinned_dataset_revisions_are_present():
  script=(ROOT/"scripts"/"download_datasets.py").read_text()
  assert "18072d2685ea682290f7b8924d94c62acc19c0b2" in script

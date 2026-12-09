@@ -1,0 +1,121 @@
+EACL 2027 SRW reproducibility environment
+================================================
+generated_utc: 2026-12-09T23:01:59.199921+00:00
+os: Windows-11-10.0.26200-SP0
+machine: AMD64
+processor: AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD
+cpu_count: 12
+python: 3.12.12 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 20:05:38) [MSC v.1929 64 bit (AMD64)]
+python_executable: C:\Users\32085\Desktop\codex-eacl-main\codex-eacl-main\.venv\Scripts\python.exe
+disk_total_gb: 199
+git_sha: a6d33118e7b6bd8b62e220a9bfccda79d050bb49
+
+Installed packages (pip freeze)
+------------------------------------------------
+aclpubcheck==0.2.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+annotated-doc==0.0.5
+anyio==4.15.1
+attrs==26.1.0
+beautifulsoup4==4.15.0
+bibtexparser==1.4.3
+certifi==2026.10.23
+cffi==2.1.1
+charset-normalizer==3.5.2
+click==8.5.0
+cloudpickle==3.1.2
+colorama==0.4.6
+contourpy==1.4.0
+cryptography==50.0.2
+cycler==0.12.1
+datasets==5.1.0
+dill==0.4.1
+filelock==3.32.3
+flatbuffers==25.12.19
+fonttools==4.67.0
+frozenlist==1.8.0
+fsspec==2026.7.0
+gdown==6.4.2
+h11==0.16.0
+hf-xet==1.7.0
+httpcore2==2.16.0
+httpx2==2.16.0
+huggingface_hub==2.3.0
+idna==3.20
+iniconfig==2.3.1
+Jinja2==3.1.6
+joblib==1.6.0
+kiwisolver==1.5.1
+latexcodec==3.0.1
+-e git+https://github.com/NandhaKishorM/laya.git@b9fe351ce81e2d974bca2bf219c1e4030c0a05ea#egg=laya
+markdown-it-py==4.2.0
+MarkupSafe==3.0.3
+matplotlib==3.11.2
+mdurl==0.1.2
+mpmath==1.3.0
+multidict==7.2.1
+multiprocess==0.70.19
+narwhals==2.27.1
+neat-python==2.0.0
+networkx==3.6.1
+numpy==2.5.4
+onnxruntime==1.31.1
+packaging==26.3
+pandas==3.1.0
+pdfminer.six==20221105
+pdfplumber==0.7.6
+pillow==13.0.0
+pluggy==1.7.0
+propcache==0.5.4
+protobuf==7.36.2
+psutil==7.2.2
+pyarrow==26.0.0
+pybtex==0.24.0
+pycparser==3.12
+Pygments==2.21.0
+pylatexenc==2.10
+pymupdf==2.0
+pymupdf4llm==2.0
+pymupdf_layout==2.0
+pyparsing==3.3.3
+PySocks==1.7.1
+pytest==9.1.1
+python-dateutil==3.0.0
+PyYAML==6.0.3
+rebiber==1.1.3
+regex==2026.9.29
+requests==2.34.2
+rich==15.0.0
+safetensors==0.8.0
+scikit-learn==1.9.1
+scipy==1.18.1
+setuptools==78.1.0
+shellingham==1.5.4
+six==1.17.0
+soupsieve==3.0.4
+sympy==1.14.0
+tabulate==0.10.0
+termcolor==3.3.0
+threadpoolctl==3.7.0
+tokenizers==0.23.3
+torch==2.14.1+cpu
+tqdm==4.70.1
+transformers==5.20.2
+truststore==0.10.5
+tsv==1.2
+typer==0.27.3
+typing_extensions==4.16.0
+tzdata==2026.5
+Unidecode==1.4.0
+urllib3==2.8.0
+Wand==0.7.2
+xxhash==4.0.2
+yarl==1.25.1
+
+Notes
+------------------------------------------------
+- CPU-only PyTorch; CUDA is not used.
+- Experiments run with two PyTorch threads and one model resident at a time.
+- Model weights, raw datasets and large caches are not committed; see README.md.
