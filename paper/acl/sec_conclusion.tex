@@ -17,17 +17,14 @@ exact-band point estimates, 3/16 across both deterministic families, exceed the
 pool-best action); for this class the remaining failure is transfer, not search
 budget. A predictor of the signed value of switching has weak out-of-fold rank
 correlation, and the probability-only predictor's confirm cost-adjusted utility
-is non-positive in all four cells. Structural, semantic and Vela hidden-state
-features leave one uncorrected interval above zero among six non-degenerate
-comparisons (two others are switch-only), without out-of-fold or dev support;
-hidden states cover only Vela; the dual-head arm was not run. Recalibration
+is non-positive in all four cells. Structural, semantic and hidden-state
+features leave one uncorrected interval above zero among seven non-degenerate
+comparisons (two involve a switch-all arm; the other two excluding-zero
+intervals are cost-only), without out-of-fold or dev support. Hidden states cover
+both models but collapse: Vela's only active cell regresses on confirm; Laya is
+constant. Recalibration
 lowers ECE and Brier without improving the ranking of repairable rows; in both
 FinDVer cells probability ranks them below chance.
 
-\textbf{Limitations.} Pools are small (FinDVer confirm has 16 groups), the
-\noul{} template was not audited, only two open models were run (Jev was not),
-and the confirm pools were inspected during analysis. The earlier locked test
-used the older two-call policy and is not reused. The band class cannot express
-one-call \choice{}, so its deficit in CodeXGLUE with Vela is a representational
-limit rather than evidence about search. Code and data:
-\href{https://anonymous.4open.science/r/codex-eacl-8E1E/}{anonymous.4open.science/r/codex-eacl-8E1E}.
+\textbf{Limitations.} Pools are small (FinDVer: 16 groups); the \noul{} template
+was not audited.

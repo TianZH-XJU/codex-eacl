@@ -277,15 +277,15 @@
       "producer": "scripts/analyze_feature_incremental.py",
       "reproduce": "python scripts/analyze_feature_incremental.py --boots 5000",
       "inputs": [
+        "results/v4_1/features/laya_hidden_manifest.json",
         "results/v4_1/features/vela_hidden_manifest.json",
-        "results/v4_1/features/vela_hidden_code_vela_{train,dev,confirm}.npz",
-        "results/v4_1/features/vela_hidden_findver_vela_{train,dev,confirm}.npz",
-        "results/v4/evolution/cache_*",
-        "results/v4/evolution/cache_train_*"
+        "results/v4_1/features/laya_hidden_*_*.npz",
+        "results/v4_1/features/vela_hidden_*_*.npz",
+        "results/v4/evolution/cache_*"
       ],
-      "verified": "A5-B: B0 spline + B1 structure + B2 SVD16 + B3 Vela hidden PCA16; 5000 boots; confirm post-hoc; 1 exploratory positive interval; degenerate/switch-only flagged; repo_commit ab72abb",
-      "added_utc": "2026-12-09T08:34:52.738065+00:00",
-      "git_sha": "ab72abb537e1efaf0a53e75eabbdebd25d6af509",
+      "verified": "A5-B 4 cells: B0 spline + B1 structure + B2 SVD16 + B3 input hidden (Laya+Vela) PCA16; 24 comparisons, 17 degenerate/switch-only, 7 non-degenerate (2 switch-all); one accuracy-bearing positive; 5000 boots; confirm post-hoc; repo_commit 58297c6",
+      "added_utc": "2026-12-09T11:05:46.303593+00:00",
+      "git_sha": "58297c65bbacc7a1b616a3bb2e9ca18dbf403756",
       "model_calls": 0
     },
     "results/v4_1/features/vela_hidden_manifest.json": {
@@ -296,13 +296,26 @@
         "results/v4/evolution/cache_{train_,}{code,findver}_vela.json",
         "results/v4/evolution/cache_confirm_{code,findver}_vela.json"
       ],
-      "verified": "6 splits; 343 rows; 1 code_vela train row truncated; max RSS 3281.7 MB; input-only first NOUL request; repo_commit 7397e40",
+      "verified": "6 splits; 343 rows; 1 truncated row; max RSS 3281.7 MB; input-only first NOUL request; repo_commit 58297c6",
       "added_utc": "2026-12-09T08:34:52.738065+00:00",
       "git_sha": "ab72abb537e1efaf0a53e75eabbdebd25d6af509",
+      "model_calls": 0
+    },
+    "results/v4_1/features/laya_hidden_manifest.json": {
+      "producer": "scripts/extract_laya_hidden.py",
+      "reproduce": "python scripts/extract_laya_hidden.py --cells code_laya,findver_laya",
+      "inputs": [
+        "external/laya (source b9fe351; HF checkpoint 7b928d8)",
+        "results/v4/evolution/cache_{train_,}{code,findver}_laya.json",
+        "results/v4/evolution/cache_confirm_{code,findver}_laya.json"
+      ],
+      "verified": "6 splits; 343 rows; 186/343 truncated at max_len=512 (faithful to cache); max RSS 2266.3 MB; input-only first NOUL request; repo_commit 58297c6",
+      "added_utc": "2026-12-09T11:05:46.303593+00:00",
+      "git_sha": "58297c65bbacc7a1b616a3bb2e9ca18dbf403756",
       "model_calls": 0
     }
   },
   "revision_entries_added_utc": "2026-12-07T22:51:51.964540+00:00",
-  "revision_git_sha": "ab72abb537e1efaf0a53e75eabbdebd25d6af509",
-  "last_revision_rerun_utc": "2026-12-09T08:34:52.738065+00:00"
+  "revision_git_sha": "58297c65bbacc7a1b616a3bb2e9ca18dbf403756",
+  "last_revision_rerun_utc": "2026-12-09T11:05:46.303593+00:00"
 }

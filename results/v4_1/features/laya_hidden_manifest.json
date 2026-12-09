@@ -1,0 +1,124 @@
+{
+  "created_utc": "2026-12-09T10:01:46.427018+00:00",
+  "repo_commit": "3516f677fb801177ad4195aa0497b8e3fd878778",
+  "model": "laya",
+  "revision": "7b928d828b7b0e022f929d9bd2e44165aa270148",
+  "source_revision": "b9fe351",
+  "laya_pkg": "0.4.16",
+  "torch": "2.14.1+cpu",
+  "transformers": "5.20.2",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 2,
+  "max_len": 512,
+  "head_max_len": 192,
+  "hidden_size": 1024,
+  "num_layers": 28,
+  "mid_layer": 15,
+  "mid_layer_note": "fixed before the run; no layer search",
+  "pooling": [
+    "first_last",
+    "mean_last",
+    "first_mid",
+    "mean_mid"
+  ],
+  "mean_pool_span": "state/context tokens only",
+  "first_token_note": "position 0 is the encoder CLS token",
+  "input_request": {
+    "state": "{'message': text}",
+    "questions": {
+      "q": "NOUL question only"
+    }
+  },
+  "feature_source": "input-only encoder forward; no NOUL/CHOICE answer is read",
+  "cells": {
+    "code_laya": {
+      "train": {
+        "n": 60,
+        "n_truncated": 23,
+        "n_groups": 60,
+        "tokens_total": 20805,
+        "tokens_max": 512,
+        "seconds": 124.06,
+        "forwards": 60,
+        "peak_rss_mb": 2243.2,
+        "hidden_size": 1024,
+        "num_layers": 28,
+        "file": "results/v4_1/features/laya_hidden_code_laya_train.npz",
+        "cache": "results/v4/evolution/cache_train_code_laya.json"
+      },
+      "dev": {
+        "n": 60,
+        "n_truncated": 23,
+        "n_groups": 60,
+        "tokens_total": 22439,
+        "tokens_max": 512,
+        "seconds": 132.26,
+        "forwards": 60,
+        "peak_rss_mb": 2247.1,
+        "hidden_size": 1024,
+        "num_layers": 28,
+        "file": "results/v4_1/features/laya_hidden_code_laya_dev.npz",
+        "cache": "results/v4/evolution/cache_code_laya.json"
+      },
+      "confirm": {
+        "n": 60,
+        "n_truncated": 28,
+        "n_groups": 60,
+        "tokens_total": 22897,
+        "tokens_max": 512,
+        "seconds": 134.91,
+        "forwards": 60,
+        "peak_rss_mb": 2252.3,
+        "hidden_size": 1024,
+        "num_layers": 28,
+        "file": "results/v4_1/features/laya_hidden_code_laya_confirm.npz",
+        "cache": "results/v4/evolution/cache_confirm_code_laya.json"
+      }
+    },
+    "findver_laya": {
+      "train": {
+        "n": 60,
+        "n_truncated": 40,
+        "n_groups": 41,
+        "tokens_total": 27911,
+        "tokens_max": 512,
+        "seconds": 162.04,
+        "forwards": 60,
+        "peak_rss_mb": 2249.4,
+        "hidden_size": 1024,
+        "num_layers": 28,
+        "file": "results/v4_1/features/laya_hidden_findver_laya_train.npz",
+        "cache": "results/v4/evolution/cache_train_findver_laya.json"
+      },
+      "dev": {
+        "n": 59,
+        "n_truncated": 44,
+        "n_groups": 16,
+        "tokens_total": 28841,
+        "tokens_max": 512,
+        "seconds": 166.73,
+        "forwards": 59,
+        "peak_rss_mb": 2264.7,
+        "hidden_size": 1024,
+        "num_layers": 28,
+        "file": "results/v4_1/features/laya_hidden_findver_laya_dev.npz",
+        "cache": "results/v4/evolution/cache_findver_laya.json"
+      },
+      "confirm": {
+        "n": 44,
+        "n_truncated": 28,
+        "n_groups": 16,
+        "tokens_total": 20029,
+        "tokens_max": 512,
+        "seconds": 115.43,
+        "forwards": 44,
+        "peak_rss_mb": 2266.3,
+        "hidden_size": 1024,
+        "num_layers": 28,
+        "file": "results/v4_1/features/laya_hidden_findver_laya_confirm.npz",
+        "cache": "results/v4/evolution/cache_confirm_findver_laya.json"
+      }
+    }
+  }
+}

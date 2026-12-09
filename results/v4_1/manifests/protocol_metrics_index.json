@@ -541,9 +541,22 @@
       "pools": "input-only forward on train/dev/confirm",
       "has_run_manifest": false,
       "has_git_sha": true
+    },
+    "laya_hidden": {
+      "file": "results/v4_1/features/laya_hidden_manifest.json",
+      "experiment_id": "A5-B",
+      "protocol_version": "v4.1-revision-a5b",
+      "status": "passed",
+      "cells": [
+        "code_laya",
+        "findver_laya"
+      ],
+      "pools": "input-only forward on train/dev/confirm",
+      "has_run_manifest": false,
+      "has_git_sha": true
     }
   },
   "revision_index_added_utc": "2026-12-07T22:52:01.424162+00:00",
-  "revision_git_sha": "ab72abb537e1efaf0a53e75eabbdebd25d6af509",
+  "revision_git_sha": "58297c65bbacc7a1b616a3bb2e9ca18dbf403756",
   "last_revision_rerun_utc": "2026-12-07T23:18:08.209927+00:00"
 }

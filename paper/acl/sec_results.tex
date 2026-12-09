@@ -63,24 +63,28 @@ a nominal
 $+2.61$ $[0.0,+7.50]$ (one net row plus saved calls), then $+2.17$
 $[-8.33,+12.17]$; none survives Holm, and the only excluding-zero interval is
 negative and cost-only ($-2.27$ $[-3.19,-1.25]$). A second sweep used a nine-feature nonlinear
-baseline plus structural/lexical counts (B1), 16-d LSA (B2) and Vela hidden
-states (B3), with logistic/ridge: 14 of 20 post-hoc comparisons are degenerate
-or switch-only. Among the six non-degenerate comparisons, one uncorrected
-interval excludes zero: FinDVer/Laya B2 logistic, $+6.48$ $[+0.09,+12.89]$,
-post-hoc and single-cell, 3 repairs in 3/16 groups, own cost CI including zero
+baseline plus structural/lexical counts (B1), 16-d LSA (B2) and input-encoder
+hidden states (B3) for both models, with logistic/ridge: 17 of 24 post-hoc
+comparisons are degenerate or switch-only. Among the seven non-degenerate
+comparisons (two involve a switch-all arm), one uncorrected interval excludes
+zero: FinDVer/Laya B2 logistic, $+6.48$ $[+0.09,+12.89]$, post-hoc single-cell,
+3 repairs in 3/16 groups, own cost CI including zero
 ($+6.25$ $[-0.17,+12.75]$); OOF 0.11 vs 0.18 (B0), dev 1.36 vs 1.53, ridge
-$-2.05$, Vela $-2.39$; the cost-adjusted $+8.64$ always-switch baseline still
-beats it. Two other excluding-zero intervals ($+1.36$, $+1.25$) are switch-only.
-B3 logistic reaches OOF 0.37 $[+0.06,+0.67]$ on FinDVer/Vela (dev $+3.2$) but
-confirm $-4.77$ with two regressions; the other B3 cell never switches; Laya has
-no documented hidden-state arm; B5 not run. We claim no reliable increment beyond
-that baseline, not that features are useless.
+$-2.05$, Vela $-2.39$; the two-call $+8.64$ always-switch baseline still beats
+it. Two other excluding-zero intervals ($+1.36$, $+1.25$) are cost-only. B3
+logistic reaches OOF 0.37 $[+0.06,+0.67]$ on FinDVer/Vela (dev $+3.2$) but
+confirm $-4.77$ with two regressions; CodeXGLUE/Vela B3 never switches. Laya's
+arm (private encoder; 512-token cap; 74/180 and 112/163 rows truncated) also
+collapses: CodeXGLUE/Laya B3 switches all 60 rows (logistic $-3.83$), FinDVer/Laya
+B3 never switches (0/44; $+0.23$, cost-only). We claim no reliable increment
+beyond that baseline, not that features are useless.
 
-Calibration is a natural control. Raw probabilities are poorly calibrated on
+Calibration is a control. Raw probabilities are poorly calibrated on
 confirm: ECE ranges from 0.090 to 0.290 and Brier scores
 \citep{brier1950verification} from 0.218 to 0.287. Temperature scaling, fitted
-on \texttt{search\_train}, reduces ECE in three of four cells (to 0.045--0.169)
-and Brier in three of four, but the achievable band class is unchanged. Selected
+on \texttt{search\_train}, reduces ECE in three of four cells (to 0.045--0.141;
+FinDVer/Vela rises to 0.169) and Brier in three of four, but leaves the band
+class unchanged. Selected
 policies move anyway: raw probabilities give confirm net repairs of $-5.0$,
 $0.0$, $+2.3$ and $-2.3$ points; scaled ones give $-1.7$, $+1.7$, $0.0$ and
 $0.0$, consistent with threshold-selection noise. The raw-probability repair
@@ -119,28 +123,25 @@ closes the "the optimiser did not find it" objection for this policy class, but
 it does not test other classes or feature sets.
 
 Across 132 records (90 unique, 36 inferential tests in eight cell--split blocks)
-there is no macro-F1 Holm rejection and one negative $J$ rejection; FinDVer has
-16 report groups. GA-versus-random remains null (60/60), ES-versus-random null
-in 30, and NSGA-II's accuracy-plus-cost objective is not re-audited. The earlier
-locked test is not reused because its cost basis is the two-call policy.
+there is no macro-F1 Holm rejection and one negative $J$ rejection.
+GA-versus-random remains null (60/60), ES-versus-random null in 30, and
+NSGA-II's accuracy-plus-cost objective is not re-audited. The earlier locked
+test is not reused because its cost basis is the two-call policy.
 
 \input{tables/tab_revision_search}
 
-The trajectory diagnostics show early plateaus: 15 of 21 runs do not improve
-after generation zero and the mean neutral-mutation rate is 0.68--0.73,
-consistent with weak train signal rather than proof that another class is
-exhausted.
+The trajectory diagnostics show early plateaus: 15/21 runs stop improving after
+generation zero, mean neutral-mutation 0.68--0.73, and at budget 48 the GA
+evaluates 22/17/23 unique genomes.
 
-Off-diagonal transfer is not positive: 7 of the 24 off-diagonal source--target
-units have positive point estimates but none has an interval above zero, while 4
-of the 24 have intervals below zero; 6 of 32 are negative once same-task
-diagonals are included. The fault map confirms 13/15 cells on
-dev and 10/15 on confirm; the stable high-severity region is the mid-confidence
+Off-diagonal transfer is not positive: 7/24 point estimates are positive but
+none has an interval above zero; 4/24 lie below zero (6/32 with diagonals). The
+fault map confirms 13/15 on dev and 10/15 on confirm; the stable high-severity
+region is the mid-confidence
 ProcessBench band.
 
 The selective baseline is weak: accuracy is 0.133/0.083 at full coverage,
-0.100/0.069 at 50\% and 0.105/0.143 at 25\%, AURC is 0.894/0.883, and the 25\%
-Vela point is a small-sample fluctuation.
+0.100/0.069 at 50\% and 0.105/0.143 at 25\%, AURC is 0.894/0.883.
 
 
 

@@ -24,7 +24,8 @@ problem plus \texttt{[k] step} lines and an \texttt{ALL STEPS CORRECT} sentinel.
 All inference runs on one Windows machine with CPU-only PyTorch in FP32, two
 threads and one model resident at a time. Laya is pinned to source revision
 \texttt{b9fe351} and checkpoint revision \texttt{7b928d8}; Vela is pinned to
-revision \texttt{d6f03aa}. Peak resident memory stays below 2.2~GB. The native
+revision \texttt{d6f03aa}. Policy inference peaks below 2.2~GB; feature
+extraction at most 3.28~GB, under the 3.5~GB budget. The native
 single-action baselines on \texttt{search\_dev} are as follows: CodeXGLUE
 accuracy is 0.450/0.650 for Laya
 (\noul/\choice) and 0.633/0.667 for Vela; FinDVer is 0.712/0.644 for Laya and
@@ -52,11 +53,11 @@ $\Delta_i=\mathbf{1}[\choice_i\text{ correct}]-
 \mathbf{1}[\noul_i\text{ correct}]\in\{-1,0,+1\}$. The features are deployable at
 the moment of decision: $p$, $|p-0.5|$, the binary entropy, and a fixed spline
 on $p$; no \choice{} output, gold label or downstream feature is used. A second
-sweep adds structural/length counts (B1), 16-d train-fitted LSA (B2), and, for
-Vela only, frozen input-only hidden states with train-fitted PCA (B3). We
-compare logistic regression, ridge, a shallow tree, a confidence threshold and a
-never-switch baseline. Laya has no documented hidden-state interface; B5 was not
-run. Training uses group-aware
+sweep adds structural/length counts (B1), 16-d train-fitted LSA (B2), and frozen
+input-only hidden states with train-fitted PCA (B3) for both models. We compare
+logistic regression, ridge, a shallow tree, a confidence threshold and a
+never-switch baseline. Laya has no documented hidden-state API, so its arm uses
+the loaded encoder directly (private, input-only, 512-token cap); B5 was not run. Training uses group-aware
 three-fold out-of-fold predictions; the predictor and threshold are then chosen
 together on \texttt{selection\_dev} by cost-adjusted net utility, frozen, and
 evaluated once on \texttt{confirm}. Net utility is (repairs $-$ regressions)
