@@ -302,6 +302,8 @@ def main():
         "analysis_type": "post-hoc_exploratory",
         "confirm_inspected": True,
         "model_calls": 0,
+        "additional_noul_choice_calls": 0,
+        "input_encoder_forwards_note": "hidden-state extraction forwards are recorded in the model manifests; no task calls",
         "boots": args.boots,
         "feature_dir": feature_rel,
         "arms_planned": ["B0", "B1", "B2", "B3"],

@@ -291,6 +291,8 @@ def main():
         "analysis_type": "post-hoc_exploratory",
         "confirm_inspected": True,
         "model_calls": 0,
+        "additional_noul_choice_calls": 0,
+        "input_encoder_forwards_note": "hidden-state extraction forwards are recorded in the model manifests; no task calls",
         "smoke": bool(args.smoke),
         "boots": 5000,
         "seed": 17,
