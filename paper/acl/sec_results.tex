@@ -3,140 +3,97 @@
 
 \input{tables/tab_complementarity}
 
-Table~\ref{tab:complementarity} answers the first question at row level. Gross
-complementarity (repairs before subtracting harmful switches) is not scarce. On CodeXGLUE with Laya, \choice{} repairs 14 of
-60 rows (23.3\%; 14 of the 27 \noul{} errors), and the per-row oracle reaches
-0.783 accuracy against 0.550 for the better fixed action, a headroom of 0.233.
-The same cell shows why headroom overstates deployable gain: \choice{} breaks 15 rows
-(25.0\%; 15 of the 33 correct \noul{} answers), so the net loss on the training
-pool is 1 row ($-1.7$ accuracy points) and the training net-repair interval
-spans zero.
-The other three binary cells have smaller gross opportunities (headroom
-0.067--0.117) and net counts between $-6$ and $+1$. Across the four cells, the
-training pool never produces a net repair distinguishable from zero.
+Gross complementarity is common, but net complementarity is not. On CodeXGLUE
+with Laya, \choice{} repairs 14 of 27 \noul{} errors while breaking 15 of 33
+correct answers, a net loss of one row; Table~\ref{tab:complementarity} reports
+per-cell counts and intervals. Headroom is computed with gold labels and
+therefore overstates what a deployable policy can obtain. The other three cells
+show the same pattern: headroom exists, but net repairs do not separate from
+zero.
 
-Held-out pools do not turn the gross opportunity into a stable net gain.
-Laya on CodeXGLUE gains 20.0 points on dev
-($[+1.7,+38.3]$), but the same frozen direction gains only 1.7 points on confirm
-($[-18.3,+20.0]$). That gap is pool variability, not a routing effect: the
-direction was fixed on train, and dev is the first held-out pool. FinDVer with Laya is the
-exception that tests the narrative. Its confirm net repair is $+13.6$ points
-$[+2.0,+24.6]$, and the fixed-action accuracy difference is $+0.136$
-$[+0.020,+0.246]$. The corresponding macro-F1 difference, however, is $+0.111$
-with an interval that crosses zero, and the better fixed action reverses from
-\noul{} on dev to \choice{} on confirm. The cell therefore contains an
-unadjusted, single-pool accuracy gain on confirm, but no macro-F1 gain and no
-direction a train-selected policy could have exploited. CodeXGLUE
-with Vela moves the other way: the frozen direction is \choice{}-to-\noul{},
-the train net is $-6$, and confirm is exactly zero. FinDVer with Vela is negative
-on confirm ($-2.3$ points). Complementarity exists in the action set, but it is
-sparse, metric-dependent and pool-dependent, and every fixed-action macro-F1
-interval covers zero.
+Held-out pools do not turn gross opportunity into a stable net gain. Laya on
+CodeXGLUE gains 20.0 points on dev but only 1.7 on confirm; because the switching
+direction is fixed on the training split, this gap reflects pool variation
+rather than threshold selection. FinDVer/Laya is the exception, but its macro-F1
+interval crosses zero and the better fixed action reverses across pools.
+Table~\ref{tab:complementarity} reports all cells and intervals; no fixed-action
+macro-F1 interval excludes zero. Complementarity exists in the action set, but it
+is sparse, metric-dependent and pool-dependent.
 
-Repairs concentrate around $p\in[0.4,0.8]$ and are near zero in the lowest band,
-the opposite of a confidence cascade,
-which switches when the model is uncertain, whereas \choice{} repairs rows where
-\noul{} was confident and wrong. Recalibration is monotone and cannot move
-repairable rows into the low-confidence tail.
+Repairs concentrate among confident-but-wrong \noul{} rows, the opposite of a
+confidence cascade, which switches when the model is uncertain. Recalibration is
+monotone and cannot move these rows into the low-confidence tail.
 
 \input{tables/tab_predictability}
 
-The second question is whether the signed incremental value of \choice{} is
-predictable from the first call. Table~\ref{tab:predictability} uses
-$\Delta_i=\mathbf{1}[\choice_i\text{ correct}]-
-\mathbf{1}[\noul_i\text{ correct}]\in\{-1,0,+1\}$. This is per-example
-accuracy, not an additive macro-F1 increment. Out-of-fold (OOF) Spearman
-correlation between predicted and realised $\Delta$ is $-0.02$, $+0.19$,
-$+0.13$ and $-0.17$; every group-bootstrap interval includes zero.
-Signed-$\Delta$ repair AUROC is 0.36, 0.74, 0.46 and 0.40; regression AUROC is
-0.61, 0.33, 0.71 and 0.36. For this probability-only predictor, the
-dev-selected thresholds yield non-positive confirm cost-adjusted utility in all
-four cells; the Vela on FinDVer interval
-$[-7.5,-0.1]$ is negative, and Vela on CodeXGLUE never switches. The raw
-always-switch baseline is $+1.7$, $0.0$, $+13.6$ and $-2.3$, so the predictor
-forgoes the $+13.6$ gain on FinDVer with Laya. A repair-label predictor reaches
-0.92 repair AUROC but also fails on confirm.
+The signed value of the second action is only weakly predictable from the first
+call. The target is the per-row difference in correctness between \choice{} and
+\noul{}, not an additive macro-F1 increment; Table~\ref{tab:predictability}
+reports per-cell estimates. Out-of-fold rank correlations are near zero (range
+$-0.17$ to $+0.19$; every group-bootstrap interval includes zero), and the
+probability-only predictor yields non-positive cost-adjusted utility in all four
+cells, forgoing the $+13.6$ gain on FinDVer/Laya. A repair-label predictor also
+fails on confirm, so ranking repairs is not the same as ranking net utility.
 
-Adding features to the probability score does not produce a reliable increment.
-A length-feature arm is nominal ($+2.61$, then $+2.17$); neither survives Holm,
-and the only excluding-zero interval is negative and cost-only
-($-2.27$ $[-3.19,-1.25]$).
+\input{tables/tab_a5b}
 
-The second sweep is mostly degenerate: 17 of 24 post-hoc comparisons are
-degenerate or switch-only. The single accuracy-bearing increment is FinDVer/Laya
-with LSA logistic, $+6.48$ $[+0.09,+12.89]$ over the probability-only arm,
-resting on 3/16 groups with one-sided exact $p=0.125$. Its confirm policy net
-($6.25$) remains below the two-call $+8.64$ baseline, and its dev net ($1.36$)
-trails the probability-only baseline ($1.53$).
+Adding features does not produce a reliable increment. Across the exploratory
+sweep, the comparisons are mostly degenerate and only one interval carries
+accuracy (FinDVer/Laya LSA logistic, $+6.48$; Table~\ref{tab:a5b}). Laya's
+private encoder truncates long inputs, and the hidden-state refit still spans
+zero; the dual-head classifier also adds no reliable increment. The tested
+feature families therefore leave the predictability gap open.
 
-Hidden-state and dual-head arms do not close the gap. Laya's private encoder
-truncates 74/180 CodeXGLUE rows and 112/163 FinDVer rows. On CodeXGLUE/Laya,
-removing truncated rows still leaves an interval spanning zero ($+6.88$
-$[-8.28,+22.34]$, $p=0.34$); on FinDVer/Laya, the hidden-state arm never
-switches. The dual-head classifier shows no reliable increment in any of the 3
-identifiable cells (0/3).
+Recalibration changes probabilities without changing the action ordering that
+routing needs. Temperature scaling lowers ECE in three of four cells, but
+FinDVer/Vela rises and the reachable band class is unchanged; selected
+thresholds move only within threshold noise. The decisive quantity is
+probability-only repair AUROC: 0.336 and 0.095 in the two FinDVer cells, where probability ranks
+repairable rows \emph{below} chance. Better-calibrated probabilities therefore
+do not imply a better action ranking.
 
-Calibration is a control. Raw probabilities are poorly calibrated on confirm
-(ECE 0.090--0.290; Brier 0.218--0.287). Temperature scaling, fitted on train,
-reduces ECE in three of four cells (to 0.045--0.141; FinDVer/Vela rises to
-0.169) and Brier in three of four, but leaves the band class unchanged. Selected
-policies still move: raw net repairs are $-5.0$, $0.0$, $+2.3$, $-2.3$
-(CodeXGLUE/Laya, CodeXGLUE/Vela, FinDVer/Laya, FinDVer/Vela); scaled ones are
-$-1.7$, $+1.7$, $0.0$, $0.0$, consistent with threshold noise.
-Raw-probability repair AUROC is 0.791, 0.444, 0.336, 0.095 in the same order;
-the two FinDVer cells rank repairable rows \emph{below} chance.
-
-The third question is whether search converts the available signal into a
-deployable policy. We compare one-call \noul-only and \choice-only, the two-call
+Search does not convert the available signal into a deployable policy. We
+compare one-call \noul-only and \choice-only, the two-call
 fixed switch, five GA seeds, a budget-matched 22-point grid, and an exact
-enumeration of 1,831 candidates per cell. Table~\ref{tab:revision-search}
+enumeration of 1,831 candidates per cell. The grid tests whether a simple
+deterministic baseline suffices, while exact enumeration removes the possibility
+that the band class contains a better policy the optimiser missed.
+Table~\ref{tab:revision-search}
 reports confirm macro-F1 and calls per row; the train-selected one-call action is
 \noul{} except for CodeXGLUE with Vela.
 
-No GA seed shows a detectable macro-F1 advantage over that action: none of the
-40 paired intervals excludes zero, and the point estimates split 7 positive, 7
-negative and 26 exact ties. The only Holm rejection is negative and
-cost-adjusted: CodeXGLUE with Vela, dev, seed 41, $J=-0.0751$
-$[-0.1521,-0.0358]$, of which $-0.039$ is the extra call; its macro-F1
-difference is $-0.0360$ $[-0.1148,0.0]$. Against the diagnostic pool-best action
-(chosen on the same heldout pool; not deployable), both differing cells favour
-the fixed action.
-
-Deterministic search separates search adequacy from transfer. The 22-point grid
-improves train $J$ in two cells, ties in one and loses in one; the exact band
-improves it in three of four. Across dev and confirm,
-neither family has a macro-F1 interval excluding zero (0/8 each); within each
-family's eight, the 22-point grid and exact enumeration produce predictions
-identical to the fixed action in 4/8 and 3/8 cases, so some tests are
-degenerate. Only 3 of
-16 heldout evaluations exceed the pool-best fixed action (6 of 16 exceed the
-train-selected one; four of the six are one-row effects, as are two of the three
-pool-best wins). CodeXGLUE with Vela exposes a representational
-limit: a two-call band cannot express one-call \choice-only, so its $J$ deficit
-is the extra call rather than a search failure. Exact enumeration therefore
-closes the search-adequacy question for this policy class, but it does not test
-other classes or feature sets.
-
-Across 120 policy rows (31 macro-F1 inferential tests) plus 12 feature
-comparisons (132 records), there is no macro-F1 Holm rejection and one negative
-$J$ rejection; GA-versus-random remains null (60/60), ES-versus-random null in
-30, and NSGA-II's accuracy-plus-cost objective is not re-audited.
-
 \input{tables/tab_revision_search}
 
-The trajectory diagnostics show early plateaus: 15/21 runs stop improving after
-generation zero, the mean neutral-mutation rate is 0.68--0.73, and at budget 48
-the GA evaluates 22/17/23 unique genomes.
+No GA seed shows a detectable macro-F1 advantage over that action (0/40). The
+only Holm rejection is negative and cost-adjusted: CodeXGLUE with Vela, dev,
+seed 41, $J=-0.0751$, half from the extra call. Against the diagnostic pool-best
+action, both differing cells favour the fixed action.
 
-Off-diagonal transfer is not positive: 7/24 point estimates are positive but
-none has an interval above zero; 4/24 intervals lie below zero (6/32 with
-diagonals). The fault map reproduces 13/15 dev and 10/15 confirm cells; the
-stable high-severity region is the mid-confidence band on ProcessBench.
+Neither the 22-point grid nor exact enumeration produces a held-out macro-F1
+interval excluding zero (0/8 each), and both often reproduce the fixed action, so
+the tests are partly degenerate rather than uniformly negative. This separates
+search adequacy from transfer. Only 3/16
+held-out evaluations exceed the pool-best action. CodeXGLUE with Vela exposes a representational
+limit: a two-call band cannot express one-call \choice-only, so its $J$ deficit
+is the extra call rather than a search failure. Exact enumeration therefore
+closes the search-adequacy question for this policy class; transfer and
+representation remain open.
 
-Selective abstention on ProcessBench is weak: accuracy is 0.133/0.083 for
-Laya/Vela at full coverage, 0.100/0.069 at 50\% and 0.105/0.143 at 25\%; the
-area under the risk--coverage curve (AURC) is 0.894 for Laya
-and 0.883 for Vela.
+Across 120 policy rows (31 macro-F1 inferential tests) plus 12 feature
+comparisons, there is no macro-F1 Holm rejection and one negative $J$ rejection;
+GA and ES versus random search remain null, and NSGA-II's accuracy-plus-cost
+objective is not re-audited.
+
+Trajectories plateau early; a 48-evaluation probe evaluates only 22/17/23 unique
+genomes.
+
+Off-diagonal transfer is null: 7/24 point estimates are positive, but none has
+an interval above zero, and several lie below. The mid-confidence ProcessBench
+band is the most severe region on both dev and confirm, locating the failure in
+rows where the first call is confident but wrong. Selective abstention on
+ProcessBench is weak: the area under the
+risk--coverage curve (AURC) is 0.894 for Laya and 0.883 for Vela, so confidence
+alone does not yield a stable accuracy gain.
 
 
 

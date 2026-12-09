@@ -5,7 +5,8 @@
 $\Delta_i=\mathbf{1}[\textsc{Choice}_i\text{ correct}]-
 \mathbf{1}[\textsc{Noul}_i\text{ correct}]\in\{-1,0,+1\}$. OOF $\rho$ uses
 group-aware three-fold CV on train; the threshold is selected
-on dev by cost-adjusted utility. Raw net is mean $\Delta$;
+on dev by cost-adjusted utility. Repair is the fitted predictor's repair
+AUROC. Raw net is mean $\Delta$;
 cost-adjusted net subtracts $\lambda=0.05$ per switch; key 95\% CIs are in the
 text. Last column: switches/rows. C=CodeXGLUE, F=FinDVer, L=Laya, V=Vela. A
 later exploratory sweep (structural, LSA,

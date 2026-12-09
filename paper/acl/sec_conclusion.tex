@@ -12,13 +12,13 @@ Repair opportunities exist---a per-row oracle gains up to 23.3 points on the
 training pool---but
 harmful switches offset repairs, and the net balance is small and unstable
 across pools. One-call \choice{} matches fixed two-call switch at half cost
-because \choice(x) does not depend on the \noul{} answer. Exact enumeration of
-1,831 candidates per cell improves train $J$ in three of four cells, yet no
+because \choice(x) does not depend on the \noul{} answer. Exact enumeration
+improves train $J$ in three of four cells, yet no
 held-out macro-F1 interval excludes zero (0/8). A signed-value predictor has
 weak out-of-fold rank correlation and non-positive cost-adjusted utility in all
 four cells. Structural, semantic and hidden-state features, including a
 dual-head classifier, do not close this gap; recalibration lowers ECE and Brier
-in three of four cells without improving the ranking of repairable rows.
+in three of four cells without improving repair ranking.
 
 \textbf{Limitations.} Our pools are small (60 rows per binary cell; 16 FinDVer
 confirm groups), so intervals are wide and pool-to-pool variation can dominate.

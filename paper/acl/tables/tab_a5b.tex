@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Exploratory feature sweep. $\Delta$ is confirm cost-adjusted
+net utility over the probability-only arm; $p$ is one-sided exact group
+sign-flip. Among the length features, only the negative
+cost-only interval ($-2.27$) excludes zero. The LSA arm's confirm policy net is
+6.25 (two-call baseline 8.64) and dev net 1.36 (probability-only 1.53). Laya's
+encoder truncates 74/180 CodeXGLUE and 112/163 FinDVer rows; the hidden refit
+uses 37/37/32 rows and gives $+6.88$ $[-8.28,+22.34]$, $p=0.34$. The dual-head
+classifier adds no reliable increment in 0/3 identifiable cells.}
+\label{tab:a5b}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Arm & Cell & $\Delta$ (95\% CI) & Groups & $p$ \\
+\midrule
+LSA logistic & F-L & $+6.48$ $[+0.09,+12.89]$ & 3/16 & 0.125 \\
+Hidden refit & C-L & $+6.88$ $[-8.28,+22.34]$ & 6/16 & 0.34 \\
+Dual head & 3 cells & 0 accepted & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

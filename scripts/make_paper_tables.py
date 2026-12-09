@@ -214,7 +214,8 @@ def tab_predictability() -> None:
 $\Delta_i=\mathbf{1}[\textsc{Choice}_i\text{ correct}]-
 \mathbf{1}[\textsc{Noul}_i\text{ correct}]\in\{-1,0,+1\}$. OOF $\rho$ uses
 group-aware three-fold CV on train; the threshold is selected
-on dev by cost-adjusted utility. Raw net is mean $\Delta$;
+on dev by cost-adjusted utility. Repair is the fitted predictor's repair
+AUROC. Raw net is mean $\Delta$;
 cost-adjusted net subtracts $\lambda=0.05$ per switch; key 95\% CIs are in the
 text. Last column: switches/rows. C=CodeXGLUE, F=FinDVer, L=Laya, V=Vela. A
 later exploratory sweep (structural, LSA,
@@ -621,7 +622,7 @@ def tab_revision_search() -> None:
         rows["Grid-22"].append(fmt(a2[cell]["eval_confirm"]))
         rows["Exact"].append(fmt(a3[cell]["eval_confirm"]))
     body = (
-        r"""\begin{table}[t]
+        r"""\begin{table}[H]
 \centering
 \footnotesize
 \caption{Confirm macro-F1 / mean calls per row. Noul and Choice cost one
