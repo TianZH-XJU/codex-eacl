@@ -59,25 +59,23 @@ forgoes the $+13.6$ gain on FinDVer with Laya. A repair-label predictor reaches
 
 Adding features to the probability score yields no reliable increment. The
 length-feature arm (three learners, five of twelve comparisons inferential) gives
-a nominal
-$+2.61$ $[0.0,+7.50]$ (one net row plus saved calls), then $+2.17$
+a nominal $+2.61$ $[0.0,+7.50]$ (one net row plus saved calls), then $+2.17$
 $[-8.33,+12.17]$; none survives Holm, and the only excluding-zero interval is
-negative and cost-only ($-2.27$ $[-3.19,-1.25]$). A second sweep used a nine-feature nonlinear
-baseline plus structural/lexical counts (B1), 16-d LSA (B2) and input-encoder
-hidden states (B3) for both models, with logistic/ridge: 17 of 24 post-hoc
-comparisons are degenerate or switch-only. Among the seven non-degenerate
-comparisons (two involve a switch-all arm), one uncorrected interval excludes
-zero: FinDVer/Laya B2 logistic, $+6.48$ $[+0.09,+12.89]$, post-hoc single-cell,
-3 repairs in 3/16 groups, own cost CI including zero
-($+6.25$ $[-0.17,+12.75]$); OOF 0.11 vs 0.18 (B0), dev 1.36 vs 1.53, ridge
-$-2.05$, Vela $-2.39$; the two-call $+8.64$ always-switch baseline still beats
-it. Two other excluding-zero intervals ($+1.36$, $+1.25$) are cost-only. B3
-logistic reaches OOF 0.37 $[+0.06,+0.67]$ on FinDVer/Vela (dev $+3.2$) but
-confirm $-4.77$ with two regressions; CodeXGLUE/Vela B3 never switches. Laya's
-arm (private encoder; 512-token cap; 74/180 and 112/163 rows truncated) also
-collapses: CodeXGLUE/Laya B3 switches all 60 rows (logistic $-3.83$), FinDVer/Laya
-B3 never switches (0/44; $+0.23$, cost-only). We claim no reliable increment
-beyond that baseline, not that features are useless.
+negative and cost-only ($-2.27$ $[-3.19,-1.25]$). A second sweep adds structural
+counts (B1), 16-d LSA (B2) and input-only hidden states (B3) for both models,
+with logistic/ridge: 17 of 24 post-hoc comparisons are degenerate or
+switch-only. Of the seven non-degenerate ones (two of them switch every row),
+one accuracy-bearing interval excludes zero: FinDVer/Laya B2 logistic, $+6.48$
+$[+0.09,+12.89]$, 3 repairs in 3/16 groups, still below the two-call $+8.64$
+always-switch baseline. It is descriptive: one-sided exact group sign-flip
+$p=0.125$, the floor with three contributing groups, and it is behind B0 on dev
+($+1.36$ vs $+1.53$). Laya's private-encoder arm truncates 74/180 and 112/163 rows; the
+untruncated refit (37/37/32) switches 6/32, not all 60, but stays null ($+6.88$
+$[-8.28,+22.34]$, $p=0.34$), and CodeXGLUE/Vela B3 never switches. B3 logistic
+reaches OOF 0.37 on FinDVer/Vela but confirm $-4.77$. The dual-head signed target
+is not identifiable for CodeXGLUE/Vela (4 training negatives) and adds nothing
+elsewhere ($+2.05$, $p=0.5$; $+1.14$ cost-only, $p=1$). We claim no reliable
+increment beyond that baseline, not that features are useless.
 
 Calibration is a control. Raw probabilities are poorly calibrated on
 confirm: ECE ranges from 0.090 to 0.290 and Brier scores

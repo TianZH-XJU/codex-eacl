@@ -313,9 +313,23 @@
       "added_utc": "2026-12-09T11:05:46.303593+00:00",
       "git_sha": "58297c65bbacc7a1b616a3bb2e9ca18dbf403756",
       "model_calls": 0
+    },
+    "results/v4_1/final/a5b_sensitivity.json": {
+      "producer": "scripts/analyze_a5b_sensitivity.py",
+      "reproduce": "python scripts/analyze_a5b_sensitivity.py",
+      "inputs": [
+        "results/v4_1/final/feature_incremental.json",
+        "results/v4_1/features/laya_hidden_manifest.json",
+        "results/v4_1/features/vela_hidden_manifest.json",
+        "results/v4/evolution/cache_*"
+      ],
+      "verified": "exact group sign-flip (B2 p=0.125); Laya untruncated refit 37/37/32 p=0.34; B5 3/4 identifiable, 0 acceptance; 5000 boots; repo_commit da4f778",
+      "added_utc": "2026-12-09T11:38:38.693533+00:00",
+      "git_sha": "da4f7789581882969b2cf2411816597a73f6ce4b",
+      "model_calls": 0
     }
   },
   "revision_entries_added_utc": "2026-12-07T22:51:51.964540+00:00",
-  "revision_git_sha": "58297c65bbacc7a1b616a3bb2e9ca18dbf403756",
-  "last_revision_rerun_utc": "2026-12-09T11:05:46.303593+00:00"
+  "revision_git_sha": "da4f7789581882969b2cf2411816597a73f6ce4b",
+  "last_revision_rerun_utc": "2026-12-09T11:38:38.693533+00:00"
 }

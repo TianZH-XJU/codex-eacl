@@ -73,7 +73,33 @@ input-only; it does not read the NOUL/CHOICE answer. Laya truncates to
 mismatch. Mean pooling excludes the closing separator. If the private interface
 changes or fails, the arm is recorded as `blocked`, not silently skipped.
 
-## 7. Cost accounting
+## 8. Addendum 2026-12-09: exact inference, truncation sensitivity, B5
+
+Pre-declared before the sensitivity/B5 run.
+
+1. **Exact group sign-flip replaces percentile-only inference.** For every
+   non-degenerate arm-minus-B0 comparison, the confirm statistic is the raw
+   signed-utility difference. The resampling unit is the group; with <=20 groups
+   enumerate all sign flips, otherwise use 100,000 Monte Carlo flips with the
+   add-one correction. Report the one-sided p for "arm better than B0". If
+   p >= 0.05, the arm is descriptive even if its bootstrap interval excludes 0.
+2. **B3 truncation sensitivity.** For `code_laya` only, drop truncated rows from
+   train/dev/confirm, refit B0 and B3 (PCA on the filtered train), reselect the
+   threshold on the filtered dev, and evaluate once on the filtered confirm.
+   Report n rows/groups. `findver_laya` truncated-only is descriptive; its
+   group-excluded confirm subset has 3 rows / 2 groups and is `not_identifiable`.
+3. **B5 dual-head.** Targets `1[Delta=+1]` and `1[Delta=-1]`, two separate
+   `StandardScaler + LogisticRegression(C=1)` heads, score difference
+   `P(+1)-P(-1)`. Features: B0 only and B0+B2 (the only positive arm's family);
+   no B3, no C/class-weight search. A head with fewer than 5 train positives is
+   `not_identifiable` and not fitted. Compare to B0 on the same OOF/dev/confirm
+   rule. Acceptance for an increment: confirm cost CI excludes 0, exact
+   group-flip p < 0.05, OOF Spearman CI excludes 0, and dev >= B0.
+4. **Point 7 label.** After sensitivity+B5: SOLVED only if coverage, target
+   re-parameterization, exact inference and claim discipline all hold; otherwise
+   ADDRESSED/PARTIAL. B5 is the required target parameterization.
+
+## 9. Cost accounting
 
 Record one-time extraction wall time, peak RSS, number of forwards, and whether
 extraction can share the NOUL forward. Cache features under

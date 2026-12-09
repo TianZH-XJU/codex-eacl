@@ -21,8 +21,9 @@ is non-positive in all four cells. Structural, semantic and hidden-state
 features leave one uncorrected interval above zero among seven non-degenerate
 comparisons (two involve a switch-all arm; the other two excluding-zero
 intervals are cost-only), without out-of-fold or dev support. Hidden states cover
-both models but collapse: Vela's only active cell regresses on confirm; Laya is
-constant. Recalibration
+both models but collapse: Vela's only active cell regresses on confirm; Laya's
+arms are degenerate, and dropping its truncated rows still leaves a null. The
+dual-head target also adds nothing. Recalibration
 lowers ECE and Brier without improving the ranking of repairable rows; in both
 FinDVer cells probability ranks them below chance.
 

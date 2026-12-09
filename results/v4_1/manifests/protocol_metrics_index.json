@@ -554,9 +554,24 @@
       "pools": "input-only forward on train/dev/confirm",
       "has_run_manifest": false,
       "has_git_sha": true
+    },
+    "a5b_sensitivity": {
+      "file": "results/v4_1/final/a5b_sensitivity.json",
+      "experiment_id": "A5-B-sensitivity",
+      "protocol_version": "v4.1-revision-a5b",
+      "status": "passed",
+      "cells": [
+        "code_laya",
+        "code_vela",
+        "findver_laya",
+        "findver_vela"
+      ],
+      "pools": "post-hoc sensitivity on train/dev/confirm",
+      "has_run_manifest": false,
+      "has_git_sha": true
     }
   },
   "revision_index_added_utc": "2026-12-07T22:52:01.424162+00:00",
-  "revision_git_sha": "58297c65bbacc7a1b616a3bb2e9ca18dbf403756",
+  "revision_git_sha": "da4f7789581882969b2cf2411816597a73f6ce4b",
   "last_revision_rerun_utc": "2026-12-07T23:18:08.209927+00:00"
 }
