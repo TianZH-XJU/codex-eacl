@@ -120,6 +120,14 @@ def subset_b3(cell, feature_dir):
         B3[s] = np.hstack([B0[s], pca.transform(H[s])])
     B0r = F.arm_report(rows, B0, task, 5000)
     B3r = F.arm_report(rows, B3, task, 5000)
+    y = np.asarray([int(choice_correct(r, task)) - int(noul_correct(r)) for r in rows["train"]])
+    groups = np.asarray([r["group_id"] for r in rows["train"]])
+    oof = {
+        "B0": {k: F.fold_local_scores(rows["train"], None, None, "B0", task, y, groups, k) for k in F.KINDS},
+        "B3": {k: F.fold_local_scores(rows["train"], None, H["train"], "B3", task, y, groups, k) for k in F.KINDS},
+    }
+    B0r = F.arm_report(rows, B0, task, 5000, oof_override=oof["B0"])
+    B3r = F.arm_report(rows, B3, task, 5000, oof_override=oof["B3"])
     incremental = {}
     for k in F.KINDS:
         r = paired_net_bootstrap(
@@ -139,26 +147,57 @@ def subset_b3(cell, feature_dir):
     }
 
 
-def dual_scores(Xtr, ytr, groups, Xs):
+def b5_fold_oof(rows, texts, arm, y, groups):
+    from sklearn.model_selection import StratifiedGroupKFold
+
+    cv = StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=17)
+    oof = np.zeros(len(y))
+    for tr, va in cv.split(np.zeros(len(y)), y, groups):
+        p = np.asarray([[float(r["noul_p"])] for r in rows])
+        sp = F.spline_fit(p[tr, 0])
+        base_tr = np.hstack([p[tr], np.abs(p[tr] - 0.5),
+                             -(p[tr] * np.log(np.clip(p[tr], 1e-6, 1)) +
+                               (1 - p[tr]) * np.log(np.clip(1 - p[tr], 1e-6, 1))),
+                             sp.transform(p[tr, 0].reshape(-1, 1))])
+        base_va = np.hstack([p[va], np.abs(p[va] - 0.5),
+                             -(p[va] * np.log(np.clip(p[va], 1e-6, 1)) +
+                               (1 - p[va]) * np.log(np.clip(1 - p[va], 1e-6, 1))),
+                             sp.transform(p[va, 0].reshape(-1, 1))])
+        if arm == "B0":
+            Xtr, Xva = base_tr, base_va
+        else:
+            sem, _, _ = F.fit_svd([texts[i] for i in tr], [[texts[i] for i in va]])
+            Xtr, Xva = np.hstack([base_tr, sem[0]]), np.hstack([base_va, sem[1]])
+        probs = []
+        for cls in (1, -1):
+            m = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=5000))
+            m.fit(Xtr, (y[tr] == cls).astype(int))
+            probs.append(m.predict_proba(Xva)[:, 1])
+        oof[va] = probs[0] - probs[1]
+    return oof
+
+
+def dual_scores(Xtr, ytr, groups, Xs, oof_override=None):
     """OOF/full dual-head scores; returns (oof_scores, full_scores, meta)."""
     pos = int(np.sum(ytr == 1))
     neg = int(np.sum(ytr == -1))
     if pos < 5 or neg < 5:
         return None, None, {"status": "not_identifiable", "pos": pos, "neg": neg}
-    oof = np.zeros(len(ytr))
-    cv = StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=17)
-    for tr, te in cv.split(Xtr, ytr, groups):
-        probs = []
-        for cls in (1, -1):
-            m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000))
-            m.fit(Xtr[tr], (ytr[tr] == cls).astype(int))
-            probs.append(m.predict_proba(Xtr[te])[:, 1])
-        oof[te] = probs[0] - probs[1]
+    oof = oof_override if oof_override is not None else np.zeros(len(ytr))
+    if oof_override is None:
+        cv = StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=17)
+        for tr, te in cv.split(Xtr, ytr, groups):
+            probs = []
+            for cls in (1, -1):
+                m = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=5000))
+                m.fit(Xtr[tr], (ytr[tr] == cls).astype(int))
+                probs.append(m.predict_proba(Xtr[te])[:, 1])
+            oof[te] = probs[0] - probs[1]
     full = []
     for X in Xs:
         probs = []
         for cls in (1, -1):
-            m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000))
+            m = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=5000))
             m.fit(Xtr, (ytr == cls).astype(int))
             probs.append(m.predict_proba(X)[:, 1])
         full.append(probs[0] - probs[1])
@@ -180,7 +219,10 @@ def b5_cell(cell, boots):
     groups = np.asarray([r["group_id"] for r in rows["train"]])
     out = {"status": "ok", "arms": {}}
     for name, X in (("B0", B0), ("B0+B2", B2)):
-        oof, full, meta = dual_scores(X["train"], ytr, groups, [X["dev"], X["confirm"]])
+        oof_override = b5_fold_oof(rows["train"], texts["train"], name, ytr, groups)
+        oof, full, meta = dual_scores(
+            X["train"], ytr, groups, [X["dev"], X["confirm"]], oof_override=oof_override
+        )
         if oof is None:
             out["arms"][name] = meta
             continue
@@ -222,6 +264,8 @@ def b5_cell(cell, boots):
         r["acceptance"] = bool(
             r["excludes_zero"] and r["exact_signflip"]["p_one_sided"] < 0.05
             and r["oof_ci_excludes_zero"] and r["dev_ge_B0"]
+            and not r.get("effectively_degenerate")
+            and not arm.get("degenerate_mask") and not base_arm.get("degenerate_mask")
         )
         out["incremental"] = {"B0+B2_minus_B0": r}
     return out

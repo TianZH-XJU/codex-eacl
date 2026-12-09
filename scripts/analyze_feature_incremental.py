@@ -183,14 +183,54 @@ def policy_macro_f1(rows, mask, task):
     return float(f1_score(y_true, y_pred, average="macro"))
 
 
-def arm_report(rows_by_split, X_by_split, task, boots):
+def fold_local_scores(rows, texts, hidden, arm, task, y, groups, kind):
+    """Strict OOF: fit spline/SVD/PCA inside each training fold only."""
+    from sklearn.model_selection import GroupKFold
+
+    gkf = GroupKFold(n_splits=3)
+    scores = np.zeros(len(y), dtype=float)
+    Xtext = build_features(task, texts) if arm == "B1" else None
+    p_all = np.asarray([[float(r["noul_p"])] for r in rows])
+    for tr, va in gkf.split(np.zeros(len(y)), y, groups):
+        p = p_all
+        sp = spline_fit(p[tr, 0])
+        base_tr = np.hstack([p[tr], np.abs(p[tr] - 0.5),
+                             -(p[tr] * np.log(np.clip(p[tr], 1e-6, 1)) +
+                               (1 - p[tr]) * np.log(np.clip(1 - p[tr], 1e-6, 1))),
+                             sp.transform(p[tr, 0].reshape(-1, 1))])
+        base_va = np.hstack([p[va], np.abs(p[va] - 0.5),
+                             -(p[va] * np.log(np.clip(p[va], 1e-6, 1)) +
+                               (1 - p[va]) * np.log(np.clip(1 - p[va], 1e-6, 1))),
+                             sp.transform(p[va, 0].reshape(-1, 1))])
+        if arm == "B0":
+            Xtr, Xva = base_tr, base_va
+        elif arm == "B1":
+            Xtr, Xva = np.hstack([base_tr, Xtext[tr]]), np.hstack([base_va, Xtext[va]])
+        elif arm == "B2":
+            sem, _, _ = fit_svd([texts[i] for i in tr], [[texts[i] for i in va]])
+            Xtr, Xva = np.hstack([base_tr, sem[0]]), np.hstack([base_va, sem[1]])
+        elif arm == "B3":
+            n_comp = min(16, len(tr) - 1, hidden.shape[1])
+            pca = PCA(n_components=n_comp, random_state=17)
+            Ztr = pca.fit_transform(hidden[tr])
+            Xtr, Xva = np.hstack([base_tr, Ztr]), np.hstack([base_va, pca.transform(hidden[va])])
+        else:
+            raise ValueError(arm)
+        model = fit_full(Xtr, y[tr], kind)
+        scores[va] = model(Xva)
+    return scores
+
+
+def arm_report(rows_by_split, X_by_split, task, boots, oof_override=None):
     train, dev, confirm = rows_by_split["train"], rows_by_split["dev"], rows_by_split["confirm"]
     ytr = np.asarray([int(choice_correct(r, task)) - int(noul_correct(r)) for r in train], dtype=int)
     groups = np.asarray([r["group_id"] for r in train])
     S.RNG = np.random.RandomState(17)
     models = {}
     for kind in KINDS:
-        scores = S.oof_scores(X_by_split["train"], ytr, groups, kind)
+        scores = (oof_override or {}).get(kind)
+        if scores is None:
+            scores = S.oof_scores(X_by_split["train"], ytr, groups, kind)
         rho = float(spearmanr(scores, ytr).statistic) if len(set(ytr.tolist())) > 1 else None
         oof_rho = round(rho, 4) if rho is not None and np.isfinite(rho) else None
         oof_ci = None
@@ -292,6 +332,7 @@ def main():
         b3_status = "not_applicable"
         pca_dim = 0
         n_bad = 0
+        hidden_map = {}
         if cell in b3_expected:
             model_name = spec["model"]
             H = {s: None for s in rows_by_split}
@@ -311,11 +352,21 @@ def main():
                 for s in ("dev", "confirm"):
                     B3[s] = np.hstack([B0[s], pca.transform(H[s])])
                 arms["B3"] = B3
+                hidden_map["B3"] = H["train"]
                 n_bad = int(sum(int(v.sum()) for v in trunc.values()))
                 pca_dim = n_comp
                 b3_status = f"available:{n_comp}pca;truncated={n_bad}"
                 b3_ok.append(cell)
-        reports = {a: arm_report(rows_by_split, X, task, args.boots) for a, X in arms.items()}
+        ytr = np.asarray([int(choice_correct(r, task)) - int(noul_correct(r)) for r in rows_by_split["train"]], dtype=int)
+        groups = np.asarray([r["group_id"] for r in rows_by_split["train"]])
+        oof_map = {
+            a: {
+                k: fold_local_scores(
+                    rows_by_split["train"], texts["train"], hidden_map.get(a), a, task, ytr, groups, k
+                ) for k in KINDS
+            } for a in arms
+        }
+        reports = {a: arm_report(rows_by_split, X, task, args.boots, oof_override=oof_map[a]) for a, X in arms.items()}
         incremental = {}
         for kind in KINDS:
             for arm in ("B1", "B2", "B3"):

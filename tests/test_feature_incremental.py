@@ -39,6 +39,18 @@ def test_spline_block_fit_on_train_only():
     assert np.all(np.isfinite(z))
 
 
+def test_fold_local_scores_shapes():
+    rows = [
+        {"noul_p": 0.1 + 0.8 * (i / 29), "group_id": f"g{i}"}
+        for i in range(30)
+    ]
+    y = np.array([1 if i % 3 == 0 else (-1 if i % 3 == 1 else 0) for i in range(30)])
+    groups = np.array([r["group_id"] for r in rows])
+    s = F.fold_local_scores(rows, None, None, "B0", "code", y, groups, "ridge")
+    assert s.shape == (30,)
+    assert np.all(np.isfinite(s))
+
+
 def test_load_hidden_rejects_key_mismatch(tmp_path):
     rows = [
         {"key": "a", "group_id": "g1", "gold": True, "noul_p": 0.2, "switch_correct": True},
