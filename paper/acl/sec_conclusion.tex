@@ -5,7 +5,7 @@ the two binary tasks, our experiments on frozen Laya and Vela do not support tha
 promise: no tested GA/grid/band policy shows a detectable macro-F1 improvement
 over the train-selected one-call action, GA/ES show no detectable advantage over
 budget-matched random search, and the only corrected difference is a
-cost-adjusted $J$ penalty, about half from the extra call.
+cost-adjusted $J$ penalty, half from extra calls.
 
 Repair opportunities exist---a per-row oracle gains up to 23.3 accuracy
 points---but harmful switches offset repairs, and the net balance is small,
@@ -16,10 +16,13 @@ in three of four cells, but no heldout macro-F1 interval excludes zero (0/8; 2/8
 exact-band point estimates, 3/16 across both deterministic families, exceed the
 pool-best action); for this class the remaining failure is transfer, not search
 budget. A predictor of the signed value of switching has weak out-of-fold rank
-correlation, and its confirm cost-adjusted utility is non-positive in all four
-cells. Recalibration lowers ECE and Brier in most cells without improving the
-ranking of repairable rows, and in both FinDVer cells probability ranks them
-below chance.
+correlation, and the probability-only predictor's confirm cost-adjusted utility
+is non-positive in all four cells. Structural, semantic and Vela hidden-state
+features leave one uncorrected interval above zero among six non-degenerate
+comparisons (two others are switch-only), without out-of-fold or dev support;
+hidden states cover only Vela; the dual-head arm was not run. Recalibration
+lowers ECE and Brier without improving the ranking of repairable rows; in both
+FinDVer cells probability ranks them below chance.
 
 \textbf{Limitations.} Pools are small (FinDVer confirm has 16 groups), the
 \noul{} template was not audited, only two open models were run (Jev was not),

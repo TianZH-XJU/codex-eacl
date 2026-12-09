@@ -31,9 +31,7 @@ accuracy is 0.450/0.650 for Laya
 0.458/0.458 for Vela; ProcessBench step accuracy is 0.10 for both models.
 The protocol's \texttt{selection\_dev} denotes the \texttt{search\_dev} split.
 Near-identical per-call latency (about 2.2--2.8~s) is why call count, not a
-model-specific latency model, is the cost term in Equation~\ref{eq:fitness}. The
-better representation already depends on the task and model, and on FinDVer the
-two Vela actions are indistinguishable in aggregate.
+model-specific latency model, is the cost term in Equation~\ref{eq:fitness}.
 
 The first experiment measures action complementarity without training a router. For each
 task--model cell we take the better fixed action on \texttt{search\_train} and
@@ -51,11 +49,14 @@ the binary complementarity table.
 The second experiment asks whether the signed incremental value of the second
 action is predictable before that action is executed. The target is
 $\Delta_i=\mathbf{1}[\choice_i\text{ correct}]-
-\mathbf{1}[\noul_i\text{ correct}]\in\{-1,0,+1\}$. The features are deployable at the
-moment of decision: $p$, $|p-0.5|$ and the binary entropy $-p\log p -
-(1-p)\log(1-p)$; no \choice{} output, gold label or downstream feature is used.
-We compare logistic regression, a shallow decision tree, a single confidence
-threshold and a never-switch majority baseline. Training uses group-aware
+\mathbf{1}[\noul_i\text{ correct}]\in\{-1,0,+1\}$. The features are deployable at
+the moment of decision: $p$, $|p-0.5|$, the binary entropy, and a fixed spline
+on $p$; no \choice{} output, gold label or downstream feature is used. A second
+sweep adds structural/length counts (B1), 16-d train-fitted LSA (B2), and, for
+Vela only, frozen input-only hidden states with train-fitted PCA (B3). We
+compare logistic regression, ridge, a shallow tree, a confidence threshold and a
+never-switch baseline. Laya has no documented hidden-state interface; B5 was not
+run. Training uses group-aware
 three-fold out-of-fold predictions; the predictor and threshold are then chosen
 together on \texttt{selection\_dev} by cost-adjusted net utility, frozen, and
 evaluated once on \texttt{confirm}. Net utility is (repairs $-$ regressions)
@@ -95,7 +96,6 @@ use paired group bootstrap with 5{,}000 resamples and a fixed random state
 report), not the row, so dependence within a report is preserved. We use
 McNemar exact tests for repair/harmful counts \citep{mcnemar1947} and Wilson
 intervals for within-cell severity \citep{wilson1927}, but we do not call a
-result significant on the basis of a single seed or a single pool. The older
-locked test is not reused for the one-call comparison because its cost basis is
-the two-call policy. The confirm pools are held out from search and threshold
-selection but have been inspected during analysis.
+result significant on the basis of a single seed or a single pool. The confirm
+pools are held out from search and threshold selection but have been inspected
+during analysis.

@@ -60,11 +60,11 @@ gain is predictable from the first call, and whether GA, ES, and NSGA-II beat
 fixed one-call/two-call policies or budget-matched random search. Some rows are
 repairable: an oracle with gold labels gains up to 23.3 accuracy points. Net
 gains are sparse and uneven across datasets, and one-call \choice{} matches the
-two-call switch at half cost. Across 120 policy rows on the binary tasks (36 inferential tests), none shows a
-detectable macro-F1 gain; the only corrected difference is a cost-adjusted $J$
-penalty, half from extra calls. A first-call predictor has weak
-cross-validated rank correlation, and five text features add no detectable
-positive increment. Recalibration lowers calibration error but cannot supply the
+two-call switch at half cost. Across 120 policy rows on binary tasks (31
+inferential tests), none shows a detectable macro-F1 gain; the only corrected
+difference is a cost-adjusted $J$ penalty, half from extra calls. A first-call
+predictor has weak cross-validated rank correlation, and lexical and Vela hidden
+features add no reliable increment. Recalibration lowers calibration error but cannot supply the
 missing signal. The lesson: measure net complementarity and
 whether the second action's value is predictable before building a router.
 \end{abstract}

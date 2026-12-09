@@ -6,10 +6,10 @@ $\Delta_i=\mathbf{1}[\textsc{Choice}_i\text{ correct}]-
 \mathbf{1}[\textsc{Noul}_i\text{ correct}]\in\{-1,0,+1\}$. OOF $\rho$ uses
 group-aware three-fold CV on \texttt{search\_train}; the threshold is selected
 on \texttt{search\_dev} by cost-adjusted utility. Raw net is mean $\Delta$;
-cost-adjusted net subtracts $\lambda=0.05$ per switch; 95\% CIs and regression
-AUROC are in the text. Last column: switches/rows. A separate text-feature arm
-(five length features, three learners) is reported in the text and yields no
-positive increment.}
+cost-adjusted net subtracts $\lambda=0.05$ per switch; key 95\% CIs are in the
+text. Last column: switches/rows. A later exploratory sweep (structural, LSA,
+Vela hidden states) is reported in the text; among six non-degenerate
+comparisons one uncorrected interval excludes zero.}
 \label{tab:predictability}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule

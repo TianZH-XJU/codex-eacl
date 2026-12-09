@@ -259,5 +259,6 @@
 6. **表格与图**：Table 4 增加 `Fixed switch` 行，caption 写明两次调用、每单元 1,831 个候选；Method 引用 Figure 1；删除与正文重复的 ProcessBench 表（数字保留在正文）。
 7. **C13 回应文件**：参考文献字号改为“ACL 模板默认 10pt，正文 11pt”；正文页数改为“已验证 8 页”；区分送审稿基线 `9076e5d`、实验协议基线 `9c010898` 与当前快照。
 8. **状态文件**：`REVISION_TASKS.md`、`STATUS.md` 已同步；英文 appendix 的旧 locked-test 句子已改。
+9. **A5-B 特征增量实验**：新增结构/词汇、16 维 LSA、Vela 输入隐状态 PCA；20 个事后比较中 14 个退化/仅切换，六个非退化比较只有一个未校正区间排除零（FinDVer/Laya TF-IDF，3/16 组），无 OOF/dev 支持；Laya 无文档化隐状态接口，B5 未运行。
 
 仍剩余的唯一投稿动作：**D2，作者本人在 OpenReview 提交**（截止 2026-12-15 AoE）。

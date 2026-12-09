@@ -30,11 +30,8 @@ direction a train-selected policy could have exploited. CodeXGLUE
 with Vela moves the other way: the frozen direction is \choice{}-to-\noul{},
 the train net is $-6$, and confirm is exactly zero. FinDVer with Vela is negative
 on confirm ($-2.3$ points). Complementarity exists in the action set, but it is
-sparse, metric-dependent and pool-dependent.
-
-Every fixed-action macro-F1 difference on dev and confirm has a group-bootstrap
-interval covering zero, so the accuracy-level FinDVer gain does not become a
-macro-F1 gain.
+sparse, metric-dependent and pool-dependent, and every fixed-action macro-F1
+interval covers zero.
 
 The location of repairs matters: they concentrate around $p\in[0.4,0.8]$ and are
 near zero in the lowest band. This is the opposite of a confidence cascade,
@@ -52,26 +49,32 @@ accuracy, not an additive macro-F1 increment. Out-of-fold (OOF) Spearman
 correlation between predicted and realised $\Delta$ is $-0.02$, $+0.19$,
 $+0.13$ and $-0.17$; every group-bootstrap interval includes zero.
 Signed-$\Delta$ repair AUROC is 0.36, 0.74, 0.46 and 0.40; regression AUROC is
-0.61, 0.33, 0.71 and 0.36. The dev-selected thresholds yield non-positive
-confirm cost-adjusted utility in all four cells; the Vela on FinDVer interval
+0.61, 0.33, 0.71 and 0.36. For this probability-only predictor, the
+dev-selected thresholds yield non-positive confirm cost-adjusted utility in all
+four cells; the Vela on FinDVer interval
 $[-7.5,-0.1]$ is negative, and Vela on CodeXGLUE never switches. The raw
 always-switch baseline is $+1.7$, $0.0$, $+13.6$ and $-2.3$, so the predictor
 forgoes the $+13.6$ gain on FinDVer with Laya. A repair-label predictor reaches
 0.92 repair AUROC but also fails on confirm.
 
-Adding five deployable input-length features to the probability score does not
-produce a positive incremental signal. Across four cells and three low-capacity
-learners there are five inferential comparisons, none survives Holm. One
-estimate is $+2.61$ points $[0.0,+7.50]$, but the probability baseline switches
-three rows (one harmful) while the augmented arm switches none, so the
-difference is one net row plus saved calls, not a ranking gain; the next is
-$+2.17$ points $[-8.33,+12.17]$. Seven of the twelve comparisons are cost-only or degenerate:
-the only cost-adjusted interval that excludes zero is a switching-rate artifact
-(FinDVer with Vela, ridge: $-2.27$ points $[-3.19,-1.25]$), where the policy
-switches 25 of 44 rows instead of five with the same net $\Delta$. On FinDVer
-with Laya the cost-adjusted always-switch baseline ($+8.64$) beats every learned
-arm. We therefore claim no evidence of a positive incremental text signal, not
-that text is useless in general.
+Adding features to the probability score yields no reliable increment. The
+length-feature arm (three learners, five of twelve comparisons inferential) gives
+a nominal
+$+2.61$ $[0.0,+7.50]$ (one net row plus saved calls), then $+2.17$
+$[-8.33,+12.17]$; none survives Holm, and the only excluding-zero interval is
+negative and cost-only ($-2.27$ $[-3.19,-1.25]$). A second sweep used a nine-feature nonlinear
+baseline plus structural/lexical counts (B1), 16-d LSA (B2) and Vela hidden
+states (B3), with logistic/ridge: 14 of 20 post-hoc comparisons are degenerate
+or switch-only. Among the six non-degenerate comparisons, one uncorrected
+interval excludes zero: FinDVer/Laya B2 logistic, $+6.48$ $[+0.09,+12.89]$,
+post-hoc and single-cell, 3 repairs in 3/16 groups, own cost CI including zero
+($+6.25$ $[-0.17,+12.75]$); OOF 0.11 vs 0.18 (B0), dev 1.36 vs 1.53, ridge
+$-2.05$, Vela $-2.39$; the cost-adjusted $+8.64$ always-switch baseline still
+beats it. Two other excluding-zero intervals ($+1.36$, $+1.25$) are switch-only.
+B3 logistic reaches OOF 0.37 $[+0.06,+0.67]$ on FinDVer/Vela (dev $+3.2$) but
+confirm $-4.77$ with two regressions; the other B3 cell never switches; Laya has
+no documented hidden-state arm; B5 not run. We claim no reliable increment beyond
+that baseline, not that features are useless.
 
 Calibration is a natural control. Raw probabilities are poorly calibrated on
 confirm: ECE ranges from 0.090 to 0.290 and Brier scores
@@ -115,35 +118,29 @@ is the extra call rather than a search failure. Exact enumeration therefore
 closes the "the optimiser did not find it" objection for this policy class, but
 it does not test other classes or feature sets.
 
-Across 132 records (90 unique, 42 duplicates; 36 inferential tests in eight
-cell--split blocks) there is no macro-F1 Holm rejection and one negative
-$J$ rejection; the FinDVer cells contain only 16 report groups. GA-versus-random
-remains null (60/60 intervals include zero), ES-versus-random is null in 30, and
-NSGA-II's accuracy-plus-cost objective is not re-audited against the one-call
-baseline. We do not reuse the earlier locked
-test as a new comparison because its cost basis is the older two-call policy.
+Across 132 records (90 unique, 36 inferential tests in eight cell--split blocks)
+there is no macro-F1 Holm rejection and one negative $J$ rejection; FinDVer has
+16 report groups. GA-versus-random remains null (60/60), ES-versus-random null
+in 30, and NSGA-II's accuracy-plus-cost objective is not re-audited. The earlier
+locked test is not reused because its cost basis is the two-call policy.
 
 \input{tables/tab_revision_search}
 
 The trajectory diagnostics show early plateaus: 15 of 21 runs do not improve
-after generation zero, the mean neutral-mutation rate is 0.68--0.73, and
-train--dev rank correlations are $-0.56$/$-0.51$ on CodeXGLUE and
-$+0.44$/$+0.99$ on FinDVer. At budget 48 the GA evaluates only 22, 17 and 23
-unique genomes. This is consistent with weak train signal, not proof that
-another class is exhausted.
+after generation zero and the mean neutral-mutation rate is 0.68--0.73,
+consistent with weak train signal rather than proof that another class is
+exhausted.
 
 Off-diagonal transfer is not positive: 7 of the 24 off-diagonal source--target
-units have positive point estimates but none is significantly positive, while 4
-of the 24 are significantly negative; 6 of 32 are negative once same-task
+units have positive point estimates but none has an interval above zero, while 4
+of the 24 have intervals below zero; 6 of 32 are negative once same-task
 diagonals are included. The fault map confirms 13/15 cells on
 dev and 10/15 on confirm; the stable high-severity region is the mid-confidence
 ProcessBench band.
 
-The selective baseline is weak. Selective accuracy
-is 0.133/0.083 at full coverage, 0.100/0.069 at 50\%, and 0.105/0.143 at 25\%;
-AURC (area under the risk-coverage curve) is 0.894/0.883. Confidence does not
-yield a stable abstention gain; the 25\% Vela point is a small-sample
-fluctuation.
+The selective baseline is weak: accuracy is 0.133/0.083 at full coverage,
+0.100/0.069 at 50\% and 0.105/0.143 at 25\%, AURC is 0.894/0.883, and the 25\%
+Vela point is a small-sample fluctuation.
 
 
 
