@@ -5,7 +5,7 @@ Arms:
   B0  p, |p-0.5|, entropy + fixed spline on p (nonlinear p-only baseline)
   B1  B0 + deployable structure/lexical features
   B2  B0 + train-fitted TF-IDF -> SVD(16) lexical semantic features
-  B3  B0 + frozen Vela input hidden-state PCA(16), Vela cells only
+  B3  B0 + frozen input hidden-state PCA(16), both models
   B5  rescue/harm dual head: not_run in this round (protocol amended)
 
 Grouped OOF on train -> dev threshold -> one confirm report. Confirm was already
@@ -161,7 +161,9 @@ def load_hidden(feature_dir: Path, cell: str, split: str, rows: list, model_name
         if not np.allclose(np.asarray(d["noul_p"], float), [float(r["noul_p"]) for r in rows]):
             return None, f"noul_p mismatch in {p.name}", None
         X = np.hstack([d["first_last"], d["mean_last"], d["first_mid"], d["mean_mid"]]).astype(float)
-        trunc = d["truncated"].astype(bool) if "truncated" in d else np.zeros(len(rows), dtype=bool)
+        trunc = d["truncated"].astype(bool) if "truncated" in d else (
+            ~d["valid"].astype(bool) if "valid" in d else np.zeros(len(rows), dtype=bool)
+        )
         if "hidden" in d and int(np.asarray(d["hidden"]).reshape(-1)[0]) != X.shape[1] // 4:
             return None, f"hidden-size mismatch in {p.name}", None
     if not np.all(np.isfinite(X)):
