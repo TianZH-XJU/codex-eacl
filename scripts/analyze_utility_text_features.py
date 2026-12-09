@@ -260,6 +260,15 @@ def paired_net_bootstrap(rows, mask_a, mask_b, n_boot: int = 5000, seed: int = 1
         return {"est_pp": 0.0, "ci95_pp": [0.0, 0.0], "excludes_zero": False}
     rng = np.random.RandomState(seed)
     est = S.net_utility(rows, mask_b)["cost"] - S.net_utility(rows, mask_a)["cost"]
+    # raw signed-utility difference and repair/regression counts
+    delta = np.asarray(
+        [int(bool(r["switch_correct"])) - int(noul_correct(r)) for r in rows], dtype=int
+    )
+    raw_est = float(np.mean(delta * np.asarray(mask_b, int)) - np.mean(delta * np.asarray(mask_a, int)))
+    rep_b = int(np.sum((delta == 1) & np.asarray(mask_b, bool)))
+    rep_a = int(np.sum((delta == 1) & np.asarray(mask_a, bool)))
+    reg_b = int(np.sum((delta == -1) & np.asarray(mask_b, bool)))
+    reg_a = int(np.sum((delta == -1) & np.asarray(mask_a, bool)))
     boots = []
     for _ in range(n_boot):
         sample = rng.choice(groups, size=len(groups), replace=True)
@@ -273,6 +282,14 @@ def paired_net_bootstrap(rows, mask_a, mask_b, n_boot: int = 5000, seed: int = 1
         "est_pp": round(100.0 * float(est), 2),
         "ci95_pp": [round(100.0 * float(lo), 2), round(100.0 * float(hi), 2)],
         "excludes_zero": bool(lo > 0 or hi < 0),
+        "raw_est_pp": round(100.0 * raw_est, 2),
+        "repair_diff": rep_b - rep_a,
+        "regression_diff": reg_b - reg_a,
+        "switches_a": int(np.sum(mask_a)),
+        "switches_b": int(np.sum(mask_b)),
+        "effectively_degenerate": bool(
+            np.sum(mask_a) == 0 or np.sum(mask_b) == 0 or abs(raw_est) < 1e-12
+        ),
         "n_boot": n_boot,
         "seed": seed,
     }

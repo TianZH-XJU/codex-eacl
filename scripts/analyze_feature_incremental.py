@@ -213,6 +213,7 @@ def arm_report(rows_by_split, X_by_split, task, boots):
             "confirm_net": conf_net,
             "confirm_mask": [bool(x) for x in mask.tolist()],
             "n_switched": sw,
+            "arm_never_switches": sw == 0,
             "macro_f1": round(macro, 4),
             "j_policy": round(macro - 0.05 * (sw / max(1, len(confirm))), 4),
             "j_signed": conf_net["cost"],
@@ -323,6 +324,8 @@ def main():
                 )
                 if reports["B0"][kind]["confirm_mask"] == reports[arm][kind]["confirm_mask"]:
                     r["degenerate_pair"] = True
+                    r["excludes_zero"] = False
+                if r.get("effectively_degenerate"):
                     r["excludes_zero"] = False
                 incremental[f"{arm}_minus_B0_{kind}"] = r
         report["data"][cell] = {
