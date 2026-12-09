@@ -1,0 +1,109 @@
+{
+  "created_utc": "2026-12-09T08:05:43.462337+00:00",
+  "repo_commit": "7397e4032bfbb8f52c7b6f556a4140bca994d5ae",
+  "model": "vela",
+  "revision": "d6f03aa9baca4f9017fa8f8e9c2764d3bed3f409",
+  "weights": {
+    "verified": true,
+    "sha256": "bd37dd0db177d766bc554eded78ae8493bc248172d0480f6a543b30932a0cc8e",
+    "seconds": 1.0
+  },
+  "threads": 2,
+  "mid_layer": 15,
+  "mid_layer_note": "hs[15] of 22 layers, fixed before the run; no layer search",
+  "pooling": [
+    "first_last",
+    "mean_last",
+    "first_mid",
+    "mean_mid"
+  ],
+  "mean_pool_span": "state/context content only; the [SEG_context] marker position is skipped",
+  "first_token_note": "position 0 is BOS in this tokenizer; ModernBERT has no trained CLS",
+  "input_request": {
+    "state": "{'message': text}",
+    "questions": {
+      "q": "NOUL question only"
+    }
+  },
+  "feature_source": "input-only forward; no NOUL/CHOICE answer is read",
+  "token_budget": 8192,
+  "max_batch": 2,
+  "cells": {
+    "code_vela": {
+      "train": {
+        "n": 60,
+        "n_truncated": 1,
+        "n_groups": 60,
+        "tokens_total": 64183,
+        "tokens_max": 8192,
+        "seconds": 238.05,
+        "forwards": 32,
+        "peak_rss_mb": 3234.1,
+        "file": "results/v4_1/features/vela_hidden_code_vela_train.npz",
+        "cache": "results/v4/evolution/cache_train_code_vela.json"
+      },
+      "dev": {
+        "n": 60,
+        "n_truncated": 0,
+        "n_groups": 60,
+        "tokens_total": 52883,
+        "tokens_max": 5168,
+        "seconds": 165.16,
+        "forwards": 31,
+        "peak_rss_mb": 3281.7,
+        "file": "results/v4_1/features/vela_hidden_code_vela_dev.npz",
+        "cache": "results/v4/evolution/cache_code_vela.json"
+      },
+      "confirm": {
+        "n": 60,
+        "n_truncated": 0,
+        "n_groups": 60,
+        "tokens_total": 59845,
+        "tokens_max": 6687,
+        "seconds": 204.76,
+        "forwards": 31,
+        "peak_rss_mb": 3057.6,
+        "file": "results/v4_1/features/vela_hidden_code_vela_confirm.npz",
+        "cache": "results/v4/evolution/cache_confirm_code_vela.json"
+      }
+    },
+    "findver_vela": {
+      "train": {
+        "n": 60,
+        "n_truncated": 0,
+        "n_groups": 41,
+        "tokens_total": 56763,
+        "tokens_max": 3175,
+        "seconds": 148.41,
+        "forwards": 30,
+        "peak_rss_mb": 2953.2,
+        "file": "results/v4_1/features/vela_hidden_findver_vela_train.npz",
+        "cache": "results/v4/evolution/cache_train_findver_vela.json"
+      },
+      "dev": {
+        "n": 59,
+        "n_truncated": 0,
+        "n_groups": 16,
+        "tokens_total": 60680,
+        "tokens_max": 3336,
+        "seconds": 159.84,
+        "forwards": 30,
+        "peak_rss_mb": 2826.4,
+        "file": "results/v4_1/features/vela_hidden_findver_vela_dev.npz",
+        "cache": "results/v4/evolution/cache_findver_vela.json"
+      },
+      "confirm": {
+        "n": 44,
+        "n_truncated": 0,
+        "n_groups": 16,
+        "tokens_total": 34898,
+        "tokens_max": 2170,
+        "seconds": 85.41,
+        "forwards": 22,
+        "peak_rss_mb": 2392.6,
+        "file": "results/v4_1/features/vela_hidden_findver_vela_confirm.npz",
+        "cache": "results/v4/evolution/cache_confirm_findver_vela.json"
+      }
+    }
+  }
+}

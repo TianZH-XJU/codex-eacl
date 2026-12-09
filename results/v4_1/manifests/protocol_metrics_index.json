@@ -513,9 +513,37 @@
       "model_calls": 0,
       "has_run_manifest": false,
       "has_git_sha": true
+    },
+    "feature_incremental": {
+      "file": "results/v4_1/final/feature_incremental.json",
+      "experiment_id": "A5-B",
+      "protocol_version": "v4.1-revision-a5b",
+      "status": "passed",
+      "cells": [
+        "code_laya",
+        "code_vela",
+        "findver_laya",
+        "findver_vela"
+      ],
+      "pools": "search_train OOF -> search_dev threshold -> confirm post-hoc report",
+      "has_run_manifest": false,
+      "has_git_sha": true
+    },
+    "vela_hidden": {
+      "file": "results/v4_1/features/vela_hidden_manifest.json",
+      "experiment_id": "A5-B",
+      "protocol_version": "v4.1-revision-a5b",
+      "status": "passed",
+      "cells": [
+        "code_vela",
+        "findver_vela"
+      ],
+      "pools": "input-only forward on train/dev/confirm",
+      "has_run_manifest": false,
+      "has_git_sha": true
     }
   },
   "revision_index_added_utc": "2026-12-07T22:52:01.424162+00:00",
-  "revision_git_sha": "f98a743c17bc4afeaf8a591abcac257465eacb47",
+  "revision_git_sha": "ab72abb537e1efaf0a53e75eabbdebd25d6af509",
   "last_revision_rerun_utc": "2026-12-07T23:18:08.209927+00:00"
 }
