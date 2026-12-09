@@ -118,8 +118,6 @@ def subset_b3(cell, feature_dir):
     B3 = {"train": np.hstack([B0["train"], Z])}
     for s in ("dev", "confirm"):
         B3[s] = np.hstack([B0[s], pca.transform(H[s])])
-    B0r = F.arm_report(rows, B0, task, 5000)
-    B3r = F.arm_report(rows, B3, task, 5000)
     y = np.asarray([int(choice_correct(r, task)) - int(noul_correct(r)) for r in rows["train"]])
     groups = np.asarray([r["group_id"] for r in rows["train"]])
     oof = {
@@ -219,6 +217,11 @@ def b5_cell(cell, boots):
     groups = np.asarray([r["group_id"] for r in rows["train"]])
     out = {"status": "ok", "arms": {}}
     for name, X in (("B0", B0), ("B0+B2", B2)):
+        pos = int(np.sum(ytr == 1))
+        neg = int(np.sum(ytr == -1))
+        if pos < 5 or neg < 5:
+            out["arms"][name] = {"status": "not_identifiable", "pos": pos, "neg": neg}
+            continue
         oof_override = b5_fold_oof(rows["train"], texts["train"], name, ytr, groups)
         oof, full, meta = dual_scores(
             X["train"], ytr, groups, [X["dev"], X["confirm"]], oof_override=oof_override
